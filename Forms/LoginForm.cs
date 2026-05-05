@@ -1,4 +1,6 @@
-﻿namespace iShopping.Forms
+﻿using iShopping.Controllers;
+
+namespace iShopping.Forms
 {
     /// <summary>
     /// Primeira janela a aparecer para identificar o utilizador através das suas credenciais de login. 
@@ -7,9 +9,43 @@
     /// </summary>
     public partial class LoginForm : Form
     {
-        public LoginForm()
+        private readonly UserController _userController;
+
+        private readonly IServiceProvider _provider;
+
+        public LoginForm(UserController userController, IServiceProvider provider)
         {
             InitializeComponent();
+
+            _userController = userController;
+            _provider = provider;
+        }
+
+        private async void LoginButton_Click(object sender, EventArgs e)
+        {
+            string username = _usernameTextBox.Text;
+            string password = _passwordTextBox.Text;
+
+            try
+            {
+                _loginButton.Enabled = false;
+                await _userController.LoginAsync(username, password);
+
+                Program.NavigateTo<MainForm>(_provider);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Login Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _loginButton.Enabled = true;
+            }
+        }
+
+        private void CreateAccountLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            Program.NavigateTo<RegisterForm>(_provider);
         }
     }
 }

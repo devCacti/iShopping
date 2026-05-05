@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace iShopping.Data
 {
-    internal class AppDbContext : DbContext
+    public class AppDbContext : DbContext
     {
         public AppDbContext() { }
 

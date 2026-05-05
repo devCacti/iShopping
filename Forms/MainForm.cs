@@ -6,9 +6,13 @@
     /// </summary>
     public partial class MainForm : Form
     {
-        public MainForm()
+        private readonly IServiceProvider _provider;
+
+        public MainForm(IServiceProvider provider)
         {
             InitializeComponent();
+
+            _provider = provider;
         }
     }
 }

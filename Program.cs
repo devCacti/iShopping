@@ -1,19 +1,51 @@
+using iShopping.Controllers;
+using iShopping.Data;
 using iShopping.Forms;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace iShopping
 {
-    internal static class Program
+    public static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
+            ServiceCollection services = new();
+
+            services.AddSingleton<ApplicationContext>();
+
+            // Database
+            services.AddDbContext<AppDbContext>();
+
+            // Controllers
+            services.AddScoped<UserController>();
+
+            // Forms
+            services.AddTransient<MainForm>();
+            services.AddTransient<LoginForm>();
+            services.AddTransient<RegisterForm>();
+
+            ServiceProvider provider = services.BuildServiceProvider();
+
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+
+            ApplicationContext context = provider.GetRequiredService<ApplicationContext>();
+            context.MainForm = provider.GetRequiredService<LoginForm>();
+
+            Application.Run(context);
+        }
+
+        public static void NavigateTo<TForm>(IServiceProvider provider) where TForm : Form
+        {
+            ApplicationContext context = provider.GetRequiredService<ApplicationContext>();
+
+            Form? previous = context.MainForm;
+
+            TForm next = provider.GetRequiredService<TForm>();
+            context.MainForm = next;
+            next.Show();
+
+            previous?.Close();
         }
     }
 }
