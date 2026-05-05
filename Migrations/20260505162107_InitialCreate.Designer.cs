@@ -12,7 +12,7 @@ using iShopping.Data;
 namespace iShopping.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260427182629_InitialCreate")]
+    [Migration("20260505162107_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -67,14 +67,11 @@ namespace iShopping.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("ArticleTypeId")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("ArticleTypeId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("ItemTypeId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -82,7 +79,7 @@ namespace iShopping.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ArticleTypeId1");
+                    b.HasIndex("ItemTypeId");
 
                     b.ToTable("Items");
                 });
@@ -116,9 +113,6 @@ namespace iShopping.Migrations
 
                     b.Property<decimal>("AcquiredQuantity")
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<Guid>("ArticleId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -192,9 +186,6 @@ namespace iShopping.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("ArticleId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAt")
@@ -273,13 +264,13 @@ namespace iShopping.Migrations
 
             modelBuilder.Entity("iShopping.Data.Models.Item", b =>
                 {
-                    b.HasOne("iShopping.Data.Models.ItemType", "ArticleType")
+                    b.HasOne("iShopping.Data.Models.ItemType", "ItemType")
                         .WithMany("Items")
-                        .HasForeignKey("ArticleTypeId1")
+                        .HasForeignKey("ItemTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("ArticleType");
+                    b.Navigation("ItemType");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.PlannedItem", b =>
