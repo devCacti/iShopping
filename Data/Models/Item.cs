@@ -8,9 +8,9 @@
 
         public string? Description { get; set; }
 
-        public int ArticleTypeId { get; set; }
+        public Guid ItemTypeId { get; set; }
 
-        public ItemType ArticleType { get; set; } = null!;
+        public ItemType ItemType { get; set; } = null!;
 
         public ICollection<PlannedItem> PlannedItems { get; set; } = new List<PlannedItem>();
 

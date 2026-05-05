@@ -6,7 +6,7 @@
 
         public Guid PurchaseId { get; set; }
 
-        public Guid ArticleId { get; set; }
+        public Guid ItemId { get; set; }
 
         public decimal PlannedQuantity { get; set; }
 
