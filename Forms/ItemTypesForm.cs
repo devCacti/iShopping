@@ -47,14 +47,24 @@ namespace iShopping.Forms
                 return;
             }
 
-            await _itemTypeController.AddAsync(new ItemType()
+            try
             {
-                Name = name,
-                Description = description
-            });
+                await _itemTypeController.AddAsync(new ItemType()
+                {
+                    Name = name,
+                    Description = description
+                });
 
-            await RefreshItemTypes();
-            ClearFields();
+                await RefreshItemTypes();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ocorreu um erro ao adicionar o tipo de artigo. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                ClearFields();
+            }
         }
 
         private async void SaveButton_Click(object sender, EventArgs e)
@@ -74,13 +84,28 @@ namespace iShopping.Forms
                 return;
             }
 
+            string oldName = _selectedItemType.Value.Name;
+            string? oldDescription = _selectedItemType.Value.Description;
+
             _selectedItemType.Value.Name = name;
             _selectedItemType.Value.Description = description;
 
-            await _itemTypeController.UpdateAsync(_selectedItemType.Value);
+            try
+            {
+                await _itemTypeController.UpdateAsync(_selectedItemType.Value);
+                await RefreshItemTypes();
+            }
+            catch (Exception ex)
+            {
+                _selectedItemType.Value.Name = oldName;
+                _selectedItemType.Value.Description = oldDescription;
 
-            await RefreshItemTypes();
-            ClearFields();
+                MessageBox.Show($"Ocorreu um erro ao atualizar o tipo de artigo. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                ClearFields();
+            }
         }
 
         private void EditButton_Click(object sender, EventArgs e)
@@ -110,10 +135,19 @@ namespace iShopping.Forms
             if (confirm != DialogResult.Yes)
                 return;
 
-            await _itemTypeController.DeleteAsync(_selectedItemType.Value.Id);
-
-            _selectedItemType.Value = null;
-            await RefreshItemTypes();
+            try
+            {
+                await _itemTypeController.DeleteAsync(_selectedItemType.Value.Id);
+                await RefreshItemTypes();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ocorreu um erro ao eliminar o tipo de artigo. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _selectedItemType.Value = null;
+            }
         }
 
         private void ItemTypes_CellClick(object sender, DataGridViewCellEventArgs e)
