@@ -14,5 +14,10 @@
 
             _provider = provider;
         }
+
+        private void ItemTypesButton_Click(object sender, EventArgs e)
+        {
+            Program.NavigateTo<ItemTypesForm>(_provider);
+        }
     }
 }

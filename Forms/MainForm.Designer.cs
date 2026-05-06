@@ -28,13 +28,25 @@
         /// </summary>
         private void InitializeComponent()
         {
+            _itemTypesButton = new Button();
             SuspendLayout();
+            // 
+            // _itemTypesButton
+            // 
+            _itemTypesButton.Location = new Point(12, 12);
+            _itemTypesButton.Name = "_itemTypesButton";
+            _itemTypesButton.Size = new Size(94, 29);
+            _itemTypesButton.TabIndex = 0;
+            _itemTypesButton.Text = "Item Types";
+            _itemTypesButton.UseVisualStyleBackColor = true;
+            _itemTypesButton.Click += ItemTypesButton_Click;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(_itemTypesButton);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
@@ -43,5 +55,7 @@
         }
 
         #endregion
+
+        private Button _itemTypesButton;
     }
 }
