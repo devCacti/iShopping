@@ -12,6 +12,8 @@ namespace iShopping.Forms.Base
 
         public ObservableValue<bool> IsEditing { get; } = new(false);
 
+        public Func<T, bool>? Filter { get; set; }
+
         public CrudFormHelper(ICrudForm<T> form, TController controller)
         {
             _form = form;
@@ -147,7 +149,9 @@ namespace iShopping.Forms.Base
 
         public async Task RefreshAsync()
         {
-            _form.DataGridView.DataSource = await _controller.GetAllAsync();
+            IEnumerable<T> all = await _controller.GetAllAsync();
+
+            _form.DataGridView.DataSource = Filter != null ? all.Where(Filter) : all;
             _form.DataGridView.Refresh();
         }
     }
