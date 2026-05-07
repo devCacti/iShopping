@@ -48,7 +48,6 @@
             _itemTypes.RowHeadersWidth = 51;
             _itemTypes.Size = new Size(548, 274);
             _itemTypes.TabIndex = 0;
-            _itemTypes.CellClick += ItemTypes_CellClick;
             // 
             // label1
             // 
@@ -91,7 +90,6 @@
             _newButton.TabIndex = 5;
             _newButton.Text = "New";
             _newButton.UseVisualStyleBackColor = true;
-            _newButton.Click += NewButton_Click;
             // 
             // _saveButton
             // 
@@ -101,7 +99,6 @@
             _saveButton.TabIndex = 6;
             _saveButton.Text = "Save";
             _saveButton.UseVisualStyleBackColor = true;
-            _saveButton.Click += SaveButton_Click;
             // 
             // _editButton
             // 
@@ -111,7 +108,6 @@
             _editButton.TabIndex = 7;
             _editButton.Text = "Edit";
             _editButton.UseVisualStyleBackColor = true;
-            _editButton.Click += EditButton_Click;
             // 
             // _deleteButton
             // 
@@ -121,7 +117,6 @@
             _deleteButton.TabIndex = 8;
             _deleteButton.Text = "Delete";
             _deleteButton.UseVisualStyleBackColor = true;
-            _deleteButton.Click += DeleteButton_Click;
             // 
             // ItemTypesForm
             // 

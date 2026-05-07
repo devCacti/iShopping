@@ -1,0 +1,137 @@
+﻿namespace iShopping.Forms.Base
+{
+    public class CrudFormHelper<T>
+    {
+        private readonly ICrudForm<T> _form;
+
+        public ObservableValue<T?> SelectedItem { get; } = new(default);
+
+        public ObservableValue<bool> IsEditing { get; } = new(false);
+
+        public CrudFormHelper(ICrudForm<T> form)
+        {
+            _form = form;
+
+            SelectedItem.ValueChanged += OnSelectedItemChanged;
+            IsEditing.ValueChanged += OnIsEditingChanged;
+
+            _form.NewButton.Click += NewButton_Click;
+            _form.SaveButton.Click += SaveButton_Click;
+            _form.EditButton.Click += EditButton_Click;
+            _form.DeleteButton.Click += DeleteButton_Click;
+            _form.DataGridView.CellClick += DataGridView_CellClick;
+        }
+
+        private void OnSelectedItemChanged(T? item)
+        {
+            bool hasSelection = item != null;
+            _form.EditButton.Enabled = hasSelection && !IsEditing.Value;
+            _form.DeleteButton.Enabled = hasSelection && !IsEditing.Value;
+        }
+
+        private void OnIsEditingChanged(bool isEditing)
+        {
+            bool hasSelection = SelectedItem.Value != null;
+            _form.NewButton.Enabled = !isEditing;
+            _form.EditButton.Enabled = !isEditing && hasSelection;
+            _form.DeleteButton.Enabled = !isEditing && hasSelection;
+            _form.SaveButton.Enabled = isEditing;
+        }
+
+        private async void NewButton_Click(object? sender, EventArgs e)
+        {
+            try
+            {
+                await _form.AddAsync();
+                await _form.RefreshAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao adicionar. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _form.ClearFields();
+            }
+        }
+
+        private async void SaveButton_Click(object? sender, EventArgs e)
+        {
+            if (SelectedItem.Value == null)
+            {
+                MessageBox.Show("Nenhum item selecionado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                await _form.UpdateAsync(SelectedItem.Value);
+                await _form.RefreshAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao atualizar. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _form.ClearFields();
+            }
+        }
+
+        private void EditButton_Click(object? sender, EventArgs e)
+        {
+            if (SelectedItem.Value == null)
+            {
+                MessageBox.Show("Nenhum item selecionado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            _form.PopulateFields(SelectedItem.Value);
+            IsEditing.Value = true;
+        }
+
+        private async void DeleteButton_Click(object? sender, EventArgs e)
+        {
+            if (SelectedItem.Value == null)
+            {
+                MessageBox.Show("Nenhum item selecionado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (MessageBox.Show("Tem a certeza?", "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                await _form.DeleteAsync(SelectedItem.Value); await _form.RefreshAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao eliminar. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _form.ClearFields();
+            }
+        }
+
+        private void DataGridView_CellClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            int index = e.RowIndex;
+
+            if (index < 0)
+            {
+                SelectedItem.Value = default;
+                return;
+            }
+
+            if (_form.DataGridView.Rows[index].DataBoundItem is not T item)
+            {
+                MessageBox.Show("Erro ao selecionar item.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            SelectedItem.Value = item;
+        }
+    }
+}
