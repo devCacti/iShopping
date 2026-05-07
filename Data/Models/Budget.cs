@@ -4,11 +4,13 @@
     {
         public Guid Id { get; set; }
 
-        public int Month { get; set; }
+        public required string Name { get; set; }
 
-        public int Year { get; set; }
+        public required int Month { get; set; }
 
-        public decimal MaxValue { get; set; }
+        public required int Year { get; set; }
+
+        public required int MaxValue { get; set; }
 
         public Guid CreatedById { get; set; }
 
