@@ -6,9 +6,7 @@ namespace iShopping.Forms
 {
     public partial class ItemTypesForm : Form, ICrudForm<ItemType>
     {
-        private readonly ItemTypeController _itemTypeController;
-
-        private readonly CrudFormHelper<ItemType> _crud;
+        private readonly CrudFormHelper<ItemType, ItemTypeController> _crud;
 
         public Button NewButton => _newButton;
 
@@ -25,8 +23,7 @@ namespace iShopping.Forms
             InitializeComponent();
             SetupGridView();
 
-            _itemTypeController = itemTypeController;
-            _crud = new(this);
+            _crud = new(this, itemTypeController);
 
             _crud.SelectedItem.ForceNotify();
             _crud.IsEditing.ForceNotify();
@@ -35,10 +32,8 @@ namespace iShopping.Forms
         protected override async void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            await RefreshAsync();
+            await _crud.RefreshAsync();
         }
-
-        #region Helpers
 
         private void SetupGridView()
         {
@@ -50,56 +45,38 @@ namespace iShopping.Forms
             ]);
         }
 
-        public async Task AddAsync()
+        public ItemType BuildEntity()
         {
-            string name = _nameTextBox.Text.Trim();
-            string description = _descriptionTextBox.Text.Trim();
-
-            if (string.IsNullOrEmpty(name))
+            return new()
             {
-                MessageBox.Show("O nome do tipo de artigo é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            await _itemTypeController.AddAsync(new ItemType
-            {
-                Name = name,
-                Description = description,
-            });
+                Name = _nameTextBox.Text.Trim(),
+                Description = _descriptionTextBox.Text.Trim()
+            };
         }
 
-        public async Task UpdateAsync(ItemType item)
+        public void ApplyFields(ItemType item)
         {
-            string name = _nameTextBox.Text.Trim();
-            string description = _descriptionTextBox.Text.Trim();
-
-            if (string.IsNullOrEmpty(name))
-            {
-                MessageBox.Show("O nome do tipo de artigo é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            item.Name = name;
-            item.Description = description;
-
-            await _itemTypeController.UpdateAsync(item);
-        }
-
-        public async Task DeleteAsync(ItemType item)
-        {
-            await _itemTypeController.DeleteAsync(item.Id);
-        }
-
-        public async Task RefreshAsync()
-        {
-            _itemTypes.DataSource = await _itemTypeController.GetAllAsync();
-            _itemTypes.Refresh();
+            item.Name = _nameTextBox.Text.Trim();
+            item.Description = _descriptionTextBox.Text.Trim();
         }
 
         public void PopulateFields(ItemType item)
         {
             _nameTextBox.Text = item.Name;
             _descriptionTextBox.Text = item.Description;
+        }
+
+        public bool ValidateInput()
+        {
+            string name = _nameTextBox.Text.Trim();
+
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("O nome do tipo de artigo é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            return true;
         }
 
         public void ClearFields()
@@ -111,7 +88,5 @@ namespace iShopping.Forms
             _crud.IsEditing.Value = false;
             _crud.SelectedItem.Value = null;
         }
-
-        #endregion
     }
 }

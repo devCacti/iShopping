@@ -12,15 +12,13 @@
 
         DataGridView DataGridView { get; }
 
-        Task AddAsync();
+        T BuildEntity();
 
-        Task UpdateAsync(T item);
-
-        Task DeleteAsync(T item);
-
-        Task RefreshAsync();
+        void ApplyFields(T item);
 
         void PopulateFields(T item);
+
+        bool ValidateInput();
 
         void ClearFields();
     }

@@ -1,16 +1,21 @@
-﻿namespace iShopping.Forms.Base
+﻿using iShopping.Controllers.Base;
+
+namespace iShopping.Forms.Base
 {
-    public class CrudFormHelper<T>
+    public class CrudFormHelper<T, TController> where T : class where TController : CrudController<T>
     {
         private readonly ICrudForm<T> _form;
+
+        private readonly TController _controller;
 
         public ObservableValue<T?> SelectedItem { get; } = new(default);
 
         public ObservableValue<bool> IsEditing { get; } = new(false);
 
-        public CrudFormHelper(ICrudForm<T> form)
+        public CrudFormHelper(ICrudForm<T> form, TController controller)
         {
             _form = form;
+            _controller = controller;
 
             SelectedItem.ValueChanged += OnSelectedItemChanged;
             IsEditing.ValueChanged += OnIsEditingChanged;
@@ -40,10 +45,13 @@
 
         private async void NewButton_Click(object? sender, EventArgs e)
         {
+            if (!_form.ValidateInput())
+                return;
+
             try
             {
-                await _form.AddAsync();
-                await _form.RefreshAsync();
+                await _controller.AddAsync(_form.BuildEntity());
+                await RefreshAsync();
             }
             catch (Exception ex)
             {
@@ -63,10 +71,12 @@
                 return;
             }
 
+            _form.ApplyFields(SelectedItem.Value);
+
             try
             {
-                await _form.UpdateAsync(SelectedItem.Value);
-                await _form.RefreshAsync();
+                await _controller.UpdateAsync(SelectedItem.Value);
+                await RefreshAsync();
             }
             catch (Exception ex)
             {
@@ -103,7 +113,8 @@
 
             try
             {
-                await _form.DeleteAsync(SelectedItem.Value); await _form.RefreshAsync();
+                await _controller.DeleteAsync(SelectedItem.Value);
+                await RefreshAsync();
             }
             catch (Exception ex)
             {
@@ -132,6 +143,12 @@
             }
 
             SelectedItem.Value = item;
+        }
+
+        public async Task RefreshAsync()
+        {
+            _form.DataGridView.DataSource = await _controller.GetAllAsync();
+            _form.DataGridView.Refresh();
         }
     }
 }

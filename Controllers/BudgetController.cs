@@ -1,69 +1,36 @@
-﻿using iShopping.Data;
+﻿using iShopping.Controllers.Base;
+using iShopping.Data;
 using iShopping.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace iShopping.Controllers
 {
-    public sealed class BudgetController(AppDbContext db, SessionState sessionState)
+    public sealed class BudgetController(AppDbContext db, SessionState sessionState) : CrudController<Budget>(db)
     {
-        private readonly AppDbContext _db = db;
+        protected override DbSet<Budget> DbSet => Db.Budgets;
 
-        private readonly SessionState _sessionState = sessionState;
-
-        public async Task<IEnumerable<Budget>> GetAllAsync()
+        public override async Task AddAsync(Budget budget)
         {
-            return await _db.Budgets.ToListAsync();
-        }
-
-        public async Task AddAsync(Budget budget)
-        {
-            User? user = _sessionState.CurrentUser;
+            User user = sessionState.CurrentUser ?? throw new InvalidOperationException("User not logged in.");
             DateTime now = DateTime.UtcNow;
-
-            if (user == null)
-                throw new InvalidOperationException("User not logged in.");
 
             budget.CreatedById = user.Id;
             budget.UpdatedById = user.Id;
             budget.CreatedAt = now;
             budget.UpdatedAt = now;
 
-            await _db.Budgets.AddAsync(budget);
-            await _db.SaveChangesAsync();
+            await base.AddAsync(budget);
         }
 
-        public async Task<Budget?> GetAsync(Guid id)
+        public override async Task UpdateAsync(Budget budget)
         {
-            return await _db.Budgets.FindAsync(id);
-        }
-
-        public async Task UpdateAsync(Budget budget)
-        {
-            User? user = _sessionState.CurrentUser;
+            User user = sessionState.CurrentUser ?? throw new InvalidOperationException("User not logged in.");
             DateTime now = DateTime.UtcNow;
-
-            if (user == null)
-                throw new InvalidOperationException("User not logged in.");
 
             budget.UpdatedById = user.Id;
             budget.UpdatedAt = now;
 
-            _db.Budgets.Update(budget);
-            await _db.SaveChangesAsync();
-        }
-
-        public async Task DeleteAsync(Budget budget)
-        {
-            _db.Budgets.Remove(budget);
-            await _db.SaveChangesAsync();
-        }
-
-        public async Task DeleteAsync(Guid id)
-        {
-            Budget? Budget = await GetAsync(id);
-
-            if (Budget != null)
-                await DeleteAsync(Budget);
+            await base.UpdateAsync(budget);
         }
     }
 }
