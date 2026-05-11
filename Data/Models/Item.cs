@@ -20,7 +20,10 @@ namespace iShopping.Data.Models
         [Required]
         public decimal UnitPrice { get; set; } = 0m;
 
+        public Guid ShoppingListId { get; set; }
+
         [Required, NotNull]
+        [ForeignKey(nameof(ShoppingListId))]
         public virtual ShoppingList ShoppingList { get; set; } = null!;
 
         // Foreign Keys

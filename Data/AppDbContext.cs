@@ -27,10 +27,5 @@ namespace iShopping.Data
             // SQL Server Express Standard
             options.UseSqlServer("Server=.\\SQLEXPRESS;Database=iShopping;Trusted_Connection=True;TrustServerCertificate=True");
         }
-
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            base.OnModelCreating(modelBuilder);
-        }
     }
 }

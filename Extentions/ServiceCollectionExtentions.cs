@@ -11,7 +11,7 @@ namespace iShopping.Extentions
             services.AddTransient<MainForm>();
             services.AddTransient<LoginForm>();
             services.AddTransient<RegisterForm>();
-            services.AddTransient<ItemTypesForm>();
+            services.AddTransient<ProductTypesForm>();
             services.AddTransient<ItemsForm>();
             services.AddTransient<BudgetsForm>();
 
@@ -21,8 +21,8 @@ namespace iShopping.Extentions
         public static IServiceCollection AddControllers(this IServiceCollection services)
         {
             services.AddScoped<UserController>();
-            services.AddScoped<ItemTypeController>();
-            services.AddScoped<ItemController>();
+            services.AddScoped<ProductTypeController>();
+            services.AddScoped<ProductController>();
             services.AddScoped<BudgetController>();
 
             return services;

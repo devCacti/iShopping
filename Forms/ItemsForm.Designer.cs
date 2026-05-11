@@ -34,7 +34,7 @@
             _saveButton = new Button();
             _deleteButton = new Button();
             _nameTextBox = new TextBox();
-            _itemTypeComboBox = new ComboBox();
+            _productTypeComboBox = new ComboBox();
             label1 = new Label();
             label2 = new Label();
             _filterComboBox = new ComboBox();
@@ -96,11 +96,11 @@
             // 
             // _itemTypeComboBox
             // 
-            _itemTypeComboBox.FormattingEnabled = true;
-            _itemTypeComboBox.Location = new Point(594, 92);
-            _itemTypeComboBox.Name = "_itemTypeComboBox";
-            _itemTypeComboBox.Size = new Size(194, 28);
-            _itemTypeComboBox.TabIndex = 6;
+            _productTypeComboBox.FormattingEnabled = true;
+            _productTypeComboBox.Location = new Point(594, 92);
+            _productTypeComboBox.Name = "_itemTypeComboBox";
+            _productTypeComboBox.Size = new Size(194, 28);
+            _productTypeComboBox.TabIndex = 6;
             // 
             // label1
             // 
@@ -147,7 +147,7 @@
             Controls.Add(_filterComboBox);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(_itemTypeComboBox);
+            Controls.Add(_productTypeComboBox);
             Controls.Add(_nameTextBox);
             Controls.Add(_deleteButton);
             Controls.Add(_saveButton);
@@ -169,7 +169,7 @@
         private Button _saveButton;
         private Button _deleteButton;
         private TextBox _nameTextBox;
-        private ComboBox _itemTypeComboBox;
+        private ComboBox _productTypeComboBox;
         private Label label1;
         private Label label2;
         private ComboBox _filterComboBox;

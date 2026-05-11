@@ -4,31 +4,28 @@ using iShopping.Forms.Base;
 
 namespace iShopping.Forms
 {
-    public partial class ItemsForm : Form, ICrudForm<Item>
+    public partial class ItemsForm : Form, ICrudForm<Product>
     {
-        private readonly CrudFormHelper<Item, ItemController> _crud;
+        private readonly CrudFormHelper<Product, ProductController> _crud;
 
-        private readonly ItemTypeController _itemTypeController;
+        private readonly ProductTypeController _productTypeController;
 
         public Button NewButton => _newButton;
-
         public Button SaveButton => _saveButton;
-
         public Button EditButton => _editButton;
-
         public Button DeleteButton => _deleteButton;
 
         public DataGridView DataGridView => _items;
 
-        public ItemsForm(ItemController itemController, ItemTypeController itemTypeController)
+        public ItemsForm(ProductController productController, ProductTypeController productTypeController)
         {
             InitializeComponent();
             SetupGridView();
 
-            _crud = new(this, itemController);
-            _itemTypeController = itemTypeController;
+            _crud = new(this, productController);
+            _productTypeController = productTypeController;
 
-            _crud.Filter = FilterItem;
+            _crud.Filter = FilterProduct;
 
             _crud.SelectedItem.ForceNotify();
             _crud.IsEditing.ForceNotify();
@@ -55,15 +52,15 @@ namespace iShopping.Forms
 
         private async Task LoadItemTypesAsync()
         {
-            IEnumerable<ItemType> itemTypes = await _itemTypeController.GetAllAsync();
+            IEnumerable<ProductType> productTypes = await _productTypeController.GetAllAsync();
 
-            _itemTypeComboBox.DataSource = itemTypes;
-            _itemTypeComboBox.DisplayMember = "Name";
-            _itemTypeComboBox.ValueMember = "Id";
-            _itemTypeComboBox.SelectedIndex = -1;
+            _productTypeComboBox.DataSource = productTypes;
+            _productTypeComboBox.DisplayMember = "Name";
+            _productTypeComboBox.ValueMember = "Id";
+            _productTypeComboBox.SelectedIndex = -1;
 
-            List<ItemTypeFilter> filters = new List<ItemTypeFilter> { new("Todos", null) }
-                .Concat(itemTypes.Select(t => new ItemTypeFilter(t.Name, t)))
+            List<ProductTypeFilter> filters = new List<ProductTypeFilter> { new("Todos", null) }
+                .Concat(productTypes.Select(t => new ProductTypeFilter(t.Name, t)))
                 .ToList();
 
             _filterComboBox.DataSource = filters;
@@ -71,10 +68,10 @@ namespace iShopping.Forms
             _filterComboBox.SelectedIndex = 0;
         }
 
-        private bool FilterItem(Item item)
+        private bool FilterProduct(Product product)
         {
-            if (_filterComboBox.SelectedItem is ItemTypeFilter filter && filter.ItemType != null)
-                return item.ItemTypeId == filter.ItemType.Id;
+            if (_filterComboBox.SelectedItem is ProductTypeFilter filter && filter.ProductType != null)
+                return product.ProductType == filter.ProductType;
 
             return true;
         }
@@ -84,31 +81,31 @@ namespace iShopping.Forms
             await _crud.RefreshAsync();
         }
 
-        public Item BuildEntity()
+        public Product BuildEntity()
         {
             string name = _nameTextBox.Text.Trim();
-            ItemType? itemType = _itemTypeComboBox.SelectedItem as ItemType;
+            ProductType? itemType = _productTypeComboBox.SelectedItem as ProductType ?? new ProductType();
 
             return new()
             {
                 Name = name,
-                ItemTypeId = itemType!.Id,
+                ProductType = itemType
             };
         }
 
-        public void ApplyFields(Item item)
+        public void ApplyFields(Product product)
         {
             string name = _nameTextBox.Text.Trim();
-            ItemType? itemType = _itemTypeComboBox.SelectedItem as ItemType;
+            ProductType? itemType = _productTypeComboBox.SelectedItem as ProductType ?? new ProductType();
 
-            item.Name = name;
-            item.ItemTypeId = itemType!.Id;
+            product.Name = name;
+            product.ProductType = itemType;
         }
 
-        public void PopulateFields(Item item)
+        public void PopulateFields(Product product)
         {
-            _nameTextBox.Text = item.Name;
-            _itemTypeComboBox.SelectedValue = item.ItemTypeId;
+            _nameTextBox.Text = product.Name;
+            _productTypeComboBox.SelectedValue = product.ProductType;
         }
 
         public bool ValidateInput()
@@ -121,7 +118,7 @@ namespace iShopping.Forms
                 return false;
             }
 
-            if (_itemTypeComboBox.SelectedItem is not ItemType)
+            if (_productTypeComboBox.SelectedItem is not ProductType)
             {
                 MessageBox.Show("O tipo de artigo é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
@@ -133,13 +130,13 @@ namespace iShopping.Forms
         public void ClearFields()
         {
             _nameTextBox.Clear();
-            _itemTypeComboBox.SelectedIndex = -1;
+            _productTypeComboBox.SelectedIndex = -1;
             _nameTextBox.Focus();
 
             _crud.IsEditing.Value = false;
             _crud.SelectedItem.Value = null;
         }
 
-        private record ItemTypeFilter(string Label, ItemType? ItemType);
+        private record ProductTypeFilter(string Label, ProductType? ProductType);
     }
 }
