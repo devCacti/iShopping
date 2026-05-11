@@ -96,7 +96,7 @@ namespace iShopping.Forms
             string oldName = _selectedBudget.Value.Name;
             int oldMonth = _selectedBudget.Value.Month;
             int oldYear = _selectedBudget.Value.Year;
-            int oldMaxValue = _selectedBudget.Value.MaxValue;
+            decimal oldMaxValue = _selectedBudget.Value.MaxValue;
 
             _selectedBudget.Value.Name = name;
             _selectedBudget.Value.Month = month;

@@ -4,9 +4,9 @@ using iShopping.Forms.Base;
 
 namespace iShopping.Forms
 {
-    public partial class ItemTypesForm : Form, ICrudForm<ItemType>
+    public partial class ProductTypesForm : Form, ICrudForm<ProductType>
     {
-        private readonly CrudFormHelper<ItemType, ItemTypeController> _crud;
+        private readonly CrudFormHelper<ProductType, ProductTypeController> _crud;
 
         public Button NewButton => _newButton;
 
@@ -16,9 +16,9 @@ namespace iShopping.Forms
 
         public Button DeleteButton => _deleteButton;
 
-        public DataGridView DataGridView => _itemTypes;
+        public DataGridView DataGridView => _productTypes;
 
-        public ItemTypesForm(ItemTypeController itemTypeController)
+        public ProductTypesForm(ProductTypeController itemTypeController)
         {
             InitializeComponent();
             SetupGridView();
@@ -37,15 +37,15 @@ namespace iShopping.Forms
 
         private void SetupGridView()
         {
-            _itemTypes.AutoGenerateColumns = false;
-            _itemTypes.Columns.Clear();
-            _itemTypes.Columns.AddRange([
+            _productTypes.AutoGenerateColumns = false;
+            _productTypes.Columns.Clear();
+            _productTypes.Columns.AddRange([
                 new DataGridViewTextBoxColumn { HeaderText = "Name", DataPropertyName = "Name", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill },
                 new DataGridViewTextBoxColumn { HeaderText = "Description", DataPropertyName = "Description", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill }
             ]);
         }
 
-        public ItemType BuildEntity()
+        public ProductType BuildEntity()
         {
             return new()
             {
@@ -54,13 +54,13 @@ namespace iShopping.Forms
             };
         }
 
-        public void ApplyFields(ItemType item)
+        public void ApplyFields(ProductType item)
         {
             item.Name = _nameTextBox.Text.Trim();
             item.Description = _descriptionTextBox.Text.Trim();
         }
 
-        public void PopulateFields(ItemType item)
+        public void PopulateFields(ProductType item)
         {
             _nameTextBox.Text = item.Name;
             _descriptionTextBox.Text = item.Description;

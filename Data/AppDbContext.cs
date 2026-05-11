@@ -13,69 +13,24 @@ namespace iShopping.Data
 
         public DbSet<Budget> Budgets { get; set; }
 
-        public DbSet<Purchase> Purchases { get; set; }
+        public DbSet<ShoppingList> ShoppingLists { get; set; }
 
-        public DbSet<ItemType> ItemTypes { get; set; }
-
-        public DbSet<Item> Items { get; set; }
+        public DbSet<ProductType> ProductTypes { get; set; }
+        public DbSet<Product> Products { get; set; }
 
         public DbSet<PlannedItem> PlannedItems { get; set; }
-
         public DbSet<UnplannedItem> UnplannedItems { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder options)
         {
+            // Requer uma instância do SQL Server Express instalada localmente, tem de ter o nome "SQLEXPRESS"
+            // SQL Server Express Standard
             options.UseSqlServer("Server=.\\SQLEXPRESS;Database=iShopping;Trusted_Connection=True;TrustServerCertificate=True");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-            // =========================
-            // BUDGET
-            // =========================
-            modelBuilder.Entity<Budget>()
-                .HasOne(b => b.CreatedBy)
-                .WithMany(u => u.CreatedBudgets)
-                .HasForeignKey(b => b.CreatedById)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<Budget>()
-                .HasOne(b => b.UpdatedBy)
-                .WithMany(u => u.UpdatedBudgets)
-                .HasForeignKey(b => b.UpdatedById)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            // =========================
-            // PURCHASE
-            // =========================
-            modelBuilder.Entity<Purchase>()
-                .HasOne(p => p.CreatedBy)
-                .WithMany(u => u.CreatedPurchases)
-                .HasForeignKey(p => p.CreatedById)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<Purchase>()
-                .HasOne(p => p.ClosedBy)
-                .WithMany(u => u.ClosedPurchases)
-                .HasForeignKey(p => p.ClosedById)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            // =========================
-            // PLANNED ITEM
-            // =========================
-            modelBuilder.Entity<PlannedItem>()
-                .HasOne(p => p.CreatedBy)
-                .WithMany(u => u.CreatedPlannedItems)
-                .HasForeignKey(p => p.CreatedById)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<PlannedItem>()
-                .HasOne(p => p.UpdatedBy)
-                .WithMany(u => u.UpdatedPlannedItems)
-                .HasForeignKey(p => p.UpdatedById)
-                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

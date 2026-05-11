@@ -1,35 +1,18 @@
-﻿namespace iShopping.Data.Models
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
+using System.Text;
+
+namespace iShopping.Data.Models
 {
-    public class PlannedItem
+    public class PlannedItem : Item
     {
-        public Guid Id { get; set; }
+        [Required, NotNull]
+        public decimal PlannedQuantity { get; set; } = 0m;
 
-        public Guid PurchaseId { get; set; }
+        [Required, NotNull]
+        public bool Acquired { get; set; } = false;
 
-        public Guid ItemId { get; set; }
-
-        public decimal PlannedQuantity { get; set; }
-
-        public decimal AcquiredQuantity { get; set; }
-
-        public decimal UnitPrice { get; set; }
-
-        public bool Acquired { get; set; }
-
-        public Guid CreatedById { get; set; }
-
-        public Guid UpdatedById { get; set; }
-
-        public DateTime CreatedAt { get; set; }
-
-        public DateTime UpdatedAt { get; set; }
-
-        public Purchase Purchase { get; set; } = null!;
-
-        public Item Item { get; set; } = null!;
-
-        public User CreatedBy { get; set; } = null!;
-
-        public User UpdatedBy { get; set; } = null!;
     }
 }

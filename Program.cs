@@ -16,6 +16,17 @@ namespace iShopping
             services.AddSingleton<SessionState>();
             services.AddDbContext<AppDbContext>();
 
+            // Controllers
+            services.AddScoped<UserController>();
+            services.AddScoped<ProductTypeController>();
+            services.AddScoped<BudgetController>();
+
+            // Forms
+            services.AddTransient<MainForm>();
+            services.AddTransient<LoginForm>();
+            services.AddTransient<RegisterForm>();
+            services.AddTransient<ProductTypesForm>();
+            services.AddTransient<BudgetsForm>();
             services.AddControllers();
             services.AddForms();
 

@@ -17,7 +17,7 @@
 
         private void ItemTypesButton_Click(object sender, EventArgs e)
         {
-            Program.NavigateTo<ItemTypesForm>(_provider);
+            Program.NavigateTo<ProductTypesForm>(_provider);
         }
     }
 }

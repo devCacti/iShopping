@@ -5,8 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace iShopping.Controllers
 {
-    public sealed class ItemTypeController(AppDbContext db) : CrudController<ItemType>(db)
+    public sealed class ProductTypeController(AppDbContext db) : CrudController<ProductType>(db)
     {
-        protected override DbSet<ItemType> DbSet => Db.ItemTypes;
+        protected override DbSet<ProductType> DbSet => Db.ProductTypes;
     }
 }
