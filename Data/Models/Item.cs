@@ -1,19 +1,33 @@
-﻿namespace iShopping.Data.Models
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
+using System.Text;
+
+namespace iShopping.Data.Models
 {
-    public class Item
+    // O "Item" é uma classe base que não vai servir de estrutura para a base de dados, ou seja, não haverá uma tabela "Itens" na base de dados.
+    // É apenas uma classe base para as classes "PlannedItem" e "UnplannedItem".
+    public abstract class Item
     {
-        public Guid Id { get; set; }
+        [Key]
+        public Guid Id { get; set; } = Guid.NewGuid();
 
-        public required string Name { get; set; }
+        [Required]
+        public decimal QuantityObtained { get; set; } = 0m;
 
-        public string? Description { get; set; }
+        [Required]
+        public decimal UnitPrice { get; set; } = 0m;
 
-        public Guid ItemTypeId { get; set; }
+        [Required, NotNull]
+        public virtual ShoppingList ShoppingList { get; set; } = null!;
 
-        public ItemType ItemType { get; set; } = null!;
+        // Foreign Keys
+        public Guid ProductId { get; set; }
 
-        public ICollection<PlannedItem> PlannedItems { get; set; } = new List<PlannedItem>();
-
-        public ICollection<UnplannedItem> UnplannedItems { get; set; } = new List<UnplannedItem>();
+        [Required, NotNull]
+        [ForeignKey(nameof(ProductId))]
+        public virtual Product Product { get; set; } = null!;
     }
 }

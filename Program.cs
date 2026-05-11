@@ -20,14 +20,14 @@ namespace iShopping
 
             // Controllers
             services.AddScoped<UserController>();
-            services.AddScoped<ItemTypeController>();
+            services.AddScoped<ProductTypeController>();
             services.AddScoped<BudgetController>();
 
             // Forms
             services.AddTransient<MainForm>();
             services.AddTransient<LoginForm>();
             services.AddTransient<RegisterForm>();
-            services.AddTransient<ItemTypesForm>();
+            services.AddTransient<ProductTypesForm>();
             services.AddTransient<BudgetsForm>();
 
             ServiceProvider provider = services.BuildServiceProvider();
@@ -35,7 +35,7 @@ namespace iShopping
             ApplicationConfiguration.Initialize();
 
             ApplicationContext context = provider.GetRequiredService<ApplicationContext>();
-            context.MainForm = provider.GetRequiredService<ItemTypesForm>();
+            context.MainForm = provider.GetRequiredService<ProductTypesForm>();
 
             Application.Run(context);
         }

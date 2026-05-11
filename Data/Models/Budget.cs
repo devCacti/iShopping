@@ -1,27 +1,34 @@
-﻿namespace iShopping.Data.Models
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
+using System.Text;
+
+namespace iShopping.Data.Models
 {
     public class Budget
     {
-        public Guid Id { get; set; }
+        [Key]
+        public Guid Id { get; set; } = Guid.NewGuid();
 
-        public required string Name { get; set; }
+        [Required, NotNull]
+        public string Name { get; set; } = string.Empty;
 
-        public required int Month { get; set; }
+        [Required, NotNull]
+        public int Month { get; set; }
 
-        public required int Year { get; set; }
+        [Required, NotNull]
+        public int Year { get; set; }
 
-        public required int MaxValue { get; set; }
+        [Required, NotNull]
+        public decimal MaxValue { get; set; }
 
-        public Guid CreatedById { get; set; }
+        // Foreign Keys
+        public Guid CreatedByUserId { get; set; }
 
-        public Guid UpdatedById { get; set; }
-
-        public DateTime CreatedAt { get; set; }
-
-        public DateTime UpdatedAt { get; set; }
-
-        public User CreatedBy { get; set; } = null!;
-
-        public User UpdatedBy { get; set; } = null!;
+        [Required, NotNull]
+        [ForeignKey(nameof(CreatedByUserId))]
+        public virtual User CreatedByUser { get; set; } = null!;
     }
 }

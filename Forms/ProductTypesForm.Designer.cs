@@ -1,6 +1,6 @@
 ﻿namespace iShopping.Forms
 {
-    partial class ItemTypesForm
+    partial class ProductTypesForm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            _itemTypes = new DataGridView();
+            _productTypes = new DataGridView();
             label1 = new Label();
             label2 = new Label();
             _nameTextBox = new TextBox();
@@ -37,17 +37,17 @@
             _saveButton = new Button();
             _editButton = new Button();
             _deleteButton = new Button();
-            ((System.ComponentModel.ISupportInitialize)_itemTypes).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)_productTypes).BeginInit();
             SuspendLayout();
             // 
-            // _itemTypes
+            // _productTypes
             // 
-            _itemTypes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            _itemTypes.Location = new Point(12, 12);
-            _itemTypes.Name = "_itemTypes";
-            _itemTypes.RowHeadersWidth = 51;
-            _itemTypes.Size = new Size(548, 274);
-            _itemTypes.TabIndex = 0;
+            _productTypes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            _productTypes.Location = new Point(12, 12);
+            _productTypes.Name = "_productTypes";
+            _productTypes.RowHeadersWidth = 51;
+            _productTypes.Size = new Size(548, 274);
+            _productTypes.TabIndex = 0;
             // 
             // label1
             // 
@@ -131,17 +131,17 @@
             Controls.Add(_nameTextBox);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(_itemTypes);
-            Name = "ItemTypesForm";
-            Text = "ItemTypesForm";
-            ((System.ComponentModel.ISupportInitialize)_itemTypes).EndInit();
+            Controls.Add(_productTypes);
+            Name = "ProductTypesForm";
+            Text = "ProductTypesForm";
+            ((System.ComponentModel.ISupportInitialize)_productTypes).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView _itemTypes;
+        private DataGridView _productTypes;
         private Label label1;
         private Label label2;
         private TextBox _nameTextBox;

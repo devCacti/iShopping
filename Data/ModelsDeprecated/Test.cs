@@ -1,4 +1,4 @@
-﻿namespace iShopping.Data.Models
+﻿namespace iShopping.Data.ModelsDeprecated
 {
     public class ItemEntry
     {

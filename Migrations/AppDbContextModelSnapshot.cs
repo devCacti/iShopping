@@ -28,14 +28,11 @@ namespace iShopping.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("CreatedById")
+                    b.Property<Guid>("CreatedByUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("MaxValue")
-                        .HasColumnType("int");
+                    b.Property<decimal>("MaxValue")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Month")
                         .HasColumnType("int");
@@ -44,63 +41,14 @@ namespace iShopping.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("UpdatedById")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<int>("Year")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CreatedById");
-
-                    b.HasIndex("UpdatedById");
+                    b.HasIndex("CreatedByUserId");
 
                     b.ToTable("Budgets");
-                });
-
-            modelBuilder.Entity("iShopping.Data.Models.Item", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid>("ItemTypeId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ItemTypeId");
-
-                    b.ToTable("Items");
-                });
-
-            modelBuilder.Entity("iShopping.Data.Models.ItemType", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ItemTypes");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.PlannedItem", b =>
@@ -112,53 +60,78 @@ namespace iShopping.Migrations
                     b.Property<bool>("Acquired")
                         .HasColumnType("bit");
 
-                    b.Property<decimal>("AcquiredQuantity")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("CreatedById")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("ItemId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<decimal>("PlannedQuantity")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<Guid>("PurchaseId")
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("QuantityObtained")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ShoppingListId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("UnitPrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("UpdatedById")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("CreatedById");
+                    b.HasIndex("ProductId");
 
-                    b.HasIndex("ItemId");
-
-                    b.HasIndex("PurchaseId");
-
-                    b.HasIndex("UpdatedById");
+                    b.HasIndex("ShoppingListId");
 
                     b.ToTable("PlannedItems");
                 });
 
-            modelBuilder.Entity("iShopping.Data.Models.Purchase", b =>
+            modelBuilder.Entity("iShopping.Data.Models.Product", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("ClosedAt")
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("ProductTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductTypeId");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("iShopping.Data.Models.ProductType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProductTypes");
+                });
+
+            modelBuilder.Entity("iShopping.Data.Models.ShoppingList", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("ClosedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid?>("ClosedById")
@@ -170,9 +143,18 @@ namespace iShopping.Migrations
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("IsClosed")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -180,7 +162,9 @@ namespace iShopping.Migrations
 
                     b.HasIndex("CreatedById");
 
-                    b.ToTable("Purchases");
+                    b.HasIndex("UpdatedById");
+
+                    b.ToTable("ShoppingLists");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.UnplannedItem", b =>
@@ -189,34 +173,26 @@ namespace iShopping.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("CreatedById")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("ItemId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("PurchaseId")
+                    b.Property<Guid>("ProductId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<decimal>("Quantity")
+                    b.Property<decimal>("QuantityObtained")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ShoppingListId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("UnitPrice")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CreatedById");
+                    b.HasIndex("ProductId");
 
-                    b.HasIndex("ItemId");
-
-                    b.HasIndex("PurchaseId");
+                    b.HasIndex("ShoppingListId");
 
                     b.ToTable("UnplannedItems");
                 });
@@ -228,7 +204,6 @@ namespace iShopping.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PasswordHash")
@@ -246,146 +221,97 @@ namespace iShopping.Migrations
 
             modelBuilder.Entity("iShopping.Data.Models.Budget", b =>
                 {
-                    b.HasOne("iShopping.Data.Models.User", "CreatedBy")
-                        .WithMany("CreatedBudgets")
-                        .HasForeignKey("CreatedById")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("iShopping.Data.Models.User", "UpdatedBy")
-                        .WithMany("UpdatedBudgets")
-                        .HasForeignKey("UpdatedById")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("CreatedBy");
-
-                    b.Navigation("UpdatedBy");
-                });
-
-            modelBuilder.Entity("iShopping.Data.Models.Item", b =>
-                {
-                    b.HasOne("iShopping.Data.Models.ItemType", "ItemType")
-                        .WithMany("Items")
-                        .HasForeignKey("ItemTypeId")
+                    b.HasOne("iShopping.Data.Models.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("ItemType");
+                    b.Navigation("CreatedByUser");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.PlannedItem", b =>
                 {
-                    b.HasOne("iShopping.Data.Models.User", "CreatedBy")
-                        .WithMany("CreatedPlannedItems")
-                        .HasForeignKey("CreatedById")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("iShopping.Data.Models.Item", "Item")
-                        .WithMany("PlannedItems")
-                        .HasForeignKey("ItemId")
+                    b.HasOne("iShopping.Data.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("iShopping.Data.Models.Purchase", "Purchase")
+                    b.HasOne("iShopping.Data.Models.ShoppingList", "ShoppingList")
                         .WithMany("PlannedItems")
-                        .HasForeignKey("PurchaseId")
+                        .HasForeignKey("ShoppingListId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("iShopping.Data.Models.User", "UpdatedBy")
-                        .WithMany("UpdatedPlannedItems")
-                        .HasForeignKey("UpdatedById")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("Product");
 
-                    b.Navigation("CreatedBy");
-
-                    b.Navigation("Item");
-
-                    b.Navigation("Purchase");
-
-                    b.Navigation("UpdatedBy");
+                    b.Navigation("ShoppingList");
                 });
 
-            modelBuilder.Entity("iShopping.Data.Models.Purchase", b =>
+            modelBuilder.Entity("iShopping.Data.Models.Product", b =>
+                {
+                    b.HasOne("iShopping.Data.Models.ProductType", "ProductType")
+                        .WithMany("Products")
+                        .HasForeignKey("ProductTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ProductType");
+                });
+
+            modelBuilder.Entity("iShopping.Data.Models.ShoppingList", b =>
                 {
                     b.HasOne("iShopping.Data.Models.User", "ClosedBy")
-                        .WithMany("ClosedPurchases")
-                        .HasForeignKey("ClosedById")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .WithMany()
+                        .HasForeignKey("ClosedById");
 
-                    b.HasOne("iShopping.Data.Models.User", "CreatedBy")
-                        .WithMany("CreatedPurchases")
-                        .HasForeignKey("CreatedById")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("ClosedBy");
-
-                    b.Navigation("CreatedBy");
-                });
-
-            modelBuilder.Entity("iShopping.Data.Models.UnplannedItem", b =>
-                {
                     b.HasOne("iShopping.Data.Models.User", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("iShopping.Data.Models.Item", "Item")
-                        .WithMany("UnplannedItems")
-                        .HasForeignKey("ItemId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("iShopping.Data.Models.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById");
 
-                    b.HasOne("iShopping.Data.Models.Purchase", "Purchase")
-                        .WithMany("UnplannedItems")
-                        .HasForeignKey("PurchaseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("ClosedBy");
 
                     b.Navigation("CreatedBy");
 
-                    b.Navigation("Item");
-
-                    b.Navigation("Purchase");
+                    b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("iShopping.Data.Models.Item", b =>
+            modelBuilder.Entity("iShopping.Data.Models.UnplannedItem", b =>
+                {
+                    b.HasOne("iShopping.Data.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("iShopping.Data.Models.ShoppingList", "ShoppingList")
+                        .WithMany("UnplannedItems")
+                        .HasForeignKey("ShoppingListId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("ShoppingList");
+                });
+
+            modelBuilder.Entity("iShopping.Data.Models.ProductType", b =>
+                {
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("iShopping.Data.Models.ShoppingList", b =>
                 {
                     b.Navigation("PlannedItems");
 
                     b.Navigation("UnplannedItems");
-                });
-
-            modelBuilder.Entity("iShopping.Data.Models.ItemType", b =>
-                {
-                    b.Navigation("Items");
-                });
-
-            modelBuilder.Entity("iShopping.Data.Models.Purchase", b =>
-                {
-                    b.Navigation("PlannedItems");
-
-                    b.Navigation("UnplannedItems");
-                });
-
-            modelBuilder.Entity("iShopping.Data.Models.User", b =>
-                {
-                    b.Navigation("ClosedPurchases");
-
-                    b.Navigation("CreatedBudgets");
-
-                    b.Navigation("CreatedPlannedItems");
-
-                    b.Navigation("CreatedPurchases");
-
-                    b.Navigation("UpdatedBudgets");
-
-                    b.Navigation("UpdatedPlannedItems");
                 });
 #pragma warning restore 612, 618
         }
