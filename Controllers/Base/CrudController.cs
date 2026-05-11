@@ -9,14 +9,16 @@ namespace iShopping.Controllers.Base
 
         protected abstract DbSet<T> DbSet { get; }
 
-        public async Task<IEnumerable<T>> GetAllAsync()
+        protected virtual IQueryable<T> Query => DbSet;
+
+        public virtual async Task<IEnumerable<T>> GetAllAsync()
         {
-            return await DbSet.ToListAsync();
+            return await Query.ToListAsync();
         }
 
-        public async Task<T?> GetAsync(Guid id)
+        public virtual async Task<T?> GetAsync(Guid id)
         {
-            return await DbSet.FindAsync(id);
+            return await Query.FirstOrDefaultAsync(e => EF.Property<Guid>(e, "Id") == id);
         }
 
         public virtual async Task AddAsync(T entity)

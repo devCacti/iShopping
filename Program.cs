@@ -1,5 +1,5 @@
-using iShopping.Controllers;
 using iShopping.Data;
+using iShopping.Extentions;
 using iShopping.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,8 +14,6 @@ namespace iShopping
 
             services.AddSingleton<ApplicationContext>();
             services.AddSingleton<SessionState>();
-
-            // Database
             services.AddDbContext<AppDbContext>();
 
             // Controllers
@@ -29,13 +27,15 @@ namespace iShopping
             services.AddTransient<RegisterForm>();
             services.AddTransient<ProductTypesForm>();
             services.AddTransient<BudgetsForm>();
+            services.AddControllers();
+            services.AddForms();
 
             ServiceProvider provider = services.BuildServiceProvider();
 
             ApplicationConfiguration.Initialize();
 
             ApplicationContext context = provider.GetRequiredService<ApplicationContext>();
-            context.MainForm = provider.GetRequiredService<ProductTypesForm>();
+            context.MainForm = provider.GetRequiredService<ItemsForm>();
 
             Application.Run(context);
         }
