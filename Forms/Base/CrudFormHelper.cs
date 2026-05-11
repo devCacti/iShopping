@@ -151,7 +151,10 @@ namespace iShopping.Forms.Base
         {
             IEnumerable<T> all = await _controller.GetAllAsync();
 
-            _form.DataGridView.DataSource = Filter != null ? all.Where(Filter) : all;
+            _form.DataGridView.DataSource = Filter != null
+                ? all.Where(Filter).ToList()
+                : all.ToList();
+
             _form.DataGridView.Refresh();
         }
     }

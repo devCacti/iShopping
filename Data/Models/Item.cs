@@ -8,12 +8,14 @@
 
         public string? Description { get; set; }
 
-        public Guid ItemTypeId { get; set; }
+        public required Guid ItemTypeId { get; set; }
 
         public ItemType ItemType { get; set; } = null!;
 
         public ICollection<PlannedItem> PlannedItems { get; set; } = new List<PlannedItem>();
 
         public ICollection<UnplannedItem> UnplannedItems { get; set; } = new List<UnplannedItem>();
+
+        public string ItemTypeName => ItemType?.Name ?? "<Unknown>";
     }
 }
