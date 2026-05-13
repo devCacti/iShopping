@@ -1,9 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using iShopping.Data.Models.Base;
+using System.ComponentModel.DataAnnotations;
 
 namespace iShopping.Data.Models
 {
-    public class Budget
+    public class Budget : AuditableEntity
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
@@ -16,20 +16,5 @@ namespace iShopping.Data.Models
         public required int Year { get; set; }
 
         public required decimal MaxValue { get; set; }
-
-        public DateTime CreatedAt { get; set; }
-
-        public DateTime? UpdatedAt { get; set; }
-
-        public Guid CreatedById { get; set; }
-
-        public Guid? UpdatedById { get; set; }
-
-        [Required]
-        [ForeignKey(nameof(CreatedById))]
-        public virtual User CreatedBy { get; set; } = null!;
-
-        [ForeignKey(nameof(UpdatedById))]
-        public virtual User? UpdatedBy { get; set; }
     }
 }

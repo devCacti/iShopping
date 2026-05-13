@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace iShopping.Data.Models
+namespace iShopping.Data.Models.Base
 {
     /// <summary>
     /// O <see cref="Item"/> é uma classe base que não vai servir de estrutura para a 

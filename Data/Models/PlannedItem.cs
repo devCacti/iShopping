@@ -1,4 +1,6 @@
-﻿namespace iShopping.Data.Models
+﻿using iShopping.Data.Models.Base;
+
+namespace iShopping.Data.Models
 {
     public class PlannedItem : Item
     {
