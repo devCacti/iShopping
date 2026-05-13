@@ -1,12 +1,13 @@
-﻿using iShopping.Data;
+﻿using iShopping.Controllers.Base;
+using iShopping.Data;
 using iShopping.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace iShopping.Controllers
 {
-    public sealed class UserController(AppDbContext db)
+    public sealed class UserController(AppDbContext db) : CrudController<User>(db)
     {
-        private readonly AppDbContext _db = db;
+        protected override DbSet<User> DbSet => Db.Users;
 
         public async Task<User> RegisterAsync(string username, string password, string name)
         {
@@ -15,20 +16,17 @@ namespace iShopping.Controllers
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Name cannot be empty.", nameof(name));
 
-            if (_db.Users.Any(u => u.Username == username))
+            if (DbSet.Any(u => u.Username == username))
                 throw new InvalidOperationException("Username already exists.");
 
             User user = new()
             {
-                Id = Guid.NewGuid(),
+                Name = name.Trim(),
                 Username = username.Trim(),
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
-                Name = name.Trim()
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(password)
             };
 
-            await _db.Users.AddAsync(user);
-            await _db.SaveChangesAsync();
-
+            await AddAsync(user);
             return user;
         }
 
@@ -36,7 +34,7 @@ namespace iShopping.Controllers
         {
             ValidateCredentials(username, password);
 
-            User? user = await _db.Users.FirstOrDefaultAsync(u => u.Username == username.Trim());
+            User? user = await Db.Users.FirstOrDefaultAsync(u => u.Username == username.Trim());
 
             if (user == null || !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
                 throw new InvalidOperationException("Invalid username or password.");

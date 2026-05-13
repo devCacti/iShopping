@@ -16,7 +16,6 @@ namespace iShopping
             services.AddSingleton<SessionState>();
             services.AddDbContext<AppDbContext>();
 
-            // Forms
             services.AddControllers();
             services.AddForms();
 
@@ -25,7 +24,7 @@ namespace iShopping
             ApplicationConfiguration.Initialize();
 
             ApplicationContext context = provider.GetRequiredService<ApplicationContext>();
-            context.MainForm = provider.GetRequiredService<ItemsForm>();
+            context.MainForm = provider.GetRequiredService<ProductsForm>();
 
             Application.Run(context);
         }

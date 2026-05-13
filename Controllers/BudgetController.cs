@@ -13,12 +13,18 @@ namespace iShopping.Controllers
         {
             User user = sessionState.CurrentUser ?? throw new InvalidOperationException("User not logged in.");
 
+            budget.CreatedBy = user;
+            budget.CreatedAt = DateTime.UtcNow;
+
             await base.AddAsync(budget);
         }
 
         public override async Task UpdateAsync(Budget budget)
         {
             User user = sessionState.CurrentUser ?? throw new InvalidOperationException("User not logged in.");
+
+            budget.UpdatedBy = user;
+            budget.UpdatedAt = DateTime.UtcNow;
 
             await base.UpdateAsync(budget);
         }
