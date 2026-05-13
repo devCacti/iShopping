@@ -11,6 +11,9 @@ namespace iShopping.Data.Models
         [Required]
         public required string Name { get; set; }
 
+        [Required]
+        public string MeasurementUnit { get; set; } = "unid.";
+
         public string? Description { get; set; }
 
         public Guid ProductTypeId { get; set; }

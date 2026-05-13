@@ -39,110 +39,153 @@
             label2 = new Label();
             _filterComboBox = new ComboBox();
             label3 = new Label();
+            _productTypesButton = new Button();
+            label4 = new Label();
+            _measuringUnitTextBox = new TextBox();
             ((System.ComponentModel.ISupportInitialize)_products).BeginInit();
             SuspendLayout();
             // 
             // _products
             // 
             _products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            _products.Location = new Point(12, 12);
+            _products.Location = new Point(10, 9);
+            _products.Margin = new Padding(3, 2, 3, 2);
             _products.Name = "_products";
             _products.RowHeadersWidth = 51;
-            _products.Size = new Size(576, 262);
+            _products.Size = new Size(504, 196);
             _products.TabIndex = 0;
             // 
             // _newButton
             // 
-            _newButton.Location = new Point(594, 207);
+            _newButton.Location = new Point(520, 155);
+            _newButton.Margin = new Padding(3, 2, 3, 2);
             _newButton.Name = "_newButton";
-            _newButton.Size = new Size(94, 29);
+            _newButton.Size = new Size(82, 22);
             _newButton.TabIndex = 1;
             _newButton.Text = "New";
             _newButton.UseVisualStyleBackColor = true;
             // 
             // _editButton
             // 
-            _editButton.Location = new Point(594, 242);
+            _editButton.Location = new Point(520, 182);
+            _editButton.Margin = new Padding(3, 2, 3, 2);
             _editButton.Name = "_editButton";
-            _editButton.Size = new Size(94, 29);
+            _editButton.Size = new Size(82, 22);
             _editButton.TabIndex = 2;
             _editButton.Text = "Edit";
             _editButton.UseVisualStyleBackColor = true;
             // 
             // _saveButton
             // 
-            _saveButton.Location = new Point(694, 207);
+            _saveButton.Location = new Point(607, 155);
+            _saveButton.Margin = new Padding(3, 2, 3, 2);
             _saveButton.Name = "_saveButton";
-            _saveButton.Size = new Size(94, 29);
+            _saveButton.Size = new Size(82, 22);
             _saveButton.TabIndex = 3;
             _saveButton.Text = "Save";
             _saveButton.UseVisualStyleBackColor = true;
             // 
             // _deleteButton
             // 
-            _deleteButton.Location = new Point(694, 242);
+            _deleteButton.Location = new Point(607, 182);
+            _deleteButton.Margin = new Padding(3, 2, 3, 2);
             _deleteButton.Name = "_deleteButton";
-            _deleteButton.Size = new Size(94, 29);
+            _deleteButton.Size = new Size(82, 22);
             _deleteButton.TabIndex = 4;
             _deleteButton.Text = "Delete";
             _deleteButton.UseVisualStyleBackColor = true;
             // 
             // _nameTextBox
             // 
-            _nameTextBox.Location = new Point(594, 35);
+            _nameTextBox.Location = new Point(520, 26);
+            _nameTextBox.Margin = new Padding(3, 2, 3, 2);
             _nameTextBox.Name = "_nameTextBox";
-            _nameTextBox.Size = new Size(194, 27);
+            _nameTextBox.Size = new Size(170, 23);
             _nameTextBox.TabIndex = 5;
             // 
             // _productTypeComboBox
             // 
             _productTypeComboBox.FormattingEnabled = true;
-            _productTypeComboBox.Location = new Point(594, 92);
+            _productTypeComboBox.Location = new Point(520, 122);
+            _productTypeComboBox.Margin = new Padding(3, 2, 3, 2);
             _productTypeComboBox.Name = "_productTypeComboBox";
-            _productTypeComboBox.Size = new Size(194, 28);
+            _productTypeComboBox.Size = new Size(170, 23);
             _productTypeComboBox.TabIndex = 6;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(594, 12);
+            label1.Location = new Point(520, 9);
             label1.Name = "label1";
-            label1.Size = new Size(49, 20);
+            label1.Size = new Size(39, 15);
             label1.TabIndex = 7;
             label1.Text = "Name";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(594, 65);
+            label2.Location = new Point(520, 105);
             label2.Name = "label2";
-            label2.Size = new Size(95, 20);
+            label2.Size = new Size(77, 15);
             label2.TabIndex = 8;
             label2.Text = "Product Type";
             // 
             // _filterComboBox
             // 
             _filterComboBox.FormattingEnabled = true;
-            _filterComboBox.Location = new Point(12, 305);
+            _filterComboBox.Location = new Point(10, 229);
+            _filterComboBox.Margin = new Padding(3, 2, 3, 2);
             _filterComboBox.Name = "_filterComboBox";
-            _filterComboBox.Size = new Size(141, 28);
+            _filterComboBox.Size = new Size(169, 23);
             _filterComboBox.TabIndex = 9;
             _filterComboBox.SelectedIndexChanged += FilterComboBox_SelectedIndexChanged;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(12, 282);
+            label3.Location = new Point(12, 212);
             label3.Name = "label3";
-            label3.Size = new Size(43, 20);
+            label3.Size = new Size(34, 15);
             label3.TabIndex = 10;
             label3.Text = "Filtro";
             // 
+            // _productTypesButton
+            // 
+            _productTypesButton.Location = new Point(367, 229);
+            _productTypesButton.Name = "_productTypesButton";
+            _productTypesButton.Size = new Size(147, 23);
+            _productTypesButton.TabIndex = 11;
+            _productTypesButton.Text = "Edit Product Types";
+            _productTypesButton.UseVisualStyleBackColor = true;
+            _productTypesButton.Click += ProductTypesButton_Click;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(520, 58);
+            label4.Name = "label4";
+            label4.Size = new Size(88, 15);
+            label4.TabIndex = 13;
+            label4.Text = "Measuring Unit";
+            // 
+            // _measuringUnitTextBox
+            // 
+            _measuringUnitTextBox.Enabled = false;
+            _measuringUnitTextBox.Location = new Point(520, 75);
+            _measuringUnitTextBox.Margin = new Padding(3, 2, 3, 2);
+            _measuringUnitTextBox.Name = "_measuringUnitTextBox";
+            _measuringUnitTextBox.PlaceholderText = "(To be Implemented)";
+            _measuringUnitTextBox.Size = new Size(170, 23);
+            _measuringUnitTextBox.TabIndex = 14;
+            // 
             // ProductsForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(700, 283);
+            Controls.Add(_measuringUnitTextBox);
+            Controls.Add(label4);
+            Controls.Add(_productTypesButton);
             Controls.Add(label3);
             Controls.Add(_filterComboBox);
             Controls.Add(label2);
@@ -154,6 +197,7 @@
             Controls.Add(_editButton);
             Controls.Add(_newButton);
             Controls.Add(_products);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "ProductsForm";
             Text = "Products";
             ((System.ComponentModel.ISupportInitialize)_products).EndInit();
@@ -174,5 +218,8 @@
         private Label label2;
         private ComboBox _filterComboBox;
         private Label label3;
+        private Button _productTypesButton;
+        private Label label4;
+        private TextBox _measuringUnitTextBox;
     }
 }

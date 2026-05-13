@@ -59,7 +59,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("Budgets");
+                    b.ToTable("Budgets", (string)null);
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.PlannedItem", b =>
@@ -92,7 +92,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("ShoppingListId");
 
-                    b.ToTable("PlannedItems");
+                    b.ToTable("PlannedItems", (string)null);
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.Product", b =>
@@ -102,6 +102,10 @@ namespace iShopping.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MeasurementUnit")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -115,7 +119,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("ProductTypeId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", (string)null);
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.ProductType", b =>
@@ -133,7 +137,7 @@ namespace iShopping.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductTypes");
+                    b.ToTable("ProductTypes", (string)null);
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.ShoppingList", b =>
@@ -172,7 +176,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("ShoppingLists");
+                    b.ToTable("ShoppingLists", (string)null);
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.UnplannedItem", b =>
@@ -202,7 +206,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("ShoppingListId");
 
-                    b.ToTable("UnplannedItems");
+                    b.ToTable("UnplannedItems", (string)null);
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.User", b =>
@@ -227,7 +231,7 @@ namespace iShopping.Migrations
                     b.HasIndex("Username")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.Budget", b =>
