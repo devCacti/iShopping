@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace iShopping.Controllers
 {
-    public sealed class UserController(AppDbContext db) : CrudController<User>(db)
+    public sealed class UserController(AppDbContext db, SessionState session) : CrudController<User>(db, session)
     {
         protected override DbSet<User> DbSet => Db.Users;
 

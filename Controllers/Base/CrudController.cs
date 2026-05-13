@@ -1,11 +1,14 @@
 ﻿using iShopping.Data;
+using iShopping.Data.Models.Base;
 using Microsoft.EntityFrameworkCore;
 
 namespace iShopping.Controllers.Base
 {
-    public abstract class CrudController<T>(AppDbContext db) where T : class
+    public abstract class CrudController<T>(AppDbContext db, SessionState session) where T : class
     {
         protected readonly AppDbContext Db = db;
+
+        protected readonly SessionState Session = session;
 
         protected abstract DbSet<T> DbSet { get; }
 
@@ -23,12 +26,30 @@ namespace iShopping.Controllers.Base
 
         public virtual async Task AddAsync(T entity)
         {
+            if (entity is AuditableEntity auditableEntity)
+            {
+                if (Session.CurrentUser == null)
+                    throw new InvalidOperationException($"Must be logged in to add a {typeof(T).Name}.");
+
+                auditableEntity.CreatedAt = DateTime.UtcNow;
+                auditableEntity.CreatedBy = Session.CurrentUser;
+            }
+
             await DbSet.AddAsync(entity);
             await Db.SaveChangesAsync();
         }
 
         public virtual async Task UpdateAsync(T entity)
         {
+            if (entity is AuditableEntity auditableEntity)
+            {
+                if (Session.CurrentUser == null)
+                    throw new InvalidOperationException($"Must be logged in to update a {typeof(T).Name}.");
+
+                auditableEntity.UpdatedAt = DateTime.UtcNow;
+                auditableEntity.UpdatedBy = Session.CurrentUser;
+            }
+
             DbSet.Update(entity);
             await Db.SaveChangesAsync();
         }
