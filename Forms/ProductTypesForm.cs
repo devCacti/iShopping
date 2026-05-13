@@ -72,7 +72,7 @@ namespace iShopping.Forms
 
             if (string.IsNullOrEmpty(name))
             {
-                MessageBox.Show("O nome do tipo de artigo é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("O nome do tipo de produto é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 

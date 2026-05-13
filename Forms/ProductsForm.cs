@@ -4,20 +4,23 @@ using iShopping.Forms.Base;
 
 namespace iShopping.Forms
 {
-    public partial class ItemsForm : Form, ICrudForm<Product>
+    public partial class ProductsForm : Form, ICrudForm<Product>
     {
         private readonly CrudFormHelper<Product, ProductController> _crud;
 
         private readonly ProductTypeController _productTypeController;
 
         public Button NewButton => _newButton;
+
         public Button SaveButton => _saveButton;
+
         public Button EditButton => _editButton;
+
         public Button DeleteButton => _deleteButton;
 
-        public DataGridView DataGridView => _items;
+        public DataGridView DataGridView => _products;
 
-        public ItemsForm(ProductController productController, ProductTypeController productTypeController)
+        public ProductsForm(ProductController productController, ProductTypeController productTypeController)
         {
             InitializeComponent();
             SetupGridView();
@@ -41,12 +44,12 @@ namespace iShopping.Forms
 
         private void SetupGridView()
         {
-            _items.AutoGenerateColumns = false;
-            _items.Columns.Clear();
-            _items.Columns.AddRange([
+            _products.AutoGenerateColumns = false;
+            _products.Columns.Clear();
+            _products.Columns.AddRange([
                 new DataGridViewTextBoxColumn { HeaderText = "Name", DataPropertyName = "Name", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill },
                 new DataGridViewTextBoxColumn { HeaderText = "Description", DataPropertyName = "Description", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill },
-                new DataGridViewTextBoxColumn { HeaderText = "Item Type", DataPropertyName = "ItemTypeName", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill }
+                new DataGridViewTextBoxColumn { HeaderText = "Product Type", DataPropertyName = "ProductTypeName", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill }
             ]);
         }
 
@@ -84,22 +87,26 @@ namespace iShopping.Forms
         public Product BuildEntity()
         {
             string name = _nameTextBox.Text.Trim();
-            ProductType? itemType = _productTypeComboBox.SelectedItem as ProductType ?? new ProductType();
+
+            if (_productTypeComboBox.SelectedItem is not ProductType productType)
+                throw new InvalidOperationException("O tipo de produto é obrigatório.");
 
             return new()
             {
                 Name = name,
-                ProductType = itemType
+                ProductType = productType
             };
         }
 
         public void ApplyFields(Product product)
         {
             string name = _nameTextBox.Text.Trim();
-            ProductType? itemType = _productTypeComboBox.SelectedItem as ProductType ?? new ProductType();
+
+            if (_productTypeComboBox.SelectedItem is not ProductType productType)
+                throw new InvalidOperationException("O tipo de produto é obrigatório.");
 
             product.Name = name;
-            product.ProductType = itemType;
+            product.ProductType = productType;
         }
 
         public void PopulateFields(Product product)
@@ -114,13 +121,13 @@ namespace iShopping.Forms
 
             if (string.IsNullOrEmpty(name))
             {
-                MessageBox.Show("O nome do tipo de artigo é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("O nome do tipo de produto é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
             if (_productTypeComboBox.SelectedItem is not ProductType)
             {
-                MessageBox.Show("O tipo de artigo é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("O tipo de produto é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 

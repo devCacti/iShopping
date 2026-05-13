@@ -54,7 +54,6 @@
             _budgets.RowHeadersWidth = 51;
             _budgets.Size = new Size(535, 283);
             _budgets.TabIndex = 0;
-            _budgets.CellClick += Budgets_CellClick;
             // 
             // _newButton
             // 
@@ -64,7 +63,6 @@
             _newButton.TabIndex = 1;
             _newButton.Text = "New";
             _newButton.UseVisualStyleBackColor = true;
-            _newButton.Click += NewButton_Click;
             // 
             // _saveButton
             // 
@@ -74,7 +72,6 @@
             _saveButton.TabIndex = 2;
             _saveButton.Text = "Save";
             _saveButton.UseVisualStyleBackColor = true;
-            _saveButton.Click += SaveButton_Click;
             // 
             // _editButton
             // 
@@ -84,7 +81,6 @@
             _editButton.TabIndex = 3;
             _editButton.Text = "Edit";
             _editButton.UseVisualStyleBackColor = true;
-            _editButton.Click += EditButton_Click;
             // 
             // _deleteButton
             // 
@@ -94,7 +90,6 @@
             _deleteButton.TabIndex = 4;
             _deleteButton.Text = "Delete";
             _deleteButton.UseVisualStyleBackColor = true;
-            _deleteButton.Click += DeleteButton_Click;
             // 
             // _nameTextBox
             // 

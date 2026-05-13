@@ -1,15 +1,22 @@
 ﻿using iShopping.Controllers;
 using iShopping.Data.Models;
+using iShopping.Forms.Base;
 
 namespace iShopping.Forms
 {
-    public partial class BudgetsForm : Form
+    public partial class BudgetsForm : Form, ICrudForm<Budget>
     {
-        private readonly BudgetController _budgetController;
+        private readonly CrudFormHelper<Budget, BudgetController> _crud;
 
-        private readonly ObservableValue<Budget?> _selectedBudget;
+        public Button NewButton => _newButton;
 
-        private readonly ObservableValue<bool> _isEditing;
+        public Button SaveButton => _saveButton;
+
+        public Button EditButton => _editButton;
+
+        public Button DeleteButton => _deleteButton;
+
+        public DataGridView DataGridView => _budgets;
 
         public BudgetsForm(BudgetController budgetController)
         {
@@ -17,214 +24,16 @@ namespace iShopping.Forms
             SetupGridView();
             SetupControls();
 
-            _budgetController = budgetController;
+            _crud = new(this, budgetController);
 
-            _selectedBudget = new(null);
-            _isEditing = new(false);
-
-            _selectedBudget.ValueChanged += OnSelectedBudgetChanged;
-            _isEditing.ValueChanged += OnIsEditingChanged;
-
-            _selectedBudget.ForceNotify();
-            _isEditing.ForceNotify();
+            _crud.SelectedItem.ForceNotify();
+            _crud.IsEditing.ForceNotify();
         }
 
         protected override async void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            await RefreshBudgets();
-        }
-
-        #region Control Event Handlers
-
-        private async void NewButton_Click(object sender, EventArgs e)
-        {
-            string name = _nameTextBox.Text.Trim();
-            int month = _monthComboBox.SelectedIndex + 1;
-            int year = (int)_yearNumericUpDown.Value;
-            int maxValue = (int)_maxValueNumericUpDown.Value;
-
-            if (string.IsNullOrEmpty(name))
-            {
-                MessageBox.Show("O nome do orçamento é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            if (month == -1)
-            {
-                MessageBox.Show("O mês do orçamento é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            try
-            {
-                await _budgetController.AddAsync(new Budget()
-                {
-                    Name = name,
-                    Month = month,
-                    Year = year,
-                    MaxValue = maxValue,
-                });
-
-                await RefreshBudgets();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ocorreu um erro ao criar o orçamento. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                ClearFields();
-            }
-        }
-
-        private async void SaveButton_Click(object sender, EventArgs e)
-        {
-            if (_selectedBudget.Value == null)
-            {
-                MessageBox.Show("Nenhum tipo de artigo selecionado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            string name = _nameTextBox.Text.Trim();
-            int month = _monthComboBox.SelectedIndex + 1;
-            int year = (int)_yearNumericUpDown.Value;
-            int maxValue = (int)_maxValueNumericUpDown.Value;
-
-            ValidateInput(name, month, year, maxValue);
-
-            string oldName = _selectedBudget.Value.Name;
-            int oldMonth = _selectedBudget.Value.Month;
-            int oldYear = _selectedBudget.Value.Year;
-            decimal oldMaxValue = _selectedBudget.Value.MaxValue;
-
-            _selectedBudget.Value.Name = name;
-            _selectedBudget.Value.Month = month;
-            _selectedBudget.Value.Year = year;
-            _selectedBudget.Value.MaxValue = maxValue;
-
-            try
-            {
-                await _budgetController.UpdateAsync(_selectedBudget.Value);
-                await RefreshBudgets();
-            }
-            catch (Exception ex)
-            {
-                _selectedBudget.Value.Name = oldName;
-                _selectedBudget.Value.Month = oldMonth;
-                _selectedBudget.Value.Year = oldYear;
-                _selectedBudget.Value.MaxValue = oldMaxValue;
-
-                MessageBox.Show($"Ocorreu um erro ao atualizar o orçamento. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                ClearFields();
-            }
-        }
-
-        private void EditButton_Click(object sender, EventArgs e)
-        {
-            if (_selectedBudget.Value == null)
-            {
-                MessageBox.Show("Nenhum tipo de artigo selecionado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            _nameTextBox.Text = _selectedBudget.Value.Name;
-            _monthComboBox.SelectedIndex = _selectedBudget.Value.Month - 1;
-            _yearNumericUpDown.Value = _selectedBudget.Value.Year;
-            _maxValueNumericUpDown.Value = _selectedBudget.Value.MaxValue;
-
-            _isEditing.Value = true;
-        }
-
-        private async void DeleteButton_Click(object sender, EventArgs e)
-        {
-            if (_selectedBudget.Value == null)
-            {
-                MessageBox.Show("Nenhum tipo de artigo selecionado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show("Tem a certeza?", "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-            if (confirm != DialogResult.Yes)
-                return;
-
-            try
-            {
-                await _budgetController.DeleteAsync(_selectedBudget.Value.Id);
-                await RefreshBudgets();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ocorreu um erro ao eliminar o tipo de artigo. \n {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                _selectedBudget.Value = null;
-            }
-        }
-
-        private void Budgets_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            int index = e.RowIndex;
-
-            if (index < 0)
-            {
-                _selectedBudget.Value = null;
-                return;
-            }
-
-            if (_budgets.Rows[index].DataBoundItem is not Budget budget)
-            {
-                MessageBox.Show("Não foi possível obter o tipo de artigo selecionado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            _selectedBudget.Value = budget;
-        }
-
-        #endregion
-
-        #region Event Handlers
-
-        private void OnSelectedBudgetChanged(Budget? budget)
-        {
-            bool hasSelection = budget != null;
-
-            _editButton.Enabled = hasSelection && !_isEditing.Value;
-            _deleteButton.Enabled = hasSelection && !_isEditing.Value;
-        }
-
-        private void OnIsEditingChanged(bool isEditing)
-        {
-            bool hasSelection = _selectedBudget.Value != null;
-
-            _newButton.Enabled = !isEditing;
-            _editButton.Enabled = !isEditing && hasSelection;
-            _deleteButton.Enabled = !isEditing && hasSelection;
-            _saveButton.Enabled = isEditing;
-        }
-
-        #endregion
-
-        #region Helpers
-
-        private void ClearFields()
-        {
-            _nameTextBox.Clear();
-            _nameTextBox.Focus();
-
-            _isEditing.Value = false;
-            _selectedBudget.Value = null;
-        }
-
-        private async Task RefreshBudgets()
-        {
-            _budgets.DataSource = await _budgetController.GetAllAsync();
-            _budgets.Refresh();
+            await _crud.RefreshAsync();
         }
 
         private void SetupGridView()
@@ -286,33 +95,84 @@ namespace iShopping.Forms
             _monthComboBox.ValueMember = "Value";
         }
 
-        private static void ValidateInput(string name, int month, int year, int maxValue)
+        public Budget BuildEntity()
         {
+            string name = _nameTextBox.Text.Trim();
+            int month = _monthComboBox.SelectedIndex + 1;
+            int year = (int)_yearNumericUpDown.Value;
+            decimal maxValue = (int)_maxValueNumericUpDown.Value;
+
+            return new()
+            {
+                Name = name,
+                Month = month,
+                Year = year,
+                MaxValue = maxValue
+            };
+        }
+
+        public void ApplyFields(Budget item)
+        {
+            string name = _nameTextBox.Text.Trim();
+            int month = _monthComboBox.SelectedIndex + 1;
+            int year = (int)_yearNumericUpDown.Value;
+            decimal maxValue = (int)_maxValueNumericUpDown.Value;
+
+            item.Name = name;
+            item.Month = month;
+            item.Year = year;
+            item.MaxValue = maxValue;
+        }
+
+        public void PopulateFields(Budget item)
+        {
+            _nameTextBox.Text = item.Name;
+            _monthComboBox.SelectedIndex = item.Month - 1;
+            _yearNumericUpDown.Value = item.Year;
+            _maxValueNumericUpDown.Value = item.MaxValue;
+        }
+
+        public bool ValidateInput()
+        {
+            string name = _nameTextBox.Text.Trim();
+            int month = _monthComboBox.SelectedIndex + 1;
+            int year = (int)_yearNumericUpDown.Value;
+            decimal maxValue = (int)_maxValueNumericUpDown.Value;
+
             if (string.IsNullOrEmpty(name))
             {
                 MessageBox.Show("O nome do orçamento é obrigatório.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                return false;
             }
 
             if (month < 1 || month > 12)
             {
                 MessageBox.Show("O mês do orçamento é inválido.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                return false;
             }
 
             if (year < 2000 || year > 2100)
             {
                 MessageBox.Show("O ano do orçamento é inválido.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                return false;
             }
 
             if (maxValue < 0)
             {
                 MessageBox.Show("O valor máximo do orçamento não pode ser negativo.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                return false;
             }
+
+            return true;
         }
 
-        #endregion
+        public void ClearFields()
+        {
+            _nameTextBox.Clear();
+            _nameTextBox.Focus();
+
+            _crud.IsEditing.Value = false;
+            _crud.SelectedItem.Value = null;
+        }
     }
 }

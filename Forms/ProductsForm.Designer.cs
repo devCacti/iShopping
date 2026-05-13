@@ -1,6 +1,6 @@
 ﻿namespace iShopping.Forms
 {
-    partial class ItemsForm
+    partial class ProductsForm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            _items = new DataGridView();
+            _products = new DataGridView();
             _newButton = new Button();
             _editButton = new Button();
             _saveButton = new Button();
@@ -39,17 +39,17 @@
             label2 = new Label();
             _filterComboBox = new ComboBox();
             label3 = new Label();
-            ((System.ComponentModel.ISupportInitialize)_items).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)_products).BeginInit();
             SuspendLayout();
             // 
-            // _items
+            // _products
             // 
-            _items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            _items.Location = new Point(12, 12);
-            _items.Name = "_items";
-            _items.RowHeadersWidth = 51;
-            _items.Size = new Size(576, 262);
-            _items.TabIndex = 0;
+            _products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            _products.Location = new Point(12, 12);
+            _products.Name = "_products";
+            _products.RowHeadersWidth = 51;
+            _products.Size = new Size(576, 262);
+            _products.TabIndex = 0;
             // 
             // _newButton
             // 
@@ -94,11 +94,11 @@
             _nameTextBox.Size = new Size(194, 27);
             _nameTextBox.TabIndex = 5;
             // 
-            // _itemTypeComboBox
+            // _productTypeComboBox
             // 
             _productTypeComboBox.FormattingEnabled = true;
             _productTypeComboBox.Location = new Point(594, 92);
-            _productTypeComboBox.Name = "_itemTypeComboBox";
+            _productTypeComboBox.Name = "_productTypeComboBox";
             _productTypeComboBox.Size = new Size(194, 28);
             _productTypeComboBox.TabIndex = 6;
             // 
@@ -116,9 +116,9 @@
             label2.AutoSize = true;
             label2.Location = new Point(594, 65);
             label2.Name = "label2";
-            label2.Size = new Size(74, 20);
+            label2.Size = new Size(95, 20);
             label2.TabIndex = 8;
-            label2.Text = "Item Type";
+            label2.Text = "Product Type";
             // 
             // _filterComboBox
             // 
@@ -138,7 +138,7 @@
             label3.TabIndex = 10;
             label3.Text = "Filtro";
             // 
-            // ItemsForm
+            // ProductsForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -153,17 +153,17 @@
             Controls.Add(_saveButton);
             Controls.Add(_editButton);
             Controls.Add(_newButton);
-            Controls.Add(_items);
-            Name = "ItemsForm";
-            Text = "ItemsForm";
-            ((System.ComponentModel.ISupportInitialize)_items).EndInit();
+            Controls.Add(_products);
+            Name = "ProductsForm";
+            Text = "Products";
+            ((System.ComponentModel.ISupportInitialize)_products).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView _items;
+        private DataGridView _products;
         private Button _newButton;
         private Button _editButton;
         private Button _saveButton;

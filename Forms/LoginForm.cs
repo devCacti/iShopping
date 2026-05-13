@@ -11,13 +11,16 @@ namespace iShopping.Forms
     {
         private readonly UserController _userController;
 
+        private readonly SessionState _session;
+
         private readonly IServiceProvider _provider;
 
-        public LoginForm(UserController userController, IServiceProvider provider)
+        public LoginForm(UserController userController, SessionState session, IServiceProvider provider)
         {
             InitializeComponent();
 
             _userController = userController;
+            _session = session;
             _provider = provider;
         }
 
@@ -29,7 +32,7 @@ namespace iShopping.Forms
             try
             {
                 _loginButton.Enabled = false;
-                await _userController.LoginAsync(username, password);
+                _session.Login(await _userController.LoginAsync(username, password));
 
                 Program.NavigateTo<MainForm>(_provider);
             }

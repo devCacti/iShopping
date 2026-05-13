@@ -1,6 +1,6 @@
 ﻿namespace iShopping.Forms
 {
-    partial class PurchaseForm
+    partial class ShoppingListForm
     {
         /// <summary>
         /// Required designer variable.
