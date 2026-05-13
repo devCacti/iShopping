@@ -10,6 +10,8 @@ namespace iShopping.Forms
 
         private readonly ProductTypeController _productTypeController;
 
+        private readonly IServiceProvider _service;
+
         public Button NewButton => _newButton;
 
         public Button SaveButton => _saveButton;
@@ -20,13 +22,14 @@ namespace iShopping.Forms
 
         public DataGridView DataGridView => _products;
 
-        public ProductsForm(ProductController productController, ProductTypeController productTypeController)
+        public ProductsForm(ProductController productController, ProductTypeController productTypeController, IServiceProvider service)
         {
             InitializeComponent();
             SetupGridView();
 
             _crud = new(this, productController);
             _productTypeController = productTypeController;
+            _service = service;
 
             _crud.Filter = FilterProduct;
 
@@ -142,6 +145,11 @@ namespace iShopping.Forms
 
             _crud.IsEditing.Value = false;
             _crud.SelectedItem.Value = null;
+        }
+
+        private void ProductTypesButton_Click(object sender, EventArgs e)
+        {
+            Program.NavigateTo<ProductTypesForm>(_service);
         }
 
         private record ProductTypeFilter(string Label, ProductType? ProductType);
