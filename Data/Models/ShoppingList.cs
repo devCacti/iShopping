@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
 namespace iShopping.Data.Models
 {
@@ -12,37 +8,35 @@ namespace iShopping.Data.Models
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
 
-        [Required, NotNull]
-        public string Name { get; set; } = string.Empty;
+        [Required]
+        public required string Name { get; set; }
 
-        [Required, NotNull]
-        public bool IsClosed { get; set; }
+        public DateTime CreatedAt { get; set; }
 
+        public DateTime? UpdatedAt { get; set; }
 
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime ClosedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? ClosedAt { get; set; }
 
+        public Guid CreatedById { get; set; }
 
-        // -- FOREIGN KEYS --
-        public Guid CreatedById { get; set; }   // Campo obrigatório
-        public Guid? UpdatedById { get; set; }  // Campo opcional
-        public Guid? ClosedById { get; set; }   // Campo opcional, pode nunca ter sido fechado
+        public Guid? UpdatedById { get; set; }
 
-        // Propriedades de navegação (Lazy Loading)
+        public Guid? ClosedById { get; set; }
+
         [Required]
         [ForeignKey(nameof(CreatedById))]
         public virtual User CreatedBy { get; set; } = null!;
 
-
         [ForeignKey(nameof(UpdatedById))]
-        public virtual User? UpdatedBy { get; set; } = null!;
-
+        public virtual User? UpdatedBy { get; set; }
 
         [ForeignKey(nameof(ClosedById))]
-        public virtual User? ClosedBy { get; set; } = null!;
+        public virtual User? ClosedBy { get; set; }
 
         public virtual ICollection<PlannedItem>? PlannedItems { get; set; }
+
         public virtual ICollection<UnplannedItem>? UnplannedItems { get; set; }
+
+        public bool IsClosed => ClosedAt != null && ClosedById != null;
     }
 }

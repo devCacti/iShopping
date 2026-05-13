@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
 namespace iShopping.Data.Models
 {
@@ -12,15 +8,17 @@ namespace iShopping.Data.Models
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
 
-        [Required, NotNull]
-        public string Name { get; set; } = string.Empty;
+        [Required]
+        public required string Name { get; set; }
 
         public string? Description { get; set; }
 
         public Guid ProductTypeId { get; set; }
 
-        [Required, NotNull]
+        [Required]
         [ForeignKey(nameof(ProductTypeId))]
         public virtual ProductType ProductType { get; set; } = null!;
+
+        public string ProductTypeName => ProductType?.Name ?? "N/A";
     }
 }

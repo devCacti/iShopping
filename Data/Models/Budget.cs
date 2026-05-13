@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
 namespace iShopping.Data.Models
 {
@@ -12,23 +8,28 @@ namespace iShopping.Data.Models
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
 
-        [Required, NotNull]
-        public string Name { get; set; } = string.Empty;
+        [Required]
+        public required string Name { get; set; }
 
-        [Required, NotNull]
-        public int Month { get; set; }
+        public required int Month { get; set; }
 
-        [Required, NotNull]
-        public int Year { get; set; }
+        public required int Year { get; set; }
 
-        [Required, NotNull]
-        public decimal MaxValue { get; set; }
+        public required decimal MaxValue { get; set; }
 
-        // Foreign Keys
-        public Guid CreatedByUserId { get; set; }
+        public DateTime CreatedAt { get; set; }
 
-        [Required, NotNull]
-        [ForeignKey(nameof(CreatedByUserId))]
-        public virtual User CreatedByUser { get; set; } = null!;
+        public DateTime? UpdatedAt { get; set; }
+
+        public Guid CreatedById { get; set; }
+
+        public Guid? UpdatedById { get; set; }
+
+        [Required]
+        [ForeignKey(nameof(CreatedById))]
+        public virtual User CreatedBy { get; set; } = null!;
+
+        [ForeignKey(nameof(UpdatedById))]
+        public virtual User? UpdatedBy { get; set; }
     }
 }
