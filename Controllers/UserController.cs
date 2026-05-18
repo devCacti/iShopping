@@ -13,9 +13,6 @@ namespace iShopping.Controllers
         {
             ValidateCredentials(username, password);
 
-            if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Name cannot be empty.", nameof(name));
-
             if (DbSet.Any(u => u.Username == username))
                 throw new InvalidOperationException("Username already exists.");
 
