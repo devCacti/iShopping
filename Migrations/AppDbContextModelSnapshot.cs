@@ -59,7 +59,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("Budgets", (string)null);
+                    b.ToTable("Budgets");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.PlannedItem", b =>
@@ -92,7 +92,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("ShoppingListId");
 
-                    b.ToTable("PlannedItems", (string)null);
+                    b.ToTable("PlannedItems");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.Product", b =>
@@ -119,7 +119,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("ProductTypeId");
 
-                    b.ToTable("Products", (string)null);
+                    b.ToTable("Products");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.ProductType", b =>
@@ -137,7 +137,7 @@ namespace iShopping.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductTypes", (string)null);
+                    b.ToTable("ProductTypes");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.ShoppingList", b =>
@@ -176,7 +176,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("ShoppingLists", (string)null);
+                    b.ToTable("ShoppingLists");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.UnplannedItem", b =>
@@ -206,7 +206,7 @@ namespace iShopping.Migrations
 
                     b.HasIndex("ShoppingListId");
 
-                    b.ToTable("UnplannedItems", (string)null);
+                    b.ToTable("UnplannedItems");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.User", b =>
@@ -231,21 +231,20 @@ namespace iShopping.Migrations
                     b.HasIndex("Username")
                         .IsUnique();
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("iShopping.Data.Models.Budget", b =>
                 {
                     b.HasOne("iShopping.Data.Models.User", "CreatedBy")
-                        .WithMany()
+                        .WithMany("CreatedBudgets")
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("iShopping.Data.Models.User", "UpdatedBy")
-                        .WithMany()
-                        .HasForeignKey("UpdatedById")
-                        .OnDelete(DeleteBehavior.NoAction);
+                        .WithMany("EditedBudgets")
+                        .HasForeignKey("UpdatedById");
 
                     b.Navigation("CreatedBy");
 
@@ -286,19 +285,17 @@ namespace iShopping.Migrations
                 {
                     b.HasOne("iShopping.Data.Models.User", "ClosedBy")
                         .WithMany()
-                        .HasForeignKey("ClosedById")
-                        .OnDelete(DeleteBehavior.NoAction);
+                        .HasForeignKey("ClosedById");
 
                     b.HasOne("iShopping.Data.Models.User", "CreatedBy")
-                        .WithMany()
+                        .WithMany("CreatedShoppingLists")
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("iShopping.Data.Models.User", "UpdatedBy")
-                        .WithMany()
-                        .HasForeignKey("UpdatedById")
-                        .OnDelete(DeleteBehavior.NoAction);
+                        .WithMany("EditedShoppingLists")
+                        .HasForeignKey("UpdatedById");
 
                     b.Navigation("ClosedBy");
 
@@ -336,6 +333,17 @@ namespace iShopping.Migrations
                     b.Navigation("PlannedItems");
 
                     b.Navigation("UnplannedItems");
+                });
+
+            modelBuilder.Entity("iShopping.Data.Models.User", b =>
+                {
+                    b.Navigation("CreatedBudgets");
+
+                    b.Navigation("CreatedShoppingLists");
+
+                    b.Navigation("EditedBudgets");
+
+                    b.Navigation("EditedShoppingLists");
                 });
 #pragma warning restore 612, 618
         }
