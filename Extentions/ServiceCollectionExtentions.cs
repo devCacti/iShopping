@@ -24,6 +24,7 @@ namespace iShopping.Extentions
             services.AddScoped<ProductTypeController>();
             services.AddScoped<ProductController>();
             services.AddScoped<BudgetController>();
+            services.AddScoped<ShoppingListController>();
 
             return services;
         }

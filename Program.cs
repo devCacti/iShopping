@@ -15,6 +15,7 @@ namespace iShopping
             services.AddSingleton<ApplicationContext>();
             services.AddSingleton<SessionState>();
             services.AddDbContext<AppDbContext>();
+            services.AddTransient<CsvExporter>();
 
             services.AddControllers();
             services.AddForms();

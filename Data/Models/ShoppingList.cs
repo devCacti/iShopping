@@ -19,9 +19,9 @@ namespace iShopping.Data.Models
         [ForeignKey(nameof(ClosedById))]
         public virtual User? ClosedBy { get; set; }
 
-        public virtual ICollection<PlannedItem>? PlannedItems { get; set; }
+        public ICollection<PlannedItem> PlannedItems { get; set; } = [];
 
-        public virtual ICollection<UnplannedItem>? UnplannedItems { get; set; }
+        public ICollection<UnplannedItem> UnplannedItems { get; set; } = [];
 
         public bool IsClosed => ClosedAt != null && ClosedById != null;
     }
