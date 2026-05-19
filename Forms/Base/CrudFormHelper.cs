@@ -1,4 +1,5 @@
 ﻿using iShopping.Controllers.Base;
+using Microsoft.EntityFrameworkCore;
 
 namespace iShopping.Forms.Base
 {
@@ -149,7 +150,7 @@ namespace iShopping.Forms.Base
 
         public async Task RefreshAsync()
         {
-            IEnumerable<T> all = await _controller.GetAllAsync();
+            IEnumerable<T> all = await _controller.Query().ToListAsync();
 
             _form.DataGridView.DataSource = Filter != null
                 ? all.Where(Filter).ToList()

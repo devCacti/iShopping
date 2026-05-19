@@ -12,16 +12,11 @@ namespace iShopping.Controllers.Base
 
         protected abstract DbSet<T> DbSet { get; }
 
-        protected virtual IQueryable<T> Query => DbSet;
+        public virtual IQueryable<T> Query() => DbSet;
 
-        public virtual async Task<IEnumerable<T>> GetAllAsync()
+        public virtual async Task<T?> GetByIdAsync(Guid id)
         {
-            return await Query.ToListAsync();
-        }
-
-        public virtual async Task<T?> GetAsync(Guid id)
-        {
-            return await Query.FirstOrDefaultAsync(e => EF.Property<Guid>(e, "Id") == id);
+            return await Query().FirstOrDefaultAsync(e => EF.Property<Guid>(e, "Id") == id);
         }
 
         public virtual async Task AddAsync(T entity)
@@ -62,7 +57,7 @@ namespace iShopping.Controllers.Base
 
         public async Task DeleteAsync(Guid id)
         {
-            T? entity = await GetAsync(id);
+            T? entity = await GetByIdAsync(id);
 
             if (entity != null)
                 await DeleteAsync(entity);
