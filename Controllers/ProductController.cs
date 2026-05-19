@@ -9,6 +9,6 @@ namespace iShopping.Controllers
     {
         protected override DbSet<Product> DbSet => Db.Products;
 
-        protected override IQueryable<Product> Query => DbSet.Include(i => i.ProductType);
+        public override IQueryable<Product> Query() => DbSet.Include(i => i.ProductType);
     }
 }

@@ -9,13 +9,9 @@ namespace iShopping.Controllers
     {
         protected override DbSet<ShoppingList> DbSet => Db.ShoppingLists;
 
-        public async Task<List<ShoppingList>> GetClosedShoppingLists(User user)
+        public IQueryable<ShoppingList> QueryClosed()
         {
-            return await Db.ShoppingLists
-                .Where(s => s.ClosedBy == user && s.ClosedAt != null)
-                .Include(s => s.PlannedItems).ThenInclude(p => p.Product)
-                .Include(s => s.UnplannedItems).ThenInclude(u => u.Product)
-                .ToListAsync();
+            return Db.ShoppingLists.Where(s => s.ClosedAt != null);
         }
     }
 }

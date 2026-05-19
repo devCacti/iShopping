@@ -1,5 +1,6 @@
 ﻿using iShopping.Controllers;
 using iShopping.Data.Models;
+using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using System.Text;
 
@@ -34,10 +35,14 @@ namespace iShopping
 
         public async Task Export(User user, string filePath)
         {
-            List<ShoppingList> shoppingLists = await _shoppingListController.GetClosedShoppingLists(user);
-            List<CsvExportRow> rows = await MapToCsvRows(shoppingLists);
+            List<ShoppingList> shoppingLists = await _shoppingListController
+                .QueryClosed()
+                .Where(list => list.ClosedBy == user)
+                .Include(s => s.PlannedItems).ThenInclude(p => p.Product)
+                .Include(s => s.UnplannedItems).ThenInclude(u => u.Product)
+                .ToListAsync();
 
-            WriteRowsToFile(rows, filePath);
+            WriteRowsToFile(await MapToCsvRows(shoppingLists), filePath);
         }
 
         private static void WriteRowsToFile(List<CsvExportRow> rows, string filePath)

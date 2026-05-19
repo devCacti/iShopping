@@ -1,6 +1,7 @@
 ﻿using iShopping.Controllers;
 using iShopping.Data.Models;
 using iShopping.Forms.Base;
+using Microsoft.EntityFrameworkCore;
 
 namespace iShopping.Forms
 {
@@ -58,7 +59,7 @@ namespace iShopping.Forms
 
         private async Task LoadItemTypesAsync()
         {
-            IEnumerable<ProductType> productTypes = await _productTypeController.GetAllAsync();
+            IEnumerable<ProductType> productTypes = await _productTypeController.Query().ToListAsync();
 
             _productTypeComboBox.DataSource = productTypes;
             _productTypeComboBox.DisplayMember = "Name";
