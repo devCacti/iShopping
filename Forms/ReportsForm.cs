@@ -1,4 +1,6 @@
-﻿namespace iShopping.Forms
+﻿using iShopping.Controllers;
+
+namespace iShopping.Forms
 {
     /// <summary>
     /// Apresentação das listagens pedidas nos requisitos.
@@ -7,9 +9,23 @@
     /// </summary>
     public partial class ReportsForm : Form
     {
-        public ReportsForm()
+        private readonly BudgetController _budgetController;
+
+        private readonly ShoppingListController _shoppingListController;
+
+        public ReportsForm(BudgetController budgetController, ShoppingListController shoppingListController)
         {
+            _budgetController = budgetController;
+            _shoppingListController = shoppingListController;
+
             InitializeComponent();
+            SetupDataGridViewColumns();
+
+            _tabControl.Dock = DockStyle.Fill;
+            SetupStatisticsTab();
+            SetupSuggestionsTab();
+
+            _ = LoadData();
         }
     }
 }

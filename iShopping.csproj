@@ -21,6 +21,12 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.7" />
+    <Compile Update="Forms\ReportsStatistics.cs">
+      <DependentUpon>ReportsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\ReportsSuggestions.cs">
+      <DependentUpon>ReportsForm.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>
