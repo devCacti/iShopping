@@ -32,7 +32,7 @@
             _statisticsTabPage = new TabPage();
             _shoppingListsGridView = new DataGridView();
             _budgetsGridView = new DataGridView();
-            _sugestionsTabPage = new TabPage();
+            _suggestionsTabPage = new TabPage();
             _tabControl.SuspendLayout();
             _statisticsTabPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)_shoppingListsGridView).BeginInit();
@@ -42,7 +42,7 @@
             // _tabControl
             // 
             _tabControl.Controls.Add(_statisticsTabPage);
-            _tabControl.Controls.Add(_sugestionsTabPage);
+            _tabControl.Controls.Add(_suggestionsTabPage);
             _tabControl.Location = new Point(0, 2);
             _tabControl.Name = "_tabControl";
             _tabControl.SelectedIndex = 0;
@@ -81,13 +81,13 @@
             // 
             // _sugestionsTabPage
             // 
-            _sugestionsTabPage.Location = new Point(4, 29);
-            _sugestionsTabPage.Name = "_sugestionsTabPage";
-            _sugestionsTabPage.Padding = new Padding(3);
-            _sugestionsTabPage.Size = new Size(790, 414);
-            _sugestionsTabPage.TabIndex = 1;
-            _sugestionsTabPage.Text = "Sugestões";
-            _sugestionsTabPage.UseVisualStyleBackColor = true;
+            _suggestionsTabPage.Location = new Point(4, 29);
+            _suggestionsTabPage.Name = "_sugestionsTabPage";
+            _suggestionsTabPage.Padding = new Padding(3);
+            _suggestionsTabPage.Size = new Size(790, 414);
+            _suggestionsTabPage.TabIndex = 1;
+            _suggestionsTabPage.Text = "Sugestões";
+            _suggestionsTabPage.UseVisualStyleBackColor = true;
             // 
             // ReportsForm
             // 
@@ -109,7 +109,7 @@
 
         private TabControl _tabControl;
         private TabPage _statisticsTabPage;
-        private TabPage _sugestionsTabPage;
+        private TabPage _suggestionsTabPage;
         private DataGridView _shoppingListsGridView;
         private DataGridView _budgetsGridView;
     }
