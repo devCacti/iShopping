@@ -1,11 +1,12 @@
 ﻿using iShopping.Data;
 using iShopping.Data.Models;
+using iShopping.Forms;
 
 namespace iShopping
 {
-    public sealed class SessionState(AppDbContext db)
+    public sealed class SessionState()
     {
-        public User? CurrentUser { get; private set; } = db.Users.FirstOrDefault();
+        public User? CurrentUser { get; private set; }
 
         public bool IsLoggedIn => CurrentUser != null;
 
@@ -14,9 +15,10 @@ namespace iShopping
             CurrentUser = user;
         }
 
-        public void Logout()
+        public void Logout(IServiceProvider provider)
         {
             CurrentUser = null;
+            Program.NavigateTo<LoginForm>(provider);
         }
     }
 }

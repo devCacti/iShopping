@@ -27,6 +27,9 @@
     <Compile Update="Forms\ReportsSuggestions.cs">
       <DependentUpon>ReportsForm.cs</DependentUpon>
     </Compile>
+    <Compile Update="Forms\UsersManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 
 </Project>

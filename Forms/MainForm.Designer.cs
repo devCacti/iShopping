@@ -28,42 +28,46 @@
         /// </summary>
         private void InitializeComponent()
         {
-            _itemTypesButton = new Button();
-            button1 = new Button();
-            label1 = new Label();
+            _manageProductTypesButton = new Button();
+            _logoutButton = new Button();
+            _usernameLabel = new Label();
             label2 = new Label();
+            _manageShoppingListsButton = new Button();
+            _manageProductsButton = new Button();
+            _manageUsersButton = new Button();
             SuspendLayout();
             // 
-            // _itemTypesButton
+            // _manageProductTypesButton
             // 
-            _itemTypesButton.Location = new Point(98, 289);
-            _itemTypesButton.Margin = new Padding(3, 2, 3, 2);
-            _itemTypesButton.Name = "_itemTypesButton";
-            _itemTypesButton.Size = new Size(82, 22);
-            _itemTypesButton.TabIndex = 0;
-            _itemTypesButton.Text = "Item Types";
-            _itemTypesButton.UseVisualStyleBackColor = true;
-            _itemTypesButton.Click += ItemTypesButton_Click;
+            _manageProductTypesButton.Location = new Point(279, 237);
+            _manageProductTypesButton.Margin = new Padding(3, 2, 3, 2);
+            _manageProductTypesButton.Name = "_manageProductTypesButton";
+            _manageProductTypesButton.Size = new Size(150, 25);
+            _manageProductTypesButton.TabIndex = 0;
+            _manageProductTypesButton.Text = "Manage Product Types";
+            _manageProductTypesButton.UseVisualStyleBackColor = true;
+            _manageProductTypesButton.Click += ProductTypesButton_Click;
             // 
-            // button1
+            // _logoutButton
             // 
-            button1.Location = new Point(613, 8);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 31);
-            button1.TabIndex = 1;
-            button1.Text = "LogOut";
-            button1.UseVisualStyleBackColor = true;
+            _logoutButton.Location = new Point(613, 8);
+            _logoutButton.Name = "_logoutButton";
+            _logoutButton.Size = new Size(75, 31);
+            _logoutButton.TabIndex = 1;
+            _logoutButton.Text = "LogOut";
+            _logoutButton.UseVisualStyleBackColor = true;
+            _logoutButton.Click += LogOutButton_Click;
             // 
-            // label1
+            // _usernameLabel
             // 
-            label1.Font = new Font("Segoe UI", 12F);
-            label1.Location = new Point(408, 8);
-            label1.Name = "label1";
-            label1.RightToLeft = RightToLeft.Yes;
-            label1.Size = new Size(199, 30);
-            label1.TabIndex = 2;
-            label1.Text = "O nome do user fica aqui";
-            label1.TextAlign = ContentAlignment.MiddleLeft;
+            _usernameLabel.Font = new Font("Segoe UI", 12F);
+            _usernameLabel.Location = new Point(408, 8);
+            _usernameLabel.Name = "_usernameLabel";
+            _usernameLabel.RightToLeft = RightToLeft.Yes;
+            _usernameLabel.Size = new Size(199, 30);
+            _usernameLabel.TabIndex = 2;
+            _usernameLabel.Text = "O nome do user fica aqui";
+            _usernameLabel.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label2
             // 
@@ -75,29 +79,70 @@
             label2.TabIndex = 3;
             label2.Text = "Painel de Controlo";
             // 
+            // _manageShoppingListsButton
+            // 
+            _manageShoppingListsButton.Font = new Font("Segoe UI", 16F);
+            _manageShoppingListsButton.ImageAlign = ContentAlignment.TopCenter;
+            _manageShoppingListsButton.Location = new Point(51, 104);
+            _manageShoppingListsButton.Name = "_manageShoppingListsButton";
+            _manageShoppingListsButton.Size = new Size(150, 125);
+            _manageShoppingListsButton.TabIndex = 4;
+            _manageShoppingListsButton.Text = "Manage Shopping Lists";
+            _manageShoppingListsButton.UseVisualStyleBackColor = true;
+            _manageShoppingListsButton.Click += ManageShoppingListsButton_Click;
+            // 
+            // _manageProductsButton
+            // 
+            _manageProductsButton.Font = new Font("Segoe UI", 16F);
+            _manageProductsButton.Location = new Point(279, 107);
+            _manageProductsButton.Name = "_manageProductsButton";
+            _manageProductsButton.Size = new Size(150, 125);
+            _manageProductsButton.TabIndex = 5;
+            _manageProductsButton.Text = "Manage Products";
+            _manageProductsButton.UseVisualStyleBackColor = true;
+            _manageProductsButton.Click += ManageProductsButton_Click;
+            // 
+            // _manageUsersButton
+            // 
+            _manageUsersButton.Font = new Font("Segoe UI", 16F);
+            _manageUsersButton.Location = new Point(482, 107);
+            _manageUsersButton.Name = "_manageUsersButton";
+            _manageUsersButton.Size = new Size(150, 125);
+            _manageUsersButton.TabIndex = 6;
+            _manageUsersButton.Text = "Manage Users";
+            _manageUsersButton.UseVisualStyleBackColor = true;
+            _manageUsersButton.Click += ManageUsersButton_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(700, 338);
+            Controls.Add(_manageUsersButton);
+            Controls.Add(_manageProductsButton);
+            Controls.Add(_manageShoppingListsButton);
             Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(button1);
-            Controls.Add(_itemTypesButton);
+            Controls.Add(_usernameLabel);
+            Controls.Add(_logoutButton);
+            Controls.Add(_manageProductTypesButton);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(3, 2, 3, 2);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MainForm";
+            Load += MainForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Button _itemTypesButton;
-        private Button button1;
-        private Label label1;
+        private Button _manageProductTypesButton;
+        private Button _logoutButton;
+        private Label _usernameLabel;
         private Label label2;
+        private Button _manageShoppingListsButton;
+        private Button _manageProductsButton;
+        private Button _manageUsersButton;
     }
 }

@@ -153,7 +153,7 @@ namespace iShopping
 
             public required decimal PredictedQuantity;
 
-            public required int ActualQuantity;
+            public required decimal ActualQuantity;
 
             public required decimal UnitPrice;
         }

@@ -25,7 +25,7 @@ namespace iShopping
             ApplicationConfiguration.Initialize();
 
             ApplicationContext context = provider.GetRequiredService<ApplicationContext>();
-            context.MainForm = provider.GetRequiredService<ProductsForm>();
+            context.MainForm = provider.GetRequiredService<LoginForm>();
 
             Application.Run(context);
         }
