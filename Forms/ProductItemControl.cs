@@ -1,5 +1,7 @@
-﻿using iShopping.Data.Models;
+﻿using iShopping.Data;
+using iShopping.Data.Models;
 using iShopping.Data.Models.Base;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,9 +16,11 @@ namespace iShopping.Forms
     {
         private IItem _item;
         private event EventHandler _itemChanged;
+        private readonly AppDbContext _db;
 
-        public ProductItemControl(EventHandler? handler, IItem item, bool shoppingMode = false)
+        public ProductItemControl(EventHandler? handler, IItem item, AppDbContext db, bool shoppingMode = false)
         {
+            _db = db;
             InitializeComponent();
             _itemChanged += (sender, e) => handler?.Invoke(sender, e);
             _item = item;
@@ -48,7 +52,7 @@ namespace iShopping.Forms
             _itemChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        private void ProductItemControl_Load(object sender, EventArgs e)
+        private async void ProductItemControl_Load(object sender, EventArgs e)
         {
             _productNameCheckBox.Text = _item.Product.Name;
             _productQuantityAndUnitLabel.Text = $"{_item.Quantity} {_item.Product.MeasurementUnit}";

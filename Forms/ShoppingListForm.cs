@@ -20,9 +20,8 @@ namespace iShopping.Forms
         private readonly AppDbContext _db;
         private readonly ShoppingListController _shoppingListController;
 
-        private List<IItem>? _items;
-        private ShoppingList? _currentShoppingList;
-        private readonly User _currentUser;
+        private List<IItem> _items = new();
+        private ShoppingList _currentShoppingList = new ShoppingList { Name = "New List" };
 
         private CancellationTokenSource? _debounceToken;
 
@@ -36,13 +35,9 @@ namespace iShopping.Forms
             _db = db;
             _shoppingListController = shoppingListController;
 
-            try
+
+            if (_session.CurrentUser == null)
             {
-                _currentUser = _session.CurrentUser!;
-            }
-            catch
-            {
-                _currentUser = new User { Username = "NoName", PasswordHash = "NoHash" };
                 Program.NavigateTo<LoginForm>(_provider);
             }
         }
@@ -50,12 +45,10 @@ namespace iShopping.Forms
         {
             try
             {
-                _currentShoppingList = await _db.ShoppingLists.FirstOrDefaultAsync();
+                _currentShoppingList = await _db.ShoppingLists.FirstOrDefaultAsync() ?? new ShoppingList { Name = "New List" };
 
                 _newAndSaveListButton.Enabled = false;
 
-                _items = await _shoppingListController.GetItemsByListAsync(_currentShoppingList);
-                LoadItems(_items);
                 LoadProductsToProductsComboBox();
                 LoadShoppingListsToShoppingListsComboBox();
             }
@@ -88,14 +81,17 @@ namespace iShopping.Forms
         private void LoadItems(List<IItem> items)
         {
             _listItemsfLP.Controls.Clear();
+            List<ProductItemControl> products = new();
 
             foreach (var item in items)
             {
                 if (item is not PlannedItem) continue;
 
-                var productItemControl = new ProductItemControl(ItemChanged!, (PlannedItem)item);
-                _listItemsfLP.Controls.Add(productItemControl);
+                var productItemControl = new ProductItemControl(ItemChanged!, item, _db);
+                products.Add(productItemControl);
             }
+
+            _listItemsfLP.Controls.AddRange(products.ToArray());
         }
 
         private void ItemChanged(object sender, EventArgs e)
@@ -116,16 +112,26 @@ namespace iShopping.Forms
             }
         }
 
-        private void AddItemButton_Click(object sender, EventArgs e)
+        private async void AddItemButton_Click(object sender, EventArgs e)
         {
+            Product itemProduct = await _db.Products.FirstOrDefaultAsync(p => p.Id == ((Product)_productsComboBox.SelectedValue!).Id) ?? throw new InvalidOperationException("Selected product not found in the database.");
+
             PlannedItem newItem = new PlannedItem
             {
-                Product = (Product)_productsComboBox.SelectedValue!,
+                Product = itemProduct,
                 Quantity = _itemQuantityNUpDown.Value,
                 PlannedQuantity = _itemQuantityNUpDown.Value,
                 UnitPrice = _itemPricePerMeasureUnitNUpDown.Value,
                 Acquired = false
             };
+
+            _items.Add(newItem);
+            if (await _shoppingListController.AddItemToListAsync(_currentShoppingList, newItem, _db) == null)
+            {
+                MessageBox.Show("An error occurred while adding the item to the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            _listItemsfLP.Controls.Add(new ProductItemControl(ItemChanged!, newItem, _db));
         }
 
         private void ShoppingListForm_FormClosed(object sender, FormClosedEventArgs e)
@@ -137,13 +143,10 @@ namespace iShopping.Forms
         {
             if (!string.IsNullOrEmpty(_shoppingListsComboBox.Text))
             {
-                if (_currentShoppingList != null)
+                if (_currentShoppingList.Name == "New List")
                 {
-                    _currentShoppingList.Name = _shoppingListsComboBox.Text;
-                    await _shoppingListController.UpdateAsync(_currentShoppingList);
-                }
-                else if (_shoppingListsComboBox.Text != "New List")
                     _currentShoppingList = await _shoppingListController.CreateNewListAsync(_shoppingListsComboBox.Text, _session);
+                }
             }
             LoadShoppingListsToShoppingListsComboBox();
         }
@@ -153,9 +156,14 @@ namespace iShopping.Forms
             ConfigureNewAndSaveButton();
         }
 
-        private void ShoppingListsComboBox_IndexChanged(object sender, EventArgs e)
+        private async void ShoppingListsComboBox_IndexChanged(object sender, EventArgs e)
         {
-            _currentShoppingList = _shoppingListsComboBox.SelectedItem as ShoppingList;
+            _currentShoppingList = _shoppingListsComboBox.SelectedItem as ShoppingList ?? throw new InvalidOperationException("Selected item is not a valid shopping list.");
+
+            _items = ShoppingListController.GetItemsFromList(_currentShoppingList);
+
+            LoadItems(_items);
+            ConfigureNewAndSaveButton();
         }
 
         private async void ConfigureNewAndSaveButton()
@@ -166,11 +174,11 @@ namespace iShopping.Forms
 
             bool isNameEmpty = string.IsNullOrWhiteSpace(_shoppingListsComboBox.Text);
             bool nameExists = await _shoppingListController.ListExistsWithName(_shoppingListsComboBox.Text, token);
-            bool isCurrentListNull = !await _shoppingListController.ListExistsWithName(_currentShoppingList!.Name ?? string.Empty, token);
+            bool isCurrentListNull = _shoppingListsComboBox.Text == "New List";
             bool enabled = !isNameEmpty && !nameExists;
 
-            _newAndSaveListButton.Enabled = enabled;
-            _newAndSaveListButton.Text = enabled && isCurrentListNull ? "New List" : "Save List";
+            _newAndSaveListButton.Enabled = enabled && !isCurrentListNull;
+            _newAndSaveListButton.Text = enabled && _currentShoppingList.Name == "New List" ? "New List" : "Save List";
         }
     }
 }

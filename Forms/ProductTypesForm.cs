@@ -18,7 +18,9 @@ namespace iShopping.Forms
 
         public DataGridView DataGridView => _productTypes;
 
-        public ProductTypesForm(ProductTypeController itemTypeController)
+        private readonly IServiceProvider _provider;
+
+        public ProductTypesForm(ProductTypeController itemTypeController, IServiceProvider provider)
         {
             InitializeComponent();
             SetupGridView();
@@ -27,6 +29,7 @@ namespace iShopping.Forms
 
             _crud.SelectedItem.ForceNotify();
             _crud.IsEditing.ForceNotify();
+            _provider = provider;
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -87,6 +90,11 @@ namespace iShopping.Forms
 
             _crud.IsEditing.Value = false;
             _crud.SelectedItem.Value = null;
+        }
+
+        private void ProductTypesForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Program.NavigateTo<MainForm>(_provider);
         }
     }
 }
