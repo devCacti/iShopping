@@ -87,15 +87,61 @@ namespace iShopping.Forms
             {
                 if (item is not PlannedItem) continue;
 
-                var productItemControl = new ProductItemControl(ItemChanged!, item, _db);
+                var productItemControl = new ProductItemControl(item, _db);
+                productItemControl.ItemChanged += ItemChanged;
+                productItemControl.DeleteItem += ItemDeleted;
                 products.Add(productItemControl);
             }
 
             _listItemsfLP.Controls.AddRange(products.ToArray());
         }
 
-        private void ItemChanged(object sender, EventArgs e)
+        private void ItemChanged(object? sender, EventArgs e)
         {
+            ProductItemControl? senderControl = sender as ProductItemControl;
+
+            if (senderControl == null || senderControl.Item == null)
+            {
+                MessageBox.Show("An error occurred while trying to update the item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            int controlCount = _listItemsfLP.Controls.Count;
+            int numberOfCheckedItems = 0;
+
+            if (senderControl.Item is PlannedItem plannedItem)
+            {
+                plannedItem.Acquired = senderControl.IsChecked;
+                _db.Update(plannedItem);
+                _db.SaveChanges();
+            }
+
+            foreach (Control control in _listItemsfLP.Controls)
+            {
+                if (control is ProductItemControl productItemControl)
+                {
+                    if (productItemControl.IsChecked)
+                    {
+                        numberOfCheckedItems++;
+                    }
+                }
+            }
+        }
+
+        private async void ItemDeleted(object? sender, EventArgs e)
+        {
+            ProductItemControl? control = sender as ProductItemControl;
+
+            if (control == null || control.Item == null)
+            {
+                MessageBox.Show("An error occurred while trying to delete the item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            _listItemsfLP.Controls.Remove(control);
+
+            _db.Remove(control.Item);
+            _db.SaveChanges();
         }
 
         private void ProductsComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -131,7 +177,11 @@ namespace iShopping.Forms
                 MessageBox.Show("An error occurred while adding the item to the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            _listItemsfLP.Controls.Add(new ProductItemControl(ItemChanged!, newItem, _db));
+            var productItemControl = new ProductItemControl(newItem, _db);
+            productItemControl.ItemChanged += ItemChanged;
+            productItemControl.DeleteItem += ItemDeleted;
+
+            _listItemsfLP.Controls.Add(productItemControl);
         }
 
         private void ShoppingListForm_FormClosed(object sender, FormClosedEventArgs e)
@@ -143,9 +193,14 @@ namespace iShopping.Forms
         {
             if (!string.IsNullOrEmpty(_shoppingListsComboBox.Text))
             {
-                if (_currentShoppingList.Name == "New List")
+                if (_currentShoppingList.Name == "New List" && _shoppingListsComboBox.Text != "New List")
                 {
                     _currentShoppingList = await _shoppingListController.CreateNewListAsync(_shoppingListsComboBox.Text, _session);
+                }
+                else if (_currentShoppingList.Name != "New List")
+                {
+                    _currentShoppingList.Name = _shoppingListsComboBox.Text;
+                    await _shoppingListController.UpdateAsync(_currentShoppingList);
                 }
             }
             LoadShoppingListsToShoppingListsComboBox();
