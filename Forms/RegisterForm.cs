@@ -36,7 +36,7 @@ namespace iShopping.Forms
             try
             {
                 _registerButton.Enabled = false;
-                _session.Login(await _userController.RegisterAsync(username, name, password));
+                _session.Login(await _userController.RegisterAsync(username, password, name));
 
                 Program.NavigateTo<MainForm>(_provider);
             }

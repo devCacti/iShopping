@@ -15,6 +15,7 @@ namespace iShopping.Extentions
             services.AddTransient<ProductsForm>();
             services.AddTransient<BudgetsForm>();
             services.AddTransient<ReportsForm>();
+            services.AddTransient<ShoppingListForm>();
 
             return services;
         }

@@ -2,7 +2,7 @@
 
 namespace iShopping.Data.Models
 {
-    public class UnplannedItem : Item
+    public class UnplannedItem : Item, IItem
     {
         public string? Notes { get; set; }
     }

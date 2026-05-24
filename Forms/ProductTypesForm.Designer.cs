@@ -118,7 +118,7 @@
             _deleteButton.Text = "Delete";
             _deleteButton.UseVisualStyleBackColor = true;
             // 
-            // ItemTypesForm
+            // ProductTypesForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -134,6 +134,7 @@
             Controls.Add(_productTypes);
             Name = "ProductTypesForm";
             Text = "ProductTypesForm";
+            FormClosing += ProductTypesForm_FormClosing;
             ((System.ComponentModel.ISupportInitialize)_productTypes).EndInit();
             ResumeLayout(false);
             PerformLayout();
