@@ -32,17 +32,17 @@
             _productQuantityAndUnitLabel = new Label();
             _deleteItemButton = new Button();
             _itemPriceLabel = new Label();
+            _itemNameLabel = new Label();
             SuspendLayout();
             // 
             // _productNameCheckBox
             // 
             _productNameCheckBox.AutoSize = true;
-            _productNameCheckBox.Location = new Point(3, 8);
+            _productNameCheckBox.Location = new Point(12, 11);
             _productNameCheckBox.Margin = new Padding(3, 4, 3, 4);
             _productNameCheckBox.Name = "_productNameCheckBox";
-            _productNameCheckBox.Size = new Size(126, 24);
+            _productNameCheckBox.Size = new Size(18, 17);
             _productNameCheckBox.TabIndex = 0;
-            _productNameCheckBox.Text = "Product Name";
             _productNameCheckBox.UseVisualStyleBackColor = true;
             _productNameCheckBox.CheckedChanged += ProductNameCheckBox_CheckedChanged;
             // 
@@ -58,10 +58,10 @@
             // _deleteItemButton
             // 
             _deleteItemButton.FlatStyle = FlatStyle.Flat;
-            _deleteItemButton.Location = new Point(411, 4);
+            _deleteItemButton.Location = new Point(407, 4);
             _deleteItemButton.Margin = new Padding(3, 4, 3, 4);
             _deleteItemButton.Name = "_deleteItemButton";
-            _deleteItemButton.Size = new Size(63, 31);
+            _deleteItemButton.Size = new Size(86, 31);
             _deleteItemButton.TabIndex = 2;
             _deleteItemButton.Text = "Delete";
             _deleteItemButton.UseVisualStyleBackColor = true;
@@ -78,17 +78,27 @@
             _itemPriceLabel.Text = "9.999,99€";
             _itemPriceLabel.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // _itemNameLabel
+            // 
+            _itemNameLabel.AutoSize = true;
+            _itemNameLabel.Location = new Point(45, 9);
+            _itemNameLabel.Name = "_itemNameLabel";
+            _itemNameLabel.Size = new Size(50, 20);
+            _itemNameLabel.TabIndex = 4;
+            _itemNameLabel.Text = "label1";
+            // 
             // ProductItemControl
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(_itemNameLabel);
             Controls.Add(_itemPriceLabel);
             Controls.Add(_deleteItemButton);
             Controls.Add(_productQuantityAndUnitLabel);
             Controls.Add(_productNameCheckBox);
             Margin = new Padding(3, 4, 3, 4);
             Name = "ProductItemControl";
-            Size = new Size(482, 39);
+            Size = new Size(497, 39);
             Load += ProductItemControl_Load;
             ResumeLayout(false);
             PerformLayout();
@@ -100,5 +110,6 @@
         private Label _productQuantityAndUnitLabel;
         private Button _deleteItemButton;
         private Label _itemPriceLabel;
+        private Label _itemNameLabel;
     }
 }

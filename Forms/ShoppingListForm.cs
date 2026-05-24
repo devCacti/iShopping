@@ -12,7 +12,7 @@ namespace iShopping.Forms
     /// onde pode ir indicando os itens adquiridos, a quantidade e preço unitário. 
     /// Pode ainda adicionar produtos não previstos. 
     /// Concluída a compra, deve fechar a mesma ainda nesta janela.
-    /// </summary>
+    /// </summary
     public partial class ShoppingListForm : Form
     {
         private readonly IServiceProvider _provider;
@@ -22,6 +22,8 @@ namespace iShopping.Forms
 
         private List<IItem> _items = new();
         private ShoppingList _currentShoppingList = new ShoppingList { Name = "New List" };
+        private ShoppingListFormMode _mode = ShoppingListFormMode.Edit;
+
 
         private CancellationTokenSource? _debounceToken;
 
@@ -35,11 +37,7 @@ namespace iShopping.Forms
             _db = db;
             _shoppingListController = shoppingListController;
 
-
-            if (_session.CurrentUser == null)
-            {
-                Program.NavigateTo<LoginForm>(_provider);
-            }
+            if (_session.CurrentUser == null) Program.NavigateTo<LoginForm>(_provider);
         }
         private async void ShoppingListForm_Load(object sender, EventArgs e)
         {
@@ -85,8 +83,6 @@ namespace iShopping.Forms
 
             foreach (var item in items)
             {
-                if (item is not PlannedItem) continue;
-
                 var productItemControl = new ProductItemControl(item, _db);
                 productItemControl.ItemChanged += ItemChanged;
                 productItemControl.DeleteItem += ItemDeleted;
@@ -94,9 +90,12 @@ namespace iShopping.Forms
             }
 
             _listItemsfLP.Controls.AddRange(products.ToArray());
+
+            _listCompletionProgressBar.Maximum = items.Count(i => i is PlannedItem);
+            _listCompletionProgressBar.Value = products.Count(p => p.IsChecked);
         }
 
-        private void ItemChanged(object? sender, EventArgs e)
+        private async void ItemChanged(object? sender, EventArgs e)
         {
             ProductItemControl? senderControl = sender as ProductItemControl;
 
@@ -106,12 +105,13 @@ namespace iShopping.Forms
                 return;
             }
 
-            int controlCount = _listItemsfLP.Controls.Count;
+            int controlCount = 0;
             int numberOfCheckedItems = 0;
 
             if (senderControl.Item is PlannedItem plannedItem)
             {
-                plannedItem.Acquired = senderControl.IsChecked;
+                PlannedItem dbItem = await _db.PlannedItems.FirstOrDefaultAsync(pi => pi.Id == plannedItem.Id) ?? throw new InvalidOperationException("Item not found in the database.");
+                dbItem.Acquired = senderControl.IsChecked;
                 _db.Update(plannedItem);
                 _db.SaveChanges();
             }
@@ -120,12 +120,16 @@ namespace iShopping.Forms
             {
                 if (control is ProductItemControl productItemControl)
                 {
+                    if (productItemControl.Item is PlannedItem)
+                        controlCount++;
+
                     if (productItemControl.IsChecked)
-                    {
                         numberOfCheckedItems++;
-                    }
                 }
             }
+
+            _listCompletionProgressBar.Maximum = controlCount;
+            _listCompletionProgressBar.Value = numberOfCheckedItems;
         }
 
         private async void ItemDeleted(object? sender, EventArgs e)
@@ -162,14 +166,26 @@ namespace iShopping.Forms
         {
             Product itemProduct = await _db.Products.FirstOrDefaultAsync(p => p.Id == ((Product)_productsComboBox.SelectedValue!).Id) ?? throw new InvalidOperationException("Selected product not found in the database.");
 
-            PlannedItem newItem = new PlannedItem
+            IItem newItem;
+
+            if (_mode == ShoppingListFormMode.Shop)
             {
-                Product = itemProduct,
-                Quantity = _itemQuantityNUpDown.Value,
-                PlannedQuantity = _itemQuantityNUpDown.Value,
-                UnitPrice = _itemPricePerMeasureUnitNUpDown.Value,
-                Acquired = false
-            };
+                newItem = new UnplannedItem
+                {
+                    Product = itemProduct,
+                    Quantity = _itemQuantityNUpDown.Value,
+                    UnitPrice = _itemPricePerMeasureUnitNUpDown.Value,
+                };
+            } else {
+                newItem = new PlannedItem
+                {
+                    Product = itemProduct,
+                    Quantity = _itemQuantityNUpDown.Value,
+                    PlannedQuantity = _itemQuantityNUpDown.Value,
+                    UnitPrice = _itemPricePerMeasureUnitNUpDown.Value,
+                    Acquired = false
+                };
+            }
 
             _items.Add(newItem);
             if (await _shoppingListController.AddItemToListAsync(_currentShoppingList, newItem, _db) == null)
@@ -235,5 +251,25 @@ namespace iShopping.Forms
             _newAndSaveListButton.Enabled = enabled && !isCurrentListNull;
             _newAndSaveListButton.Text = enabled && _currentShoppingList.Name == "New List" ? "New List" : "Save List";
         }
+
+        private void ShopModeCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            _mode = _shopModeCheckBox.Checked ? ShoppingListFormMode.Shop : ShoppingListFormMode.Edit;
+            _shoppingListsComboBox.Enabled = _mode == ShoppingListFormMode.Edit;
+
+            foreach (Control control in _listItemsfLP.Controls)
+            {
+                if (control is ProductItemControl productItemControl)
+                {
+                    productItemControl.Mode = _mode;
+                }
+            }
+        }
+    }
+
+    public enum ShoppingListFormMode
+    {
+        Edit,
+        Shop
     }
 }

@@ -38,6 +38,7 @@
             _itemPricePerMeasureUnitNUpDown = new NumericUpDown();
             _itemPricePerProductUnitLabel = new Label();
             _listCompletionProgressBar = new ProgressBar();
+            _shopModeCheckBox = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)_itemQuantityNUpDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)_itemPricePerMeasureUnitNUpDown).BeginInit();
             SuspendLayout();
@@ -58,10 +59,10 @@
             // 
             _shoppingListsComboBox.FlatStyle = FlatStyle.Flat;
             _shoppingListsComboBox.FormattingEnabled = true;
-            _shoppingListsComboBox.Location = new Point(14, 16);
+            _shoppingListsComboBox.Location = new Point(125, 16);
             _shoppingListsComboBox.Margin = new Padding(3, 4, 3, 4);
             _shoppingListsComboBox.Name = "_shoppingListsComboBox";
-            _shoppingListsComboBox.Size = new Size(386, 28);
+            _shoppingListsComboBox.Size = new Size(275, 28);
             _shoppingListsComboBox.TabIndex = 1;
             _shoppingListsComboBox.Text = "Shopping Lists";
             _shoppingListsComboBox.SelectedIndexChanged += ShoppingListsComboBox_IndexChanged;
@@ -79,10 +80,10 @@
             // 
             _listItemsfLP.AutoScroll = true;
             _listItemsfLP.FlowDirection = FlowDirection.TopDown;
-            _listItemsfLP.Location = new Point(14, 76);
+            _listItemsfLP.Location = new Point(-2, 76);
             _listItemsfLP.Margin = new Padding(3, 4, 3, 4);
             _listItemsfLP.Name = "_listItemsfLP";
-            _listItemsfLP.Size = new Size(492, 469);
+            _listItemsfLP.Size = new Size(512, 469);
             _listItemsfLP.TabIndex = 6;
             // 
             // _productMeasuringUnitLabel
@@ -143,13 +144,24 @@
             _listCompletionProgressBar.Name = "_listCompletionProgressBar";
             _listCompletionProgressBar.Size = new Size(479, 13);
             _listCompletionProgressBar.TabIndex = 13;
-            _listCompletionProgressBar.Value = 50;
+            // 
+            // _shopModeCheckBox
+            // 
+            _shopModeCheckBox.AutoSize = true;
+            _shopModeCheckBox.Location = new Point(12, 18);
+            _shopModeCheckBox.Name = "_shopModeCheckBox";
+            _shopModeCheckBox.Size = new Size(108, 24);
+            _shopModeCheckBox.TabIndex = 14;
+            _shopModeCheckBox.Text = "Shop Mode";
+            _shopModeCheckBox.UseVisualStyleBackColor = true;
+            _shopModeCheckBox.CheckedChanged += ShopModeCheckBox_CheckedChanged;
             // 
             // ShoppingListForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(506, 600);
+            Controls.Add(_shopModeCheckBox);
             Controls.Add(_listCompletionProgressBar);
             Controls.Add(_itemPricePerProductUnitLabel);
             Controls.Add(_itemPricePerMeasureUnitNUpDown);
@@ -183,5 +195,6 @@
         private NumericUpDown _itemPricePerMeasureUnitNUpDown;
         private Label _itemPricePerProductUnitLabel;
         private ProgressBar _listCompletionProgressBar;
+        private CheckBox _shopModeCheckBox;
     }
 }
