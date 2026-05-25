@@ -58,14 +58,20 @@ namespace iShopping.Forms
 
         private void LoadShoppingListsToShoppingListsComboBox(bool keepSelection = true)
         {
+            ShoppingList currentShoppingList = _currentShoppingList;
+
             var shoppingLists = _shoppingListController.GetAllLists();
             shoppingLists.Add(new ShoppingList { Name = "New List" });
-            _shoppingListsComboBox.DataSource = shoppingLists;
+            _shoppingListsComboBox.DataSource = shoppingLists; // Da trigger do SelectedIndexChanged, por isso é importante definir o DataSource antes de tentar manter a seleção
             _shoppingListsComboBox.DisplayMember = nameof(ShoppingList.Name);
+
+            _currentShoppingList = currentShoppingList;
 
             if (keepSelection && _currentShoppingList != null)
             {
-                _shoppingListsComboBox.SelectedItem = shoppingLists.FirstOrDefault(sl => sl.Id == _currentShoppingList.Id);
+                _shoppingListsComboBox.SelectedItem = _shoppingListsComboBox.Items.Cast<ShoppingList>()
+                    .FirstOrDefault(sl => sl.Name == _currentShoppingList.Name)
+                    ?? _shoppingListsComboBox.Items.Cast<ShoppingList>().FirstOrDefault(sl => sl.Name == "New List");
             }
         }
 

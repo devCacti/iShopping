@@ -46,10 +46,10 @@
             // _newAndSaveListButton
             // 
             _newAndSaveListButton.FlatStyle = FlatStyle.Flat;
-            _newAndSaveListButton.Location = new Point(407, 16);
-            _newAndSaveListButton.Margin = new Padding(3, 4, 3, 4);
+            _newAndSaveListButton.Location = new Point(509, 20);
+            _newAndSaveListButton.Margin = new Padding(4, 5, 4, 5);
             _newAndSaveListButton.Name = "_newAndSaveListButton";
-            _newAndSaveListButton.Size = new Size(86, 31);
+            _newAndSaveListButton.Size = new Size(108, 39);
             _newAndSaveListButton.TabIndex = 0;
             _newAndSaveListButton.Text = "New List";
             _newAndSaveListButton.UseVisualStyleBackColor = true;
@@ -59,10 +59,10 @@
             // 
             _shoppingListsComboBox.FlatStyle = FlatStyle.Flat;
             _shoppingListsComboBox.FormattingEnabled = true;
-            _shoppingListsComboBox.Location = new Point(125, 16);
-            _shoppingListsComboBox.Margin = new Padding(3, 4, 3, 4);
+            _shoppingListsComboBox.Location = new Point(156, 20);
+            _shoppingListsComboBox.Margin = new Padding(4, 5, 4, 5);
             _shoppingListsComboBox.Name = "_shoppingListsComboBox";
-            _shoppingListsComboBox.Size = new Size(275, 28);
+            _shoppingListsComboBox.Size = new Size(343, 33);
             _shoppingListsComboBox.TabIndex = 1;
             _shoppingListsComboBox.Text = "Shopping Lists";
             _shoppingListsComboBox.SelectedIndexChanged += ShoppingListsComboBox_IndexChanged;
@@ -70,28 +70,28 @@
             // 
             // _itemQuantityNUpDown
             // 
-            _itemQuantityNUpDown.Location = new Point(189, 552);
-            _itemQuantityNUpDown.Margin = new Padding(3, 4, 3, 4);
+            _itemQuantityNUpDown.Location = new Point(236, 690);
+            _itemQuantityNUpDown.Margin = new Padding(4, 5, 4, 5);
             _itemQuantityNUpDown.Name = "_itemQuantityNUpDown";
-            _itemQuantityNUpDown.Size = new Size(50, 27);
+            _itemQuantityNUpDown.Size = new Size(62, 31);
             _itemQuantityNUpDown.TabIndex = 5;
             // 
             // _listItemsfLP
             // 
             _listItemsfLP.AutoScroll = true;
-            _listItemsfLP.FlowDirection = FlowDirection.TopDown;
-            _listItemsfLP.Location = new Point(-2, 76);
-            _listItemsfLP.Margin = new Padding(3, 4, 3, 4);
+            _listItemsfLP.Location = new Point(-2, 95);
+            _listItemsfLP.Margin = new Padding(4, 5, 4, 5);
             _listItemsfLP.Name = "_listItemsfLP";
-            _listItemsfLP.Size = new Size(512, 469);
+            _listItemsfLP.Size = new Size(660, 586);
             _listItemsfLP.TabIndex = 6;
             // 
             // _productMeasuringUnitLabel
             // 
             _productMeasuringUnitLabel.AutoSize = true;
-            _productMeasuringUnitLabel.Location = new Point(246, 556);
+            _productMeasuringUnitLabel.Location = new Point(308, 695);
+            _productMeasuringUnitLabel.Margin = new Padding(4, 0, 4, 0);
             _productMeasuringUnitLabel.Name = "_productMeasuringUnitLabel";
-            _productMeasuringUnitLabel.Size = new Size(27, 20);
+            _productMeasuringUnitLabel.Size = new Size(33, 25);
             _productMeasuringUnitLabel.TabIndex = 7;
             _productMeasuringUnitLabel.Text = "Kg";
             // 
@@ -99,20 +99,20 @@
             // 
             _productsComboBox.FlatStyle = FlatStyle.Flat;
             _productsComboBox.FormattingEnabled = true;
-            _productsComboBox.Location = new Point(14, 552);
-            _productsComboBox.Margin = new Padding(3, 4, 3, 4);
+            _productsComboBox.Location = new Point(18, 690);
+            _productsComboBox.Margin = new Padding(4, 5, 4, 5);
             _productsComboBox.Name = "_productsComboBox";
-            _productsComboBox.Size = new Size(167, 28);
+            _productsComboBox.Size = new Size(208, 33);
             _productsComboBox.TabIndex = 8;
             _productsComboBox.SelectedIndexChanged += ProductsComboBox_SelectedIndexChanged;
             // 
             // _addItemToListButton
             // 
             _addItemToListButton.FlatStyle = FlatStyle.Flat;
-            _addItemToListButton.Location = new Point(433, 552);
-            _addItemToListButton.Margin = new Padding(3, 4, 3, 4);
+            _addItemToListButton.Location = new Point(541, 690);
+            _addItemToListButton.Margin = new Padding(4, 5, 4, 5);
             _addItemToListButton.Name = "_addItemToListButton";
-            _addItemToListButton.Size = new Size(59, 31);
+            _addItemToListButton.Size = new Size(74, 39);
             _addItemToListButton.TabIndex = 9;
             _addItemToListButton.Text = "Add";
             _addItemToListButton.UseVisualStyleBackColor = true;
@@ -120,37 +120,39 @@
             // 
             // _itemPricePerMeasureUnitNUpDown
             // 
-            _itemPricePerMeasureUnitNUpDown.Location = new Point(294, 552);
-            _itemPricePerMeasureUnitNUpDown.Margin = new Padding(3, 4, 3, 4);
+            _itemPricePerMeasureUnitNUpDown.Location = new Point(368, 690);
+            _itemPricePerMeasureUnitNUpDown.Margin = new Padding(4, 5, 4, 5);
             _itemPricePerMeasureUnitNUpDown.Name = "_itemPricePerMeasureUnitNUpDown";
-            _itemPricePerMeasureUnitNUpDown.Size = new Size(67, 27);
+            _itemPricePerMeasureUnitNUpDown.Size = new Size(84, 31);
             _itemPricePerMeasureUnitNUpDown.TabIndex = 10;
             // 
             // _itemPricePerProductUnitLabel
             // 
             _itemPricePerProductUnitLabel.AutoSize = true;
-            _itemPricePerProductUnitLabel.Location = new Point(368, 557);
+            _itemPricePerProductUnitLabel.Location = new Point(460, 696);
+            _itemPricePerProductUnitLabel.Margin = new Padding(4, 0, 4, 0);
             _itemPricePerProductUnitLabel.Name = "_itemPricePerProductUnitLabel";
-            _itemPricePerProductUnitLabel.Size = new Size(49, 20);
+            _itemPricePerProductUnitLabel.Size = new Size(60, 25);
             _itemPricePerProductUnitLabel.TabIndex = 11;
             _itemPricePerProductUnitLabel.Text = "€ / Kg";
             // 
             // _listCompletionProgressBar
             // 
             _listCompletionProgressBar.Enabled = false;
-            _listCompletionProgressBar.Location = new Point(14, 55);
-            _listCompletionProgressBar.Margin = new Padding(3, 4, 3, 4);
+            _listCompletionProgressBar.Location = new Point(18, 69);
+            _listCompletionProgressBar.Margin = new Padding(4, 5, 4, 5);
             _listCompletionProgressBar.MarqueeAnimationSpeed = 0;
             _listCompletionProgressBar.Name = "_listCompletionProgressBar";
-            _listCompletionProgressBar.Size = new Size(479, 13);
+            _listCompletionProgressBar.Size = new Size(599, 16);
             _listCompletionProgressBar.TabIndex = 13;
             // 
             // _shopModeCheckBox
             // 
             _shopModeCheckBox.AutoSize = true;
-            _shopModeCheckBox.Location = new Point(12, 18);
+            _shopModeCheckBox.Location = new Point(15, 22);
+            _shopModeCheckBox.Margin = new Padding(4);
             _shopModeCheckBox.Name = "_shopModeCheckBox";
-            _shopModeCheckBox.Size = new Size(108, 24);
+            _shopModeCheckBox.Size = new Size(132, 29);
             _shopModeCheckBox.TabIndex = 14;
             _shopModeCheckBox.Text = "Shop Mode";
             _shopModeCheckBox.UseVisualStyleBackColor = true;
@@ -158,9 +160,9 @@
             // 
             // ShoppingListForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(506, 600);
+            ClientSize = new Size(643, 750);
             Controls.Add(_shopModeCheckBox);
             Controls.Add(_listCompletionProgressBar);
             Controls.Add(_itemPricePerProductUnitLabel);
@@ -172,7 +174,7 @@
             Controls.Add(_itemQuantityNUpDown);
             Controls.Add(_shoppingListsComboBox);
             Controls.Add(_newAndSaveListButton);
-            Margin = new Padding(3, 4, 3, 4);
+            Margin = new Padding(4, 5, 4, 5);
             Name = "ShoppingListForm";
             Text = "Shopping Lists";
             FormClosed += ShoppingListForm_FormClosed;

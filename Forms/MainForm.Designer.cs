@@ -39,10 +39,10 @@
             // 
             // _manageProductTypesButton
             // 
-            _manageProductTypesButton.Location = new Point(279, 237);
-            _manageProductTypesButton.Margin = new Padding(3, 2, 3, 2);
+            _manageProductTypesButton.Location = new Point(399, 395);
+            _manageProductTypesButton.Margin = new Padding(4, 3, 4, 3);
             _manageProductTypesButton.Name = "_manageProductTypesButton";
-            _manageProductTypesButton.Size = new Size(150, 25);
+            _manageProductTypesButton.Size = new Size(214, 42);
             _manageProductTypesButton.TabIndex = 0;
             _manageProductTypesButton.Text = "Manage Product Types";
             _manageProductTypesButton.UseVisualStyleBackColor = true;
@@ -50,9 +50,10 @@
             // 
             // _logoutButton
             // 
-            _logoutButton.Location = new Point(613, 8);
+            _logoutButton.Location = new Point(876, 13);
+            _logoutButton.Margin = new Padding(4, 5, 4, 5);
             _logoutButton.Name = "_logoutButton";
-            _logoutButton.Size = new Size(75, 31);
+            _logoutButton.Size = new Size(107, 52);
             _logoutButton.TabIndex = 1;
             _logoutButton.Text = "LogOut";
             _logoutButton.UseVisualStyleBackColor = true;
@@ -61,10 +62,11 @@
             // _usernameLabel
             // 
             _usernameLabel.Font = new Font("Segoe UI", 12F);
-            _usernameLabel.Location = new Point(408, 8);
+            _usernameLabel.Location = new Point(583, 13);
+            _usernameLabel.Margin = new Padding(4, 0, 4, 0);
             _usernameLabel.Name = "_usernameLabel";
             _usernameLabel.RightToLeft = RightToLeft.Yes;
-            _usernameLabel.Size = new Size(199, 30);
+            _usernameLabel.Size = new Size(284, 50);
             _usernameLabel.TabIndex = 2;
             _usernameLabel.Text = "O nome do user fica aqui";
             _usernameLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -73,9 +75,10 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 14F);
-            label2.Location = new Point(12, 10);
+            label2.Location = new Point(17, 17);
+            label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(168, 25);
+            label2.Size = new Size(245, 38);
             label2.TabIndex = 3;
             label2.Text = "Painel de Controlo";
             // 
@@ -83,9 +86,10 @@
             // 
             _manageShoppingListsButton.Font = new Font("Segoe UI", 16F);
             _manageShoppingListsButton.ImageAlign = ContentAlignment.TopCenter;
-            _manageShoppingListsButton.Location = new Point(51, 104);
+            _manageShoppingListsButton.Location = new Point(73, 178);
+            _manageShoppingListsButton.Margin = new Padding(4, 5, 4, 5);
             _manageShoppingListsButton.Name = "_manageShoppingListsButton";
-            _manageShoppingListsButton.Size = new Size(150, 125);
+            _manageShoppingListsButton.Size = new Size(214, 208);
             _manageShoppingListsButton.TabIndex = 4;
             _manageShoppingListsButton.Text = "Manage Shopping Lists";
             _manageShoppingListsButton.UseVisualStyleBackColor = true;
@@ -94,9 +98,10 @@
             // _manageProductsButton
             // 
             _manageProductsButton.Font = new Font("Segoe UI", 16F);
-            _manageProductsButton.Location = new Point(279, 107);
+            _manageProductsButton.Location = new Point(399, 178);
+            _manageProductsButton.Margin = new Padding(4, 5, 4, 5);
             _manageProductsButton.Name = "_manageProductsButton";
-            _manageProductsButton.Size = new Size(150, 125);
+            _manageProductsButton.Size = new Size(214, 208);
             _manageProductsButton.TabIndex = 5;
             _manageProductsButton.Text = "Manage Products";
             _manageProductsButton.UseVisualStyleBackColor = true;
@@ -105,9 +110,10 @@
             // _manageUsersButton
             // 
             _manageUsersButton.Font = new Font("Segoe UI", 16F);
-            _manageUsersButton.Location = new Point(482, 107);
+            _manageUsersButton.Location = new Point(717, 178);
+            _manageUsersButton.Margin = new Padding(4, 5, 4, 5);
             _manageUsersButton.Name = "_manageUsersButton";
-            _manageUsersButton.Size = new Size(150, 125);
+            _manageUsersButton.Size = new Size(214, 208);
             _manageUsersButton.TabIndex = 6;
             _manageUsersButton.Text = "Manage Users";
             _manageUsersButton.UseVisualStyleBackColor = true;
@@ -115,9 +121,9 @@
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(700, 338);
+            ClientSize = new Size(1000, 563);
             Controls.Add(_manageUsersButton);
             Controls.Add(_manageProductsButton);
             Controls.Add(_manageShoppingListsButton);
@@ -126,7 +132,7 @@
             Controls.Add(_logoutButton);
             Controls.Add(_manageProductTypesButton);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(3, 2, 3, 2);
+            Margin = new Padding(4, 3, 4, 3);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MainForm";

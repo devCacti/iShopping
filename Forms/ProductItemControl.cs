@@ -54,7 +54,7 @@ namespace iShopping.Forms
             _productNameCheckBox.Checked = _item is PlannedItem plannedItem && plannedItem.Acquired;
             _itemNameLabel.Text = _item.Product.Name;
             _productQuantityAndUnitLabel.Text = $"{_item.Quantity} {_item.Product.MeasurementUnit}";
-            _itemPriceLabel.Text = $"{_item.UnitPrice * _item.Quantity} €";
+            _itemPriceLabel.Text = $"{_item.UnitPrice * _item.Quantity:F2} €";
         }
 
         private void DeleteItemButton_Click(object sender, EventArgs e) => DeleteItem?.Invoke(this, EventArgs.Empty);
