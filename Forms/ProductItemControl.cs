@@ -7,7 +7,7 @@ namespace iShopping.Forms
 {
     public partial class ProductItemControl : UserControl
     {
-        private IItem _item;
+        private readonly IItem _item;
         private ShoppingListFormMode _mode;
         private readonly AppDbContext _db;
 

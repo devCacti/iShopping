@@ -7,12 +7,6 @@ using System.Runtime.CompilerServices;
 
 namespace iShopping.Forms
 {
-    /// <summary>
-    /// Neste formulário o utilizador acede aos dados de uma compra em aberto, 
-    /// onde pode ir indicando os itens adquiridos, a quantidade e preço unitário. 
-    /// Pode ainda adicionar produtos não previstos. 
-    /// Concluída a compra, deve fechar a mesma ainda nesta janela.
-    /// </summary
     public partial class ShoppingListForm : Form
     {
         private readonly IServiceProvider _provider;
@@ -20,14 +14,24 @@ namespace iShopping.Forms
         private readonly AppDbContext _db;
         private readonly ShoppingListController _shoppingListController;
 
-        private List<IItem> _items = new();
-        private ShoppingList _currentShoppingList = new ShoppingList { Name = "New List" };
+        // Lista de itens a comprar
+        private List<IItem> _items = [];
+
+        // Lista de controlo dos itens a comprar, para facilitar a interação com o utilizador
+        private ShoppingList _currentShoppingList = new() { Name = "New List" };
+
+        // Modo de compra, diz ao programa como se deve comportar perante as ações do utilizador
         private ShoppingListFormMode _mode = ShoppingListFormMode.Edit;
 
-
-        private CancellationTokenSource? _debounceToken;
-
-
+        /// <summary>
+        /// Inicializa uma nova instancia do ShoppingListForm, recebe os serviços necessários para o seu funcionamento,
+        /// redireciona o utilizador para o LoginForm caso não esteja logado e carrega a lista de compras mais recente do utilizador
+        /// </summary>
+        /// <remarks> O construtor é responsável por configurar o form, garantindo que o utilizador esteja autenticado e que a lista de compras mais recente seja carregada para edição ou compra.</remarks>
+        /// <param name="db">INstancia da AppDbContext.</param>
+        /// <param name="shoppingListController">Controlador responsável pelas ações das listas.</param>
+        /// <param name="session">Estado da sessão, contém o utilizador quem tem sessão iniciado no momento.</param>
+        /// <param name="provider">IServiceProvider usado para transitar entre forms..</param>
         public ShoppingListForm(AppDbContext db, ShoppingListController shoppingListController, SessionState session, IServiceProvider provider)
         {
             InitializeComponent();
@@ -47,33 +51,34 @@ namespace iShopping.Forms
 
                 _newAndSaveListButton.Enabled = false;
 
+                // Carregar todas as Combo Boxes
                 LoadProductTypes();
-                LoadProducts(_productTypesComboBox.SelectedItem as ProductType);
+                LoadProducts(_productTypesComboBox.SelectedItem as ProductType); // Carregar os produtos em relação ao tipo selecionado
                 LoadShoppingLists();
             }
             catch
             {
-                Console.WriteLine("An Error Occurred while loading the shopping list.");
+                MessageBox.Show("Ocorreu um erro ao carregar os dados. Tente novamente mais tarde.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void LoadShoppingLists(bool keepSelection = true)
         {
-            ShoppingList currentShoppingList = _currentShoppingList;
+            // Assim que os valores forem carregados, o evento "SelectedIndexChanged" é disparado,
+            // isso faz commque a "_currentShoppingList" seja atualizado, e os itens sejam carregados
+            // Para isso desativamos o evento, carregamos os dados, e depois reativamos o evento
+            _shoppingListsComboBox.SelectedIndexChanged -= ShoppingListsComboBox_IndexChanged!;
 
-            var shoppingLists = _shoppingListController.GetAllLists();
+            var shoppingLists = _shoppingListController.AllLists;
+
             shoppingLists.Add(new ShoppingList { Name = "New List" });
-            _shoppingListsComboBox.DataSource = shoppingLists; // Da trigger do SelectedIndexChanged, por isso é importante definir o DataSource antes de tentar manter a seleção
+            _shoppingListsComboBox.DataSource = shoppingLists;
             _shoppingListsComboBox.DisplayMember = nameof(ShoppingList.Name);
 
-            _currentShoppingList = currentShoppingList;
+            // Se o objetivo não era manter a seleção, escolhemos a última opção (que é a "New List")
+            if (!keepSelection) _shoppingListsComboBox.SelectedIndex = shoppingLists.Count - 1;
 
-            if (keepSelection && _currentShoppingList != null)
-            {
-                _shoppingListsComboBox.SelectedItem = _shoppingListsComboBox.Items.Cast<ShoppingList>()
-                    .FirstOrDefault(sl => sl.Name == _currentShoppingList.Name)
-                    ?? _shoppingListsComboBox.Items.Cast<ShoppingList>().FirstOrDefault(sl => sl.Name == "New List");
-            }
+            _shoppingListsComboBox.SelectedIndexChanged += ShoppingListsComboBox_IndexChanged!;
         }
 
         private void LoadProducts(ProductType? productType)
@@ -102,7 +107,7 @@ namespace iShopping.Forms
             _listItemsFLP.Controls.Clear();
 
             // Nova lista do product item control
-            List<ProductItemControl> products = new();
+            List<ProductItemControl> products = [];
 
             // Para cada item, criar uma instancia do product item control
             foreach (var item in items)
@@ -114,7 +119,7 @@ namespace iShopping.Forms
             }
 
             // Adicionar todos os product item controls ao flow layout panel
-            _listItemsFLP.Controls.AddRange(products.ToArray());
+            _listItemsFLP.Controls.AddRange([.. products]);
 
             // Configurar a barra de progresso
             _listCompletionProgressBar.Maximum = items.Count(i => i is PlannedItem);
@@ -123,9 +128,7 @@ namespace iShopping.Forms
 
         private async void ItemChanged(object? sender, EventArgs e)
         {
-            ProductItemControl? senderControl = sender as ProductItemControl;
-
-            if (senderControl == null || senderControl.Item == null)
+            if (sender is not ProductItemControl senderControl || senderControl.Item == null)
             {
                 MessageBox.Show("An error occurred while trying to update the item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -160,9 +163,7 @@ namespace iShopping.Forms
 
         private async void ItemDeleted(object? sender, EventArgs e)
         {
-            ProductItemControl? control = sender as ProductItemControl;
-
-            if (control == null || control.Item == null)
+            if (sender is not ProductItemControl control || control.Item == null)
             {
                 MessageBox.Show("An error occurred while trying to delete the item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -216,7 +217,7 @@ namespace iShopping.Forms
             }
 
             _items.Add(newItem);
-            if (await _shoppingListController.AddItemToListAsync(_currentShoppingList, newItem, _db) == null)
+            if (await _shoppingListController.AddItemToListAsync(_currentShoppingList, newItem) == null)
             {
                 MessageBox.Show("An error occurred while adding the item to the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -267,12 +268,8 @@ namespace iShopping.Forms
 
         private async void ConfigureNewAndSaveButton()
         {
-            _debounceToken?.Cancel();
-            _debounceToken = new CancellationTokenSource();
-            CancellationToken token = _debounceToken.Token;
-
             bool isNameEmpty = string.IsNullOrWhiteSpace(_shoppingListsComboBox.Text);
-            bool nameExists = await _shoppingListController.ListExistsWithName(_shoppingListsComboBox.Text, token);
+            bool nameExists = await _shoppingListController.ListExistsWithName(_shoppingListsComboBox.Text);
             bool isCurrentListNull = _shoppingListsComboBox.Text == "New List";
             bool enabled = !isNameEmpty && !nameExists;
 
