@@ -3,7 +3,6 @@ using iShopping.Data;
 using iShopping.Data.Models;
 using iShopping.Data.Models.Base;
 using Microsoft.EntityFrameworkCore;
-using System.Runtime.CompilerServices;
 
 namespace iShopping.Forms
 {
