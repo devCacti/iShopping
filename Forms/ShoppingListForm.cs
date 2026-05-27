@@ -47,8 +47,9 @@ namespace iShopping.Forms
 
                 _newAndSaveListButton.Enabled = false;
 
-                LoadProductsToProductsComboBox();
-                LoadShoppingListsToShoppingListsComboBox();
+                LoadProductTypes();
+                LoadProducts(_productTypesComboBox.SelectedItem as ProductType);
+                LoadShoppingLists();
             }
             catch
             {
@@ -56,7 +57,7 @@ namespace iShopping.Forms
             }
         }
 
-        private void LoadShoppingListsToShoppingListsComboBox(bool keepSelection = true)
+        private void LoadShoppingLists(bool keepSelection = true)
         {
             ShoppingList currentShoppingList = _currentShoppingList;
 
@@ -75,18 +76,35 @@ namespace iShopping.Forms
             }
         }
 
-        private void LoadProductsToProductsComboBox()
+        private void LoadProducts(ProductType? productType)
         {
-            var products = _db.Products.ToList();
+            // Se não tiver valor, sai da função
+            if (productType == null) return;
+
+            // Carrega todos os produtos consoante o tipo de produto escolhido
+            var products = _db.Products.Where(p => p.ProductTypeId == productType.Id).ToList();
             _productsComboBox.DataSource = products;
             _productsComboBox.DisplayMember = nameof(Product.Name);
+            _productsComboBox.SelectedIndex = 0;
+        }
+
+        private void LoadProductTypes()
+        {
+            // Carrega todos os tipos de produtos
+            var productTypes = _db.ProductTypes.ToList();
+            _productTypesComboBox.DataSource = productTypes;
+            _productTypesComboBox.DisplayMember = nameof(ProductType.Name);
         }
 
         private void LoadItems(List<IItem> items)
         {
-            _listItemsfLP.Controls.Clear();
+            // Limpa o flowLayoutPanel
+            _listItemsFLP.Controls.Clear();
+
+            // Nova lista do product item control
             List<ProductItemControl> products = new();
 
+            // Para cada item, criar uma instancia do product item control
             foreach (var item in items)
             {
                 var productItemControl = new ProductItemControl(item, _db);
@@ -95,8 +113,10 @@ namespace iShopping.Forms
                 products.Add(productItemControl);
             }
 
-            _listItemsfLP.Controls.AddRange(products.ToArray());
+            // Adicionar todos os product item controls ao flow layout panel
+            _listItemsFLP.Controls.AddRange(products.ToArray());
 
+            // Configurar a barra de progresso
             _listCompletionProgressBar.Maximum = items.Count(i => i is PlannedItem);
             _listCompletionProgressBar.Value = products.Count(p => p.IsChecked);
         }
@@ -122,7 +142,7 @@ namespace iShopping.Forms
                 _db.SaveChanges();
             }
 
-            foreach (Control control in _listItemsfLP.Controls)
+            foreach (Control control in _listItemsFLP.Controls)
             {
                 if (control is ProductItemControl productItemControl)
                 {
@@ -148,7 +168,7 @@ namespace iShopping.Forms
                 return;
             }
 
-            _listItemsfLP.Controls.Remove(control);
+            _listItemsFLP.Controls.Remove(control);
 
             _db.Remove(control.Item);
             _db.SaveChanges();
@@ -182,7 +202,9 @@ namespace iShopping.Forms
                     Quantity = _itemQuantityNUpDown.Value,
                     UnitPrice = _itemPricePerMeasureUnitNUpDown.Value,
                 };
-            } else {
+            }
+            else
+            {
                 newItem = new PlannedItem
                 {
                     Product = itemProduct,
@@ -203,7 +225,7 @@ namespace iShopping.Forms
             productItemControl.ItemChanged += ItemChanged;
             productItemControl.DeleteItem += ItemDeleted;
 
-            _listItemsfLP.Controls.Add(productItemControl);
+            _listItemsFLP.Controls.Add(productItemControl);
         }
 
         private void ShoppingListForm_FormClosed(object sender, FormClosedEventArgs e)
@@ -225,7 +247,7 @@ namespace iShopping.Forms
                     await _shoppingListController.UpdateAsync(_currentShoppingList);
                 }
             }
-            LoadShoppingListsToShoppingListsComboBox();
+            LoadShoppingLists();
         }
 
         private async void ShoppingListsComboBox_TextChanged(object sender, EventArgs e)
@@ -263,13 +285,20 @@ namespace iShopping.Forms
             _mode = _shopModeCheckBox.Checked ? ShoppingListFormMode.Shop : ShoppingListFormMode.Edit;
             _shoppingListsComboBox.Enabled = _mode == ShoppingListFormMode.Edit;
 
-            foreach (Control control in _listItemsfLP.Controls)
+            foreach (Control control in _listItemsFLP.Controls)
             {
                 if (control is ProductItemControl productItemControl)
                 {
                     productItemControl.Mode = _mode;
                 }
             }
+        }
+
+        private void ProductTypesComboBox_IndexChanged(object sender, EventArgs e)
+        {
+            var productType = _productTypesComboBox.SelectedItem as ProductType;
+
+            LoadProducts(productType);
         }
     }
 

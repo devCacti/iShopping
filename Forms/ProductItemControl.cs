@@ -49,9 +49,13 @@ namespace iShopping.Forms
 
         public string Price => _productQuantityAndUnitLabel.Text;
 
-        private async void ProductItemControl_Load(object sender, EventArgs e) {
+        private async void ProductItemControl_Load(object sender, EventArgs e) 
+        {
+            _item.Product = _db.Products.Find(_item.ProductId) ?? throw new Exception("Produto não encontrado");
+
             _productNameCheckBox.Visible = _item is PlannedItem;
             _productNameCheckBox.Checked = _item is PlannedItem plannedItem && plannedItem.Acquired;
+
             _itemNameLabel.Text = _item.Product.Name;
             _productQuantityAndUnitLabel.Text = $"{_item.Quantity} {_item.Product.MeasurementUnit}";
             _itemPriceLabel.Text = $"{_item.UnitPrice * _item.Quantity:F2} €";
