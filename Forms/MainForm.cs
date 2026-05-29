@@ -65,5 +65,10 @@ namespace iShopping.Forms
         {
             Program.NavigateTo<UsersManagementForm>(_provider);
         }
+
+        private void ManageBudgetButton_Click(object sender, EventArgs e)
+        {
+            Program.NavigateTo<BudgetsForm>(_provider);
+        }
     }
 }

@@ -35,6 +35,7 @@
             _manageShoppingListsButton = new Button();
             _manageProductsButton = new Button();
             _manageUsersButton = new Button();
+            ManageBudgetButton = new Button();
             SuspendLayout();
             // 
             // _manageProductTypesButton
@@ -119,11 +120,22 @@
             _manageUsersButton.UseVisualStyleBackColor = true;
             _manageUsersButton.Click += ManageUsersButton_Click;
             // 
+            // ManageBudgetButton
+            // 
+            ManageBudgetButton.Location = new Point(73, 417);
+            ManageBudgetButton.Name = "ManageBudgetButton";
+            ManageBudgetButton.Size = new Size(214, 86);
+            ManageBudgetButton.TabIndex = 7;
+            ManageBudgetButton.Text = "Gerir Orçamento";
+            ManageBudgetButton.UseVisualStyleBackColor = true;
+            ManageBudgetButton.Click += ManageBudgetButton_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1000, 563);
+            Controls.Add(ManageBudgetButton);
             Controls.Add(_manageUsersButton);
             Controls.Add(_manageProductsButton);
             Controls.Add(_manageShoppingListsButton);
@@ -150,5 +162,6 @@
         private Button _manageShoppingListsButton;
         private Button _manageProductsButton;
         private Button _manageUsersButton;
+        private Button ManageBudgetButton;
     }
 }
