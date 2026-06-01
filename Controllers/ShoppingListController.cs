@@ -29,7 +29,7 @@ namespace iShopping.Controllers
             return items;
         }
 
-        public async Task<bool> ListExistsWithName(string name) => Db.ShoppingLists.Any(s => s.Name == name);
+        public bool ListExistsWithName(string name) => Db.ShoppingLists.Any(s => s.Name == name);
 
         public async Task<ShoppingList> CreateNewListAsync(string name, SessionState state)
         {

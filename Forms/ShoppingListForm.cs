@@ -273,7 +273,7 @@ namespace iShopping.Forms
         private async void ConfigureNewAndSaveButton()
         {
             bool isNameEmpty = string.IsNullOrWhiteSpace(_shoppingListsComboBox.Text);
-            bool nameExists = await _shoppingListController.ListExistsWithName(_shoppingListsComboBox.Text);
+            bool nameExists = _shoppingListController.ListExistsWithName(_shoppingListsComboBox.Text);
             bool isCurrentListNull = _shoppingListsComboBox.Text == "New List";
             bool enabled = !isNameEmpty && !nameExists;
 
