@@ -153,6 +153,11 @@ namespace iShopping.Forms
             Program.NavigateTo<ProductTypesForm>(_service);
         }
 
+        private void ProductsForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Program.NavigateTo<MainForm>(_service);
+        }
+
         private record ProductTypeFilter(string Label, ProductType? ProductType);
     }
 }

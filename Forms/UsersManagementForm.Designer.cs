@@ -45,9 +45,10 @@
             // saveUserButton
             // 
             saveUserButton.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            saveUserButton.Location = new Point(141, 363);
+            saveUserButton.Location = new Point(201, 605);
+            saveUserButton.Margin = new Padding(4, 5, 4, 5);
             saveUserButton.Name = "saveUserButton";
-            saveUserButton.Size = new Size(211, 23);
+            saveUserButton.Size = new Size(301, 38);
             saveUserButton.TabIndex = 0;
             saveUserButton.Text = "Save";
             saveUserButton.UseVisualStyleBackColor = true;
@@ -56,9 +57,10 @@
             // 
             _usersComboBox.FlatStyle = FlatStyle.Popup;
             _usersComboBox.FormattingEnabled = true;
-            _usersComboBox.Location = new Point(12, 12);
+            _usersComboBox.Location = new Point(17, 20);
+            _usersComboBox.Margin = new Padding(4, 5, 4, 5);
             _usersComboBox.Name = "_usersComboBox";
-            _usersComboBox.Size = new Size(245, 23);
+            _usersComboBox.Size = new Size(348, 33);
             _usersComboBox.TabIndex = 1;
             _usersComboBox.Text = "Choose a User";
             _usersComboBox.SelectedIndexChanged += UserSelected;
@@ -66,9 +68,10 @@
             // deleteUserButton
             // 
             deleteUserButton.ForeColor = Color.Red;
-            deleteUserButton.Location = new Point(12, 363);
+            deleteUserButton.Location = new Point(17, 605);
+            deleteUserButton.Margin = new Padding(4, 5, 4, 5);
             deleteUserButton.Name = "deleteUserButton";
-            deleteUserButton.Size = new Size(123, 23);
+            deleteUserButton.Size = new Size(176, 38);
             deleteUserButton.TabIndex = 2;
             deleteUserButton.Text = "Delete";
             deleteUserButton.UseVisualStyleBackColor = true;
@@ -76,9 +79,10 @@
             // _createUserButton
             // 
             _createUserButton.FlatStyle = FlatStyle.Popup;
-            _createUserButton.Location = new Point(263, 12);
+            _createUserButton.Location = new Point(376, 20);
+            _createUserButton.Margin = new Padding(4, 5, 4, 5);
             _createUserButton.Name = "_createUserButton";
-            _createUserButton.Size = new Size(89, 23);
+            _createUserButton.Size = new Size(127, 38);
             _createUserButton.TabIndex = 3;
             _createUserButton.Text = "Create New";
             _createUserButton.UseVisualStyleBackColor = true;
@@ -87,72 +91,80 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(12, 64);
+            label1.Location = new Point(17, 107);
+            label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(38, 15);
+            label1.Size = new Size(59, 25);
             label1.TabIndex = 4;
             label1.Text = "label1";
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(12, 236);
+            textBox3.Location = new Point(17, 393);
+            textBox3.Margin = new Padding(4, 5, 4, 5);
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(340, 23);
+            textBox3.Size = new Size(484, 31);
             textBox3.TabIndex = 11;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(12, 218);
+            label3.Location = new Point(17, 363);
+            label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
-            label3.Size = new Size(38, 15);
+            label3.Size = new Size(59, 25);
             label3.TabIndex = 10;
             label3.Text = "label3";
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(12, 82);
+            textBox1.Location = new Point(17, 137);
+            textBox1.Margin = new Padding(4, 5, 4, 5);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(340, 23);
+            textBox1.Size = new Size(484, 31);
             textBox1.TabIndex = 12;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(12, 138);
+            textBox2.Location = new Point(17, 230);
+            textBox2.Margin = new Padding(4, 5, 4, 5);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(340, 23);
+            textBox2.Size = new Size(484, 31);
             textBox2.TabIndex = 14;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(12, 120);
+            label2.Location = new Point(17, 200);
+            label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(38, 15);
+            label2.Size = new Size(59, 25);
             label2.TabIndex = 13;
             label2.Text = "label2";
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(12, 291);
+            textBox4.Location = new Point(17, 485);
+            textBox4.Margin = new Padding(4, 5, 4, 5);
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(340, 23);
+            textBox4.Size = new Size(484, 31);
             textBox4.TabIndex = 16;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(12, 273);
+            label4.Location = new Point(17, 455);
+            label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
-            label4.Size = new Size(38, 15);
+            label4.Size = new Size(59, 25);
             label4.TabIndex = 15;
             label4.Text = "label4";
             // 
             // UsersManagementForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(364, 398);
+            ClientSize = new Size(520, 663);
             Controls.Add(textBox4);
             Controls.Add(label4);
             Controls.Add(textBox2);
@@ -165,8 +177,10 @@
             Controls.Add(deleteUserButton);
             Controls.Add(_usersComboBox);
             Controls.Add(saveUserButton);
+            Margin = new Padding(4, 5, 4, 5);
             Name = "UsersManagementForm";
             Text = "User Management";
+            FormClosed += UsersManagementForm_FormClosed;
             Load += UsersManagementForm_Load;
             ResumeLayout(false);
             PerformLayout();

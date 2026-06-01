@@ -39,10 +39,16 @@ namespace iShopping.Forms
         private void CreateUserButton_Click(object sender, EventArgs e)
         {
             _usersComboBox.Items.Add(
-                new User { 
-                    Username = "New User" , 
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("NewUserPassword") 
+                new User
+                {
+                    Username = "New User",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("NewUserPassword")
                 });
+        }
+
+        private void UsersManagementForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Program.NavigateTo<MainForm>(_provider);
         }
     }
 }

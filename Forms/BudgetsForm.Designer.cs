@@ -28,95 +28,31 @@
         /// </summary>
         private void InitializeComponent()
         {
-            _budgets = new DataGridView();
-            _newButton = new Button();
-            _saveButton = new Button();
-            _editButton = new Button();
-            _deleteButton = new Button();
             _nameTextBox = new TextBox();
-            _monthComboBox = new ComboBox();
-            _yearNumericUpDown = new NumericUpDown();
             label1 = new Label();
             _maxValueNumericUpDown = new NumericUpDown();
-            label2 = new Label();
-            label3 = new Label();
             label4 = new Label();
-            ((System.ComponentModel.ISupportInitialize)_budgets).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)_yearNumericUpDown).BeginInit();
+            button = new Button();
+            progressBar1 = new ProgressBar();
+            label2 = new Label();
+            comboBox1 = new ComboBox();
+            CreateBudgetButton = new Button();
+            NullBudgetMessage = new Label();
+            comboBox2 = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)_maxValueNumericUpDown).BeginInit();
             SuspendLayout();
             // 
-            // _budgets
-            // 
-            _budgets.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            _budgets.Location = new Point(12, 12);
-            _budgets.Name = "_budgets";
-            _budgets.RowHeadersWidth = 51;
-            _budgets.Size = new Size(535, 283);
-            _budgets.TabIndex = 0;
-            // 
-            // _newButton
-            // 
-            _newButton.Location = new Point(579, 204);
-            _newButton.Name = "_newButton";
-            _newButton.Size = new Size(94, 29);
-            _newButton.TabIndex = 1;
-            _newButton.Text = "New";
-            _newButton.UseVisualStyleBackColor = true;
-            // 
-            // _saveButton
-            // 
-            _saveButton.Location = new Point(679, 204);
-            _saveButton.Name = "_saveButton";
-            _saveButton.Size = new Size(94, 29);
-            _saveButton.TabIndex = 2;
-            _saveButton.Text = "Save";
-            _saveButton.UseVisualStyleBackColor = true;
-            // 
-            // _editButton
-            // 
-            _editButton.Location = new Point(579, 239);
-            _editButton.Name = "_editButton";
-            _editButton.Size = new Size(94, 29);
-            _editButton.TabIndex = 3;
-            _editButton.Text = "Edit";
-            _editButton.UseVisualStyleBackColor = true;
-            // 
-            // _deleteButton
-            // 
-            _deleteButton.Location = new Point(679, 239);
-            _deleteButton.Name = "_deleteButton";
-            _deleteButton.Size = new Size(94, 29);
-            _deleteButton.TabIndex = 4;
-            _deleteButton.Text = "Delete";
-            _deleteButton.UseVisualStyleBackColor = true;
-            // 
             // _nameTextBox
             // 
-            _nameTextBox.Location = new Point(553, 35);
+            _nameTextBox.Location = new Point(12, 99);
             _nameTextBox.Name = "_nameTextBox";
-            _nameTextBox.Size = new Size(235, 27);
+            _nameTextBox.Size = new Size(355, 27);
             _nameTextBox.TabIndex = 5;
-            // 
-            // _monthComboBox
-            // 
-            _monthComboBox.FormattingEnabled = true;
-            _monthComboBox.Location = new Point(553, 88);
-            _monthComboBox.Name = "_monthComboBox";
-            _monthComboBox.Size = new Size(120, 28);
-            _monthComboBox.TabIndex = 6;
-            // 
-            // _yearNumericUpDown
-            // 
-            _yearNumericUpDown.Location = new Point(679, 89);
-            _yearNumericUpDown.Name = "_yearNumericUpDown";
-            _yearNumericUpDown.Size = new Size(108, 27);
-            _yearNumericUpDown.TabIndex = 7;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(553, 12);
+            label1.Location = new Point(12, 76);
             label1.Name = "label1";
             label1.Size = new Size(49, 20);
             label1.TabIndex = 9;
@@ -124,81 +60,126 @@
             // 
             // _maxValueNumericUpDown
             // 
+            _maxValueNumericUpDown.DecimalPlaces = 2;
             _maxValueNumericUpDown.Increment = new decimal(new int[] { 100, 0, 0, 0 });
-            _maxValueNumericUpDown.Location = new Point(553, 142);
-            _maxValueNumericUpDown.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            _maxValueNumericUpDown.Location = new Point(12, 226);
+            _maxValueNumericUpDown.Maximum = new decimal(new int[] { 9999999, 0, 0, 0 });
             _maxValueNumericUpDown.Name = "_maxValueNumericUpDown";
-            _maxValueNumericUpDown.Size = new Size(235, 27);
+            _maxValueNumericUpDown.Size = new Size(355, 27);
             _maxValueNumericUpDown.TabIndex = 10;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(553, 65);
-            label2.Name = "label2";
-            label2.Size = new Size(52, 20);
-            label2.TabIndex = 11;
-            label2.Text = "Month";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(679, 65);
-            label3.Name = "label3";
-            label3.Size = new Size(37, 20);
-            label3.TabIndex = 12;
-            label3.Text = "Year";
+            _maxValueNumericUpDown.ThousandsSeparator = true;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(553, 119);
+            label4.Location = new Point(12, 203);
             label4.Name = "label4";
             label4.Size = new Size(77, 20);
             label4.TabIndex = 13;
             label4.Text = "Max Value";
             // 
+            // button
+            // 
+            button.Location = new Point(273, 259);
+            button.Name = "button";
+            button.Size = new Size(94, 52);
+            button.TabIndex = 14;
+            button.Text = "Guardar Orçamento";
+            button.UseVisualStyleBackColor = true;
+            button.Click += SaveBudget_Click;
+            // 
+            // progressBar1
+            // 
+            progressBar1.Location = new Point(453, 99);
+            progressBar1.Name = "progressBar1";
+            progressBar1.Size = new Size(364, 28);
+            progressBar1.TabIndex = 15;
+            progressBar1.Value = 50;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(12, 291);
+            label2.Name = "label2";
+            label2.Size = new Size(50, 20);
+            label2.TabIndex = 16;
+            label2.Text = "label2";
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro" });
+            comboBox1.Location = new Point(453, 12);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(237, 28);
+            comboBox1.TabIndex = 17;
+            // 
+            // CreateBudgetButton
+            // 
+            CreateBudgetButton.Location = new Point(273, 131);
+            CreateBudgetButton.Margin = new Padding(2);
+            CreateBudgetButton.Name = "CreateBudgetButton";
+            CreateBudgetButton.Size = new Size(94, 52);
+            CreateBudgetButton.TabIndex = 18;
+            CreateBudgetButton.Text = "Criar Orçamento";
+            CreateBudgetButton.UseVisualStyleBackColor = true;
+            CreateBudgetButton.Click += CreateBudgetButton_Click;
+            // 
+            // NullBudgetMessage
+            // 
+            NullBudgetMessage.AutoSize = true;
+            NullBudgetMessage.Location = new Point(225, 76);
+            NullBudgetMessage.Margin = new Padding(2, 0, 2, 0);
+            NullBudgetMessage.Name = "NullBudgetMessage";
+            NullBudgetMessage.Size = new Size(142, 20);
+            NullBudgetMessage.TabIndex = 19;
+            NullBudgetMessage.Text = "NullBudgetMessage";
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Items.AddRange(new object[] { "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro" });
+            comboBox2.Location = new Point(696, 12);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(121, 28);
+            comboBox2.TabIndex = 20;
+            // 
             // BudgetsForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(label4);
-            Controls.Add(label3);
+            ClientSize = new Size(829, 458);
+            Controls.Add(comboBox2);
+            Controls.Add(NullBudgetMessage);
+            Controls.Add(CreateBudgetButton);
+            Controls.Add(comboBox1);
             Controls.Add(label2);
+            Controls.Add(progressBar1);
+            Controls.Add(button);
+            Controls.Add(label4);
             Controls.Add(_maxValueNumericUpDown);
             Controls.Add(label1);
-            Controls.Add(_yearNumericUpDown);
-            Controls.Add(_monthComboBox);
             Controls.Add(_nameTextBox);
-            Controls.Add(_deleteButton);
-            Controls.Add(_editButton);
-            Controls.Add(_saveButton);
-            Controls.Add(_newButton);
-            Controls.Add(_budgets);
             Name = "BudgetsForm";
             Text = "BudgetsForm";
-            ((System.ComponentModel.ISupportInitialize)_budgets).EndInit();
-            ((System.ComponentModel.ISupportInitialize)_yearNumericUpDown).EndInit();
+            FormClosed += BudgetsForm_FormClosed;
+            Load += BudgetsForm_Load;
             ((System.ComponentModel.ISupportInitialize)_maxValueNumericUpDown).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private DataGridView _budgets;
-        private Button _newButton;
-        private Button _saveButton;
-        private Button _editButton;
-        private Button _deleteButton;
         private TextBox _nameTextBox;
-        private ComboBox _monthComboBox;
-        private NumericUpDown _yearNumericUpDown;
         private Label label1;
         private NumericUpDown _maxValueNumericUpDown;
-        private Label label2;
-        private Label label3;
         private Label label4;
+        private Button button;
+        private ProgressBar progressBar1;
+        private Label label2;
+        private ComboBox comboBox1;
+        private Button CreateBudgetButton;
+        private Label NullBudgetMessage;
+        private ComboBox comboBox2;
     }
 }
