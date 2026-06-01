@@ -49,7 +49,7 @@ namespace iShopping.Forms
 
         public string Price => _productQuantityAndUnitLabel.Text;
 
-        private async void ProductItemControl_Load(object sender, EventArgs e) 
+        private void ProductItemControl_Load(object sender, EventArgs e) 
         {
             _item.Product = _db.Products.Find(_item.ProductId) ?? throw new Exception("Produto não encontrado");
 

@@ -101,7 +101,7 @@ namespace iShopping.Forms
                 progressBar1.Value = (int)Math.Clamp(percentage, 0, 100);
 
                 // Atualiza o texto formatado em Euros
-                label1.Text = $"Gasto: {totalGeralMês:F2}€ / {_currentBudget.MaxValue:F2}€ ({percentage:F1}%)";
+                label3.Text = $"Gasto: {totalGeralMês:F2}€ / {_currentBudget.MaxValue:F2}€ ({percentage:F1}%)";
             }
         }
 
