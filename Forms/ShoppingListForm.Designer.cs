@@ -84,10 +84,10 @@
             // _listItemsFLP
             // 
             _listItemsFLP.AutoScroll = true;
-            _listItemsFLP.Location = new Point(-2, 95);
+            _listItemsFLP.Location = new Point(-2, 164);
             _listItemsFLP.Margin = new Padding(4, 5, 4, 5);
             _listItemsFLP.Name = "_listItemsFLP";
-            _listItemsFLP.Size = new Size(660, 586);
+            _listItemsFLP.Size = new Size(660, 517);
             _listItemsFLP.TabIndex = 6;
             // 
             // _productMeasuringUnitLabel
