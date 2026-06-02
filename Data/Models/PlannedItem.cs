@@ -2,7 +2,7 @@
 
 namespace iShopping.Data.Models
 {
-    public class PlannedItem : Item, IItem
+    public class PlannedItem : Item
     {
         public required decimal PlannedQuantity { get; set; }
 

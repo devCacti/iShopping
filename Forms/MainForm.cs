@@ -48,7 +48,8 @@ namespace iShopping.Forms
 
         private void LogOutButton_Click(object sender, EventArgs e)
         {
-            _session.Logout(_provider);
+            _session.Logout();
+            Program.NavigateTo<LoginForm>(_provider);
         }
 
         private void ManageShoppingListsButton_Click(object sender, EventArgs e)

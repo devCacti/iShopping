@@ -8,19 +8,7 @@ namespace iShopping.Data.Models.Base
     /// base de dados, ou seja, não haverá uma tabela "Itens" na base de dados.
     /// É apenas uma classe base para as classes <see cref="PlannedItem"/> e <see cref="UnplannedItem"/>.
     /// </summary>
-    
-    public interface IItem
-    {
-        Guid Id { get; set; }
-        decimal Quantity { get; set; }
-        decimal UnitPrice { get; set; }
-        Guid ShoppingListId { get; set; }
-        Guid ProductId { get; set; }
-        ShoppingList ShoppingList { get; set; }
-        Product Product { get; set; }
-    }
-
-    public abstract class Item : IItem
+    public abstract class Item
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();

@@ -7,15 +7,15 @@ namespace iShopping.Forms
 {
     public partial class ProductItemControl : UserControl
     {
-        private readonly IItem _item;
+        private readonly Item _item;
         private ShoppingListFormMode _mode;
         private readonly AppDbContext _db;
 
-        public IItem Item => _item;
+        public Item Item => _item;
         public event EventHandler? ItemChanged;
         public event EventHandler? DeleteItem;
 
-        public ProductItemControl(IItem item, AppDbContext db)
+        public ProductItemControl(Item item, AppDbContext db)
         {
             _db = db;
             InitializeComponent();
@@ -49,7 +49,7 @@ namespace iShopping.Forms
 
         public string Price => _productQuantityAndUnitLabel.Text;
 
-        private void ProductItemControl_Load(object sender, EventArgs e) 
+        private void ProductItemControl_Load(object sender, EventArgs e)
         {
             _item.Product = _db.Products.Find(_item.ProductId) ?? throw new Exception("Produto não encontrado");
 

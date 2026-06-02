@@ -3,7 +3,6 @@ using iShopping.Data;
 using iShopping.Data.Models;
 using iShopping.Data.Models.Base;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
 
 namespace iShopping.Controllers
 {
@@ -16,14 +15,9 @@ namespace iShopping.Controllers
             return Db.ShoppingLists.Where(s => s.ClosedAt != null);
         }
 
-        public static List<IItem> GetItemsByList(ShoppingList? list)
+        public static List<Item> GetItemsFromList(ShoppingList shoppingList)
         {
-            return list?.PlannedItems.Cast<IItem>().Concat(list.UnplannedItems).ToList() ?? [];
-        }
-
-        public static List<IItem> GetItemsFromList(ShoppingList shoppingList)
-        {
-            List<IItem> items = [];
+            List<Item> items = [];
             items.AddRange(shoppingList.PlannedItems);
             items.AddRange(shoppingList.UnplannedItems);
             return items;
@@ -39,7 +33,7 @@ namespace iShopping.Controllers
             return newList;
         }
 
-        public async Task<IItem?> AddItemToListAsync(ShoppingList list, IItem item)
+        public async Task<Item?> AddItemToListAsync(ShoppingList list, Item item)
         {
             ShoppingList? existingList = await Db.ShoppingLists.FirstOrDefaultAsync(s => s.Id == list.Id);
 

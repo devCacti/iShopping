@@ -14,7 +14,7 @@ namespace iShopping.Forms
         private readonly ShoppingListController _shoppingListController;
 
         // Lista de itens a comprar
-        private List<IItem> _items = [];
+        private List<Item> _items = [];
 
         // Lista de controlo dos itens a comprar, para facilitar a interação com o utilizador
         private ShoppingList _currentShoppingList = new() { Name = "New List" };
@@ -100,7 +100,7 @@ namespace iShopping.Forms
             _productTypesComboBox.DisplayMember = nameof(ProductType.Name);
         }
 
-        private void LoadItems(List<IItem> items)
+        private void LoadItems(List<Item> items)
         {
             // Limpa o flowLayoutPanel
             _listItemsFLP.Controls.Clear();
@@ -142,8 +142,6 @@ namespace iShopping.Forms
                 dbItem.Acquired = senderControl.IsChecked;
                 _db.Update(plannedItem);
                 _db.SaveChanges();
-                // Notify application that data changed so other forms (e.g., BudgetsForm) can react
-                _session.NotifyDataChanged();
             }
 
             foreach (Control control in _listItemsFLP.Controls)
@@ -174,7 +172,6 @@ namespace iShopping.Forms
 
             _db.Remove(control.Item);
             _db.SaveChanges();
-            _session.NotifyDataChanged();
         }
 
         private void ProductsComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -195,7 +192,7 @@ namespace iShopping.Forms
         {
             Product itemProduct = await _db.Products.FirstOrDefaultAsync(p => p.Id == ((Product)_productsComboBox.SelectedValue!).Id) ?? throw new InvalidOperationException("Selected product not found in the database.");
 
-            IItem newItem;
+            Item newItem;
 
             if (_mode == ShoppingListFormMode.Shop)
             {
@@ -224,8 +221,6 @@ namespace iShopping.Forms
                 MessageBox.Show("An error occurred while adding the item to the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            // Notify other parts of the app that data changed
-            _session.NotifyDataChanged();
             var productItemControl = new ProductItemControl(newItem, _db);
             productItemControl.ItemChanged += ItemChanged;
             productItemControl.DeleteItem += ItemDeleted;
