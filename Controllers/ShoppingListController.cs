@@ -12,33 +12,37 @@ namespace iShopping.Controllers
 
         public IQueryable<ShoppingList> QueryClosed()
         {
-            return Db.ShoppingLists.Where(s => s.ClosedAt != null);
+            return DbSet.Where(s => s.ClosedAt != null);
         }
 
-        public static List<Item> GetItemsFromList(ShoppingList shoppingList)
+        public bool Exists(string name)
         {
-            List<Item> items = [];
-            items.AddRange(shoppingList.PlannedItems);
-            items.AddRange(shoppingList.UnplannedItems);
-            return items;
+            return Db.ShoppingLists.Any(s => s.Name == name);
         }
 
-        public bool ListExistsWithName(string name) => Db.ShoppingLists.Any(s => s.Name == name);
-
-        public async Task<ShoppingList> CreateNewListAsync(string name, SessionState state)
+        public async Task<ShoppingList> CreateNewListAsync(string name)
         {
-            ShoppingList newList = new() { Name = name, CreatedAt = DateTime.Now, CreatedBy = state.CurrentUser! };
-            Db.ShoppingLists.Add(newList);
-            await Db.SaveChangesAsync();
-            return newList;
+            if (Exists(name))
+                throw new InvalidOperationException("A shopping list with the same name already exists.");
+
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be empty.", nameof(name));
+
+            if (Session.CurrentUser == null)
+                throw new InvalidOperationException("No user is currently logged in.");
+
+            return await AddAsync(new ShoppingList()
+            {
+                Name = name,
+            });
         }
 
-        public async Task<Item?> AddItemToListAsync(ShoppingList list, Item item)
+        public async Task AddItemAsync(ShoppingList list, Item item)
         {
             ShoppingList? existingList = await Db.ShoppingLists.FirstOrDefaultAsync(s => s.Id == list.Id);
 
             if (existingList == null)
-                return null;
+                throw new InvalidOperationException("Shopping list not found.");
 
             if (item is PlannedItem plannedItem)
             {
@@ -52,9 +56,27 @@ namespace iShopping.Controllers
             }
 
             await Db.SaveChangesAsync();
-            return item;
         }
 
-        public List<ShoppingList> AllLists => [.. DbSet.Include(s => s.PlannedItems).Include(s => s.UnplannedItems)];
+        public async Task RemoveItemAsync(ShoppingList list, Item item)
+        {
+            ShoppingList? existingList = await Db.ShoppingLists.FirstOrDefaultAsync(s => s.Id == list.Id);
+
+            if (existingList == null)
+                throw new InvalidOperationException("Shopping list not found.");
+
+            if (item is PlannedItem plannedItem)
+            {
+                existingList.PlannedItems.Remove(plannedItem);
+                Db.PlannedItems.Remove(plannedItem);
+            }
+            else if (item is UnplannedItem unplannedItem)
+            {
+                existingList.UnplannedItems.Remove(unplannedItem);
+                Db.UnplannedItems.Remove(unplannedItem);
+            }
+
+            await Db.SaveChangesAsync();
+        }
     }
 }

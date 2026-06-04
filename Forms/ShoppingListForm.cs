@@ -9,298 +9,396 @@ namespace iShopping.Forms
     public partial class ShoppingListForm : Form
     {
         private readonly IServiceProvider _provider;
+
         private readonly SessionState _session;
-        private readonly AppDbContext _db;
+
         private readonly ShoppingListController _shoppingListController;
 
-        // Lista de itens a comprar
-        private List<Item> _items = [];
+        private readonly ProductTypeController _productTypeController;
 
-        // Lista de controlo dos itens a comprar, para facilitar a interação com o utilizador
-        private ShoppingList _currentShoppingList = new() { Name = "New List" };
+        private readonly ProductController _productController;
 
-        // Modo de compra, diz ao programa como se deve comportar perante as ações do utilizador
-        private ShoppingListFormMode _mode = ShoppingListFormMode.Edit;
+        private readonly AppDbContext _db;
 
-        /// <summary>
-        /// Inicializa uma nova instancia do ShoppingListForm, recebe os serviços necessários para o seu funcionamento,
-        /// redireciona o utilizador para o LoginForm caso não esteja logado e carrega a lista de compras mais recente do utilizador
-        /// </summary>
-        /// <remarks> O construtor é responsável por configurar o form, garantindo que o utilizador esteja autenticado e que a lista de compras mais recente seja carregada para edição ou compra.</remarks>
-        /// <param name="db">INstancia da AppDbContext.</param>
-        /// <param name="shoppingListController">Controlador responsável pelas ações das listas.</param>
-        /// <param name="session">Estado da sessão, contém o utilizador quem tem sessão iniciado no momento.</param>
-        /// <param name="provider">IServiceProvider usado para transitar entre forms..</param>
-        public ShoppingListForm(AppDbContext db, ShoppingListController shoppingListController, SessionState session, IServiceProvider provider)
+        private ShoppingList? _currentShoppingList;
+
+        private Mode _mode = Mode.Plan;
+
+        public ShoppingListForm(
+            IServiceProvider provider,
+            SessionState session,
+            ShoppingListController shoppingListController,
+            ProductTypeController productTypeController,
+            ProductController productController,
+            AppDbContext db)
         {
             InitializeComponent();
 
             _provider = provider;
             _session = session;
-            _db = db;
             _shoppingListController = shoppingListController;
-
-            if (_session.CurrentUser == null) Program.NavigateTo<LoginForm>(_provider);
+            _productTypeController = productTypeController;
+            _productController = productController;
+            _db = db;
         }
-        private async void ShoppingListForm_Load(object sender, EventArgs e)
+
+        protected override async void OnLoad(EventArgs e)
         {
+            base.OnLoad(e);
+
             try
             {
-                _currentShoppingList = await _db.ShoppingLists.FirstOrDefaultAsync() ?? new ShoppingList { Name = "New List" };
-
-                _newAndSaveListButton.Enabled = false;
-
-                // Carregar todas as Combo Boxes
-                LoadProductTypes();
-                LoadProducts(_productTypesComboBox.SelectedItem as ProductType); // Carregar os produtos em relação ao tipo selecionado
                 LoadShoppingLists();
-            }
-            catch
-            {
-                MessageBox.Show("Ocorreu um erro ao carregar os dados. Tente novamente mais tarde.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+                LoadProductTypes();
 
-        private void LoadShoppingLists(bool keepSelection = true)
-        {
-            // Assim que os valores forem carregados, o evento "SelectedIndexChanged" é disparado,
-            // isso faz commque a "_currentShoppingList" seja atualizado, e os itens sejam carregados
-            // Para isso desativamos o evento, carregamos os dados, e depois reativamos o evento
-            _shoppingListsComboBox.SelectedIndexChanged -= ShoppingListsComboBox_IndexChanged!;
-
-            var shoppingLists = _shoppingListController.AllLists;
-
-            shoppingLists.Add(new ShoppingList { Name = "New List" });
-            _shoppingListsComboBox.DataSource = shoppingLists;
-            _shoppingListsComboBox.DisplayMember = nameof(ShoppingList.Name);
-
-            // Se o objetivo não era manter a seleção, escolhemos a última opção (que é a "New List")
-            if (!keepSelection) _shoppingListsComboBox.SelectedIndex = shoppingLists.Count - 1;
-
-            _shoppingListsComboBox.SelectedIndexChanged += ShoppingListsComboBox_IndexChanged!;
-        }
-
-        private void LoadProducts(ProductType? productType)
-        {
-            // Se não tiver valor, sai da função
-            if (productType == null) return;
-
-            // Carrega todos os produtos consoante o tipo de produto escolhido
-            var products = _db.Products.Where(p => p.ProductTypeId == productType.Id).ToList();
-            _productsComboBox.DataSource = products;
-            _productsComboBox.DisplayMember = nameof(Product.Name);
-            _productsComboBox.SelectedIndex = 0;
-        }
-
-        private void LoadProductTypes()
-        {
-            // Carrega todos os tipos de produtos
-            var productTypes = _db.ProductTypes.ToList();
-            _productTypesComboBox.DataSource = productTypes;
-            _productTypesComboBox.DisplayMember = nameof(ProductType.Name);
-        }
-
-        private void LoadItems(List<Item> items)
-        {
-            // Limpa o flowLayoutPanel
-            _listItemsFLP.Controls.Clear();
-
-            // Nova lista do product item control
-            List<ProductItemControl> products = [];
-
-            // Para cada item, criar uma instancia do product item control
-            foreach (var item in items)
-            {
-                var productItemControl = new ProductItemControl(item, _db);
-                productItemControl.ItemChanged += ItemChanged;
-                productItemControl.DeleteItem += ItemDeleted;
-                products.Add(productItemControl);
-            }
-
-            // Adicionar todos os product item controls ao flow layout panel
-            _listItemsFLP.Controls.AddRange([.. products]);
-
-            // Configurar a barra de progresso
-            _listCompletionProgressBar.Maximum = items.Count(i => i is PlannedItem);
-            _listCompletionProgressBar.Value = products.Count(p => p.IsChecked);
-        }
-
-        private async void ItemChanged(object? sender, EventArgs e)
-        {
-            if (sender is not ProductItemControl senderControl || senderControl.Item == null)
-            {
-                MessageBox.Show("An error occurred while trying to update the item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            int controlCount = 0;
-            int numberOfCheckedItems = 0;
-
-            if (senderControl.Item is PlannedItem plannedItem)
-            {
-                PlannedItem dbItem = await _db.PlannedItems.FirstOrDefaultAsync(pi => pi.Id == plannedItem.Id) ?? throw new InvalidOperationException("Item not found in the database.");
-                dbItem.Acquired = senderControl.IsChecked;
-                _db.Update(plannedItem);
-                _db.SaveChanges();
-            }
-
-            foreach (Control control in _listItemsFLP.Controls)
-            {
-                if (control is ProductItemControl productItemControl)
+                if (_productTypesComboBox.SelectedItem is ProductType selectedProductType)
                 {
-                    if (productItemControl.Item is PlannedItem)
-                        controlCount++;
-
-                    if (productItemControl.IsChecked)
-                        numberOfCheckedItems++;
+                    LoadProducts(selectedProductType);
                 }
             }
-
-            _listCompletionProgressBar.Maximum = controlCount;
-            _listCompletionProgressBar.Value = numberOfCheckedItems;
+            catch (Exception)
+            {
+                MessageBox.Show($"Um erro ocorreu ao carregar as listas de compras.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        private async void ItemDeleted(object? sender, EventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (sender is not ProductItemControl control || control.Item == null)
+            base.OnFormClosing(e);
+
+            Program.NavigateTo<MainForm>(_provider);
+        }
+
+        private async void AddItemButton_Click(object sender, EventArgs e)
+        {
+            if (_productsComboBox.SelectedItem is not Product selectedProduct)
             {
-                MessageBox.Show("An error occurred while trying to delete the item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Please select a valid product before trying to add an item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            _listItemsFLP.Controls.Remove(control);
+            if (_currentShoppingList == null)
+            {
+                MessageBox.Show("Please select a shopping list before trying to add an item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            _db.Remove(control.Item);
-            _db.SaveChanges();
+            Item newItem = CreateItem(selectedProduct);
+
+            try
+            {
+                await _shoppingListController.AddItemAsync(_currentShoppingList, newItem);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("An error occurred while adding the item to the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            AddItemControl(newItem);
+        }
+
+        private async void ItemRemoveButtonClicked(ProductItemControl sender, Item item)
+        {
+            if (_currentShoppingList == null)
+            {
+                throw new InvalidOperationException("No shopping list is currently selected.");
+            }
+
+            try
+            {
+                await _shoppingListController.RemoveItemAsync(_currentShoppingList, item);
+
+                if (item is PlannedItem)
+                {
+                    _plannedItemsPanel.Controls.Remove(sender);
+
+                    RefreshProgressBar(_currentShoppingList.PlannedItems);
+                }
+                else if (item is UnplannedItem)
+                {
+                    _unplannedItemsPanel.Controls.Remove(sender);
+                }
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("An error occurred while trying to remove the item from the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private async void ItemAcquiredChanged(ProductItemControl sender, Item item, bool acquired)
+        {
+            if (item is not PlannedItem plannedItem)
+            {
+                throw new InvalidOperationException("Only planned items can have their acquired status changed. " +
+                    $"This should not have been called. If it did the issue is in the {nameof(ProductItemControl)}");
+            }
+
+            if (_currentShoppingList == null)
+            {
+                throw new ArgumentNullException(nameof(_currentShoppingList));
+            }
+
+            try
+            {
+                plannedItem.Acquired = acquired;
+
+                _db.Update(plannedItem);
+                await _db.SaveChangesAsync();
+
+                RefreshProgressBar(_currentShoppingList.PlannedItems);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred while trying to update the item's acquired status. {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ProductTypesComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_productTypesComboBox.SelectedItem is ProductType selectedProductType)
+            {
+                LoadProducts(selectedProductType);
+            }
         }
 
         private void ProductsComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_productsComboBox.SelectedItem is Product selectedProduct)
             {
-                _productMeasuringUnitLabel.Text = selectedProduct.MeasurementUnit;
-                _itemPricePerProductUnitLabel.Text = $"€ / {selectedProduct.MeasurementUnit}";
+                _unitLabel.Text = selectedProduct.MeasurementUnit;
+                _pricePerUnitLabel.Text = $"€ / {selectedProduct.MeasurementUnit}";
             }
             else
             {
-                _productMeasuringUnitLabel.Text = "???";
-                _itemPricePerProductUnitLabel.Text = "€ / ???";
+                _unitLabel.Text = "N/A";
+                _pricePerUnitLabel.Text = "€ / N/A";
             }
         }
 
-        private async void AddItemButton_Click(object sender, EventArgs e)
+        private void ShoppingListsListView_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Product itemProduct = await _db.Products.FirstOrDefaultAsync(p => p.Id == ((Product)_productsComboBox.SelectedValue!).Id) ?? throw new InvalidOperationException("Selected product not found in the database.");
+            ShoppingList? selectedList = _shoppingListsListView.SelectedItems.Count > 0
+                ? _shoppingListsListView.SelectedItems[0].Tag as ShoppingList
+                : null;
 
-            Item newItem;
+            _currentShoppingList = selectedList;
 
-            if (_mode == ShoppingListFormMode.Shop)
+            if (selectedList == null)
             {
-                newItem = new UnplannedItem
-                {
-                    Product = itemProduct,
-                    Quantity = _itemQuantityNUpDown.Value,
-                    UnitPrice = _itemPricePerMeasureUnitNUpDown.Value,
-                };
-            }
-            else
-            {
-                newItem = new PlannedItem
-                {
-                    Product = itemProduct,
-                    Quantity = _itemQuantityNUpDown.Value,
-                    PlannedQuantity = _itemQuantityNUpDown.Value,
-                    UnitPrice = _itemPricePerMeasureUnitNUpDown.Value,
-                    Acquired = false
-                };
-            }
-
-            _items.Add(newItem);
-            if (await _shoppingListController.AddItemToListAsync(_currentShoppingList, newItem) == null)
-            {
-                MessageBox.Show("An error occurred while adding the item to the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            var productItemControl = new ProductItemControl(newItem, _db);
-            productItemControl.ItemChanged += ItemChanged;
-            productItemControl.DeleteItem += ItemDeleted;
 
-            _listItemsFLP.Controls.Add(productItemControl);
+            LoadItems(selectedList.PlannedItems, selectedList.UnplannedItems);
+            UpdateControls(selectedList.IsClosed);
+
+            _shoppingListNameLabel.Text = selectedList.Name;
+            _listStatusLabel.Text = $"Status: {(selectedList.IsClosed ? "Closed" : "Open")}";
+            _listCreatedAtLabel.Text = $"Created At: {selectedList.CreatedAt:g}";
         }
 
-        private void ShoppingListForm_FormClosed(object sender, FormClosedEventArgs e)
+        private void CloseListButton_Click(object sender, EventArgs e)
         {
-            Program.NavigateTo<MainForm>(_provider);
-        }
-
-        private async void NewAndSaveListButton_Click(object sender, EventArgs e)
-        {
-            if (!string.IsNullOrEmpty(_shoppingListsComboBox.Text))
+            if (_currentShoppingList != null)
             {
-                if (_currentShoppingList.Name == "New List" && _shoppingListsComboBox.Text != "New List")
+                try
                 {
-                    _currentShoppingList = await _shoppingListController.CreateNewListAsync(_shoppingListsComboBox.Text, _session);
+                    _currentShoppingList.ClosedAt = DateTime.Now;
+                    _currentShoppingList.ClosedBy = _session.CurrentUser;
+
+                    _db.Update(_currentShoppingList);
+                    _db.SaveChanges();
+
+                    // This is to refresh the "ListView" control and update the "status" column for the closed list.
+                    LoadShoppingLists();
+
+                    // Refresh the controls to reflect the fact that the list is now closed.
+                    UpdateControls(readOnly: true);
                 }
-                else if (_currentShoppingList.Name != "New List")
+                catch (Exception)
                 {
-                    _currentShoppingList.Name = _shoppingListsComboBox.Text;
-                    await _shoppingListController.UpdateAsync(_currentShoppingList);
+                    MessageBox.Show("An error occurred while trying to close the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-            LoadShoppingLists();
-        }
-
-        private async void ShoppingListsComboBox_TextChanged(object sender, EventArgs e)
-        {
-            ConfigureNewAndSaveButton();
-        }
-
-        private async void ShoppingListsComboBox_IndexChanged(object sender, EventArgs e)
-        {
-            _currentShoppingList = _shoppingListsComboBox.SelectedItem as ShoppingList ?? throw new InvalidOperationException("Selected item is not a valid shopping list.");
-
-            _items = ShoppingListController.GetItemsFromList(_currentShoppingList);
-
-            LoadItems(_items);
-            ConfigureNewAndSaveButton();
-        }
-
-        private async void ConfigureNewAndSaveButton()
-        {
-            bool isNameEmpty = string.IsNullOrWhiteSpace(_shoppingListsComboBox.Text);
-            bool nameExists = _shoppingListController.ListExistsWithName(_shoppingListsComboBox.Text);
-            bool isCurrentListNull = _shoppingListsComboBox.Text == "New List";
-            bool enabled = !isNameEmpty && !nameExists;
-
-            _newAndSaveListButton.Enabled = enabled && !isCurrentListNull;
-            _newAndSaveListButton.Text = enabled && _currentShoppingList.Name == "New List" ? "New List" : "Save List";
         }
 
         private void ShopModeCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            _mode = _shopModeCheckBox.Checked ? ShoppingListFormMode.Shop : ShoppingListFormMode.Edit;
-            _shoppingListsComboBox.Enabled = _mode == ShoppingListFormMode.Edit;
+            _mode = _shopModeCheckBox.Checked ? Mode.Shop : Mode.Plan;
+            _shopModeCheckBox.Text = _shopModeCheckBox.Checked ? "Shop Mode" : "Plan Mode";
 
-            foreach (Control control in _listItemsFLP.Controls)
+            // This makes it so that when switching to "Plan Mode" the planned items will show the
+            // "Acquired" checkbox and when switching back to "Shop Mode" the checkbox will be hidden.
+            foreach (Control control in _plannedItemsPanel.Controls)
             {
-                if (control is ProductItemControl productItemControl)
+                if (control is ProductItemControl itemControl)
                 {
-                    productItemControl.Mode = _mode;
+                    itemControl.Mode = _mode;
                 }
             }
         }
 
-        private void ProductTypesComboBox_IndexChanged(object sender, EventArgs e)
+        #region Helper Methods
+
+        private void LoadShoppingLists()
         {
-            var productType = _productTypesComboBox.SelectedItem as ProductType;
+            List<ShoppingList> allLists = _shoppingListController.QueryAll()
+                .Include(s => s.PlannedItems).ThenInclude(i => i.Product)
+                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)
+                .ToList();
 
-            LoadProducts(productType);
+            _shoppingListsListView.Clear();
+
+            // Configure columns.
+            _shoppingListsListView.View = View.Details;
+            _shoppingListsListView.Columns.Add("Name", 150);
+            _shoppingListsListView.Columns.Add("Status", 80);
+
+            foreach (ShoppingList list in allLists)
+            {
+                ListViewItem item = new(list.Name);
+
+                item.SubItems.Add(list.IsClosed ? "Closed" : "Open");
+
+                // Store object reference
+                item.Tag = list;
+
+                _shoppingListsListView.Items.Add(item);
+            }
+
+            // Select first item, this will then trigger the SelectedIndexChanged event and load the items for that list
+            if (_shoppingListsListView.Items.Count > 0)
+            {
+                _shoppingListsListView.Items[0].Selected = true;
+            }
         }
-    }
 
-    public enum ShoppingListFormMode
-    {
-        Edit,
-        Shop
+        private void LoadProductTypes()
+        {
+            List<ProductType> productTypes = _productTypeController.QueryAll()
+                .ToList();
+
+            _productTypesComboBox.DataSource = productTypes;
+            _productTypesComboBox.DisplayMember = nameof(ProductType.Name);
+            _productTypesComboBox.SelectedIndex = 0;
+        }
+
+        private void LoadProducts(ProductType type)
+        {
+            List<Product> products = _productController.QueryAll()
+                .Where(p => p.ProductType == type)
+                .ToList();
+
+            _productsComboBox.DataSource = products;
+            _productsComboBox.DisplayMember = nameof(Product.Name);
+            _productsComboBox.SelectedIndex = 0;
+        }
+
+        private void LoadItems(IEnumerable<PlannedItem> plannedItems, IEnumerable<UnplannedItem> unplannedItems)
+        {
+            _plannedItemsPanel.Controls.Clear();
+            _unplannedItemsPanel.Controls.Clear();
+
+            foreach (PlannedItem item in plannedItems)
+            {
+                ProductItemControl control = new(item, _mode, readOnly: item.ShoppingList.IsClosed);
+                control.AcquiredChanged += ItemAcquiredChanged;
+                control.RemoveButtonClicked += ItemRemoveButtonClicked;
+
+                _plannedItemsPanel.Controls.Add(control);
+            }
+
+            foreach (UnplannedItem item in unplannedItems)
+            {
+                ProductItemControl control = new(item, _mode, readOnly: item.ShoppingList.IsClosed);
+                control.RemoveButtonClicked += ItemRemoveButtonClicked;
+
+                _unplannedItemsPanel.Controls.Add(control);
+            }
+
+            RefreshProgressBar(plannedItems);
+        }
+
+        private Item CreateItem(Product selectedProduct)
+        {
+            if (_mode == Mode.Shop)
+            {
+                return new UnplannedItem
+                {
+                    Product = selectedProduct,
+                    Quantity = _quantityUpDown.Value,
+                    UnitPrice = _priceUpDown.Value,
+                    Notes = _notesTextBox.Text
+                };
+            }
+
+            // TODO: Review - Why does a planned item have a "Quantity" and a "PlannedQuantity"?
+
+            return new PlannedItem
+            {
+                Product = selectedProduct,
+                Quantity = _quantityUpDown.Value,
+                PlannedQuantity = _quantityUpDown.Value,
+                UnitPrice = _priceUpDown.Value,
+                Acquired = false
+            };
+        }
+
+        private void AddItemControl(Item item)
+        {
+            ProductItemControl control = new(item, _mode, readOnly: false);
+
+            if (item is PlannedItem)
+            {
+                control.AcquiredChanged += ItemAcquiredChanged;
+                control.RemoveButtonClicked += ItemRemoveButtonClicked;
+
+                _plannedItemsPanel.Controls.Add(control);
+            }
+            else if (item is UnplannedItem)
+            {
+                control.RemoveButtonClicked += ItemRemoveButtonClicked;
+
+                _unplannedItemsPanel.Controls.Add(control);
+            }
+        }
+
+        private void RefreshProgressBar(IEnumerable<PlannedItem> plannedItems)
+        {
+            _listCompletionProgressBar.Maximum = plannedItems.Count();
+            _listCompletionProgressBar.Value = plannedItems.Count(i => i.Acquired);
+        }
+
+        private void UpdateControls(bool readOnly)
+        {
+            _closeListButton.Enabled = !readOnly;
+            _shopModeCheckBox.Enabled = !readOnly;
+
+            _addItemButton.Enabled = !readOnly;
+            _notesTextBox.Enabled = !readOnly;
+
+            _productTypesComboBox.Enabled = !readOnly;
+            _productsComboBox.Enabled = !readOnly;
+
+            _priceUpDown.Enabled = !readOnly;
+            _quantityUpDown.Enabled = !readOnly;
+        }
+
+        #endregion
+
+        public enum Mode
+        {
+            /// <summary>
+            /// This mode is for when the user is creating or editing a shopping list. 
+            /// In this mode the user can add planned items.
+            /// </summary>
+            Plan,
+
+            /// <summary>
+            /// This mode is for when the user is shopping. 
+            /// In this mode the user can view the items in the list, mark them as acquired and add unplanned items.
+            /// </summary>
+            Shop
+        }
     }
 }
