@@ -26,7 +26,7 @@ namespace iShopping.Forms
             _provider = provider;
             _db = db;
 
-            _currentBudget = _budgetController.Query().FirstOrDefault(b => b.Month == CurrentMonth && b.Year == CurrentYear);
+            _currentBudget = _budgetController.QueryAll().FirstOrDefault(b => b.Month == CurrentMonth && b.Year == CurrentYear);
         }
 
         private void BudgetsForm_Load(object sender, EventArgs e)

@@ -59,7 +59,7 @@ namespace iShopping.Forms
 
         private async Task LoadItemTypesAsync()
         {
-            IEnumerable<ProductType> productTypes = await _productTypeController.Query().ToListAsync();
+            IEnumerable<ProductType> productTypes = await _productTypeController.QueryAll().ToListAsync();
 
             _productTypeComboBox.DataSource = productTypes;
             _productTypeComboBox.DisplayMember = "Name";

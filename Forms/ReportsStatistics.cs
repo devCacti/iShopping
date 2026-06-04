@@ -69,7 +69,7 @@ namespace iShopping.Forms
 
         private async Task<List<BudgetReportRow>> GetBudgetReport()
         {
-            List<Budget> budgets = await _budgetController.Query().ToListAsync();
+            List<Budget> budgets = await _budgetController.QueryAll().ToListAsync();
 
             List<ShoppingList> closedLists = await _shoppingListController.QueryClosed()
                 .Include(s => s.PlannedItems)
