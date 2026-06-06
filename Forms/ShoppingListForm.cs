@@ -120,7 +120,7 @@ namespace iShopping.Forms
             }
         }
 
-        private async void ItemAcquiredChanged(ProductItemControl sender, Item item, bool acquired)
+        private void ItemAcquiredChanged(ProductItemControl sender, Item item, bool acquired)
         {
             if (item is not PlannedItem plannedItem)
             {
@@ -138,7 +138,10 @@ namespace iShopping.Forms
                 plannedItem.Acquired = acquired;
 
                 _db.Update(plannedItem);
-                await _db.SaveChangesAsync();
+
+                // SaveChanges should not be async, it will cause race conditions if Async
+                // because this method is called at every "ProductItemControl" constructor.
+                _db.SaveChanges();
 
                 RefreshProgressBar(_currentShoppingList.PlannedItems);
             }
