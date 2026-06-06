@@ -54,18 +54,18 @@
             label1.AutoSize = true;
             label1.Location = new Point(566, 12);
             label1.Name = "label1";
-            label1.Size = new Size(49, 20);
+            label1.Size = new Size(50, 20);
             label1.TabIndex = 1;
-            label1.Text = "Name";
+            label1.Text = "Nome";
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Location = new Point(566, 65);
             label2.Name = "label2";
-            label2.Size = new Size(85, 20);
+            label2.Size = new Size(74, 20);
             label2.TabIndex = 2;
-            label2.Text = "Description";
+            label2.Text = "Descrição";
             // 
             // _nameTextBox
             // 
@@ -88,7 +88,7 @@
             _newButton.Name = "_newButton";
             _newButton.Size = new Size(94, 29);
             _newButton.TabIndex = 5;
-            _newButton.Text = "New";
+            _newButton.Text = "Novo";
             _newButton.UseVisualStyleBackColor = true;
             // 
             // _saveButton
@@ -97,7 +97,7 @@
             _saveButton.Name = "_saveButton";
             _saveButton.Size = new Size(94, 29);
             _saveButton.TabIndex = 6;
-            _saveButton.Text = "Save";
+            _saveButton.Text = "Guardar";
             _saveButton.UseVisualStyleBackColor = true;
             // 
             // _editButton
@@ -106,7 +106,7 @@
             _editButton.Name = "_editButton";
             _editButton.Size = new Size(94, 29);
             _editButton.TabIndex = 7;
-            _editButton.Text = "Edit";
+            _editButton.Text = "Editar";
             _editButton.UseVisualStyleBackColor = true;
             // 
             // _deleteButton
@@ -115,14 +115,14 @@
             _deleteButton.Name = "_deleteButton";
             _deleteButton.Size = new Size(94, 29);
             _deleteButton.TabIndex = 8;
-            _deleteButton.Text = "Delete";
+            _deleteButton.Text = "Eliminar";
             _deleteButton.UseVisualStyleBackColor = true;
             // 
             // ProductTypesForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(800, 351);
             Controls.Add(_deleteButton);
             Controls.Add(_editButton);
             Controls.Add(_saveButton);
@@ -133,7 +133,7 @@
             Controls.Add(label1);
             Controls.Add(_productTypes);
             Name = "ProductTypesForm";
-            Text = "ProductTypesForm";
+            Text = "Tipos de Produtos";
             FormClosing += ProductTypesForm_FormClosing;
             ((System.ComponentModel.ISupportInitialize)_productTypes).EndInit();
             ResumeLayout(false);

@@ -31,36 +31,32 @@
             saveUserButton = new Button();
             _usersComboBox = new ComboBox();
             deleteUserButton = new Button();
-            _createUserButton = new Button();
             label1 = new Label();
-            textBox3 = new TextBox();
-            label3 = new Label();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
+            _userNameTextBox = new TextBox();
+            _nameTextBox = new TextBox();
             label2 = new Label();
-            textBox4 = new TextBox();
-            label4 = new Label();
             SuspendLayout();
             // 
             // saveUserButton
             // 
             saveUserButton.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            saveUserButton.Location = new Point(201, 605);
-            saveUserButton.Margin = new Padding(4, 5, 4, 5);
+            saveUserButton.Location = new Point(163, 252);
+            saveUserButton.Margin = new Padding(3, 4, 3, 4);
             saveUserButton.Name = "saveUserButton";
-            saveUserButton.Size = new Size(301, 38);
+            saveUserButton.Size = new Size(241, 30);
             saveUserButton.TabIndex = 0;
-            saveUserButton.Text = "Save";
+            saveUserButton.Text = "Guardar Mudanças";
             saveUserButton.UseVisualStyleBackColor = true;
+            saveUserButton.Click += SaveUserButton_Click;
             // 
             // _usersComboBox
             // 
             _usersComboBox.FlatStyle = FlatStyle.Popup;
             _usersComboBox.FormattingEnabled = true;
-            _usersComboBox.Location = new Point(17, 20);
-            _usersComboBox.Margin = new Padding(4, 5, 4, 5);
+            _usersComboBox.Location = new Point(14, 16);
+            _usersComboBox.Margin = new Padding(3, 4, 3, 4);
             _usersComboBox.Name = "_usersComboBox";
-            _usersComboBox.Size = new Size(348, 33);
+            _usersComboBox.Size = new Size(388, 28);
             _usersComboBox.TabIndex = 1;
             _usersComboBox.Text = "Choose a User";
             _usersComboBox.SelectedIndexChanged += UserSelected;
@@ -68,116 +64,62 @@
             // deleteUserButton
             // 
             deleteUserButton.ForeColor = Color.Red;
-            deleteUserButton.Location = new Point(17, 605);
-            deleteUserButton.Margin = new Padding(4, 5, 4, 5);
+            deleteUserButton.Location = new Point(16, 252);
+            deleteUserButton.Margin = new Padding(3, 4, 3, 4);
             deleteUserButton.Name = "deleteUserButton";
-            deleteUserButton.Size = new Size(176, 38);
+            deleteUserButton.Size = new Size(141, 30);
             deleteUserButton.TabIndex = 2;
-            deleteUserButton.Text = "Delete";
+            deleteUserButton.Text = "Eliminar";
             deleteUserButton.UseVisualStyleBackColor = true;
-            // 
-            // _createUserButton
-            // 
-            _createUserButton.FlatStyle = FlatStyle.Popup;
-            _createUserButton.Location = new Point(376, 20);
-            _createUserButton.Margin = new Padding(4, 5, 4, 5);
-            _createUserButton.Name = "_createUserButton";
-            _createUserButton.Size = new Size(127, 38);
-            _createUserButton.TabIndex = 3;
-            _createUserButton.Text = "Create New";
-            _createUserButton.UseVisualStyleBackColor = true;
-            _createUserButton.Click += CreateUserButton_Click;
+            deleteUserButton.Click += DeleteUserButton_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(17, 107);
-            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Location = new Point(14, 86);
             label1.Name = "label1";
-            label1.Size = new Size(59, 25);
+            label1.Size = new Size(75, 20);
             label1.TabIndex = 4;
-            label1.Text = "label1";
+            label1.Text = "Username";
             // 
-            // textBox3
+            // _userNameTextBox
             // 
-            textBox3.Location = new Point(17, 393);
-            textBox3.Margin = new Padding(4, 5, 4, 5);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(484, 31);
-            textBox3.TabIndex = 11;
+            _userNameTextBox.Location = new Point(14, 110);
+            _userNameTextBox.Margin = new Padding(3, 4, 3, 4);
+            _userNameTextBox.Name = "_userNameTextBox";
+            _userNameTextBox.Size = new Size(388, 27);
+            _userNameTextBox.TabIndex = 12;
             // 
-            // label3
+            // _nameTextBox
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(17, 363);
-            label3.Margin = new Padding(4, 0, 4, 0);
-            label3.Name = "label3";
-            label3.Size = new Size(59, 25);
-            label3.TabIndex = 10;
-            label3.Text = "label3";
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(17, 137);
-            textBox1.Margin = new Padding(4, 5, 4, 5);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(484, 31);
-            textBox1.TabIndex = 12;
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(17, 230);
-            textBox2.Margin = new Padding(4, 5, 4, 5);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(484, 31);
-            textBox2.TabIndex = 14;
+            _nameTextBox.Location = new Point(14, 184);
+            _nameTextBox.Margin = new Padding(3, 4, 3, 4);
+            _nameTextBox.Name = "_nameTextBox";
+            _nameTextBox.Size = new Size(388, 27);
+            _nameTextBox.TabIndex = 14;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(17, 200);
-            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Location = new Point(14, 160);
             label2.Name = "label2";
-            label2.Size = new Size(59, 25);
+            label2.Size = new Size(50, 20);
             label2.TabIndex = 13;
-            label2.Text = "label2";
-            // 
-            // textBox4
-            // 
-            textBox4.Location = new Point(17, 485);
-            textBox4.Margin = new Padding(4, 5, 4, 5);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(484, 31);
-            textBox4.TabIndex = 16;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(17, 455);
-            label4.Margin = new Padding(4, 0, 4, 0);
-            label4.Name = "label4";
-            label4.Size = new Size(59, 25);
-            label4.TabIndex = 15;
-            label4.Text = "label4";
+            label2.Text = "Nome";
             // 
             // UsersManagementForm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(520, 663);
-            Controls.Add(textBox4);
-            Controls.Add(label4);
-            Controls.Add(textBox2);
+            ClientSize = new Size(416, 295);
+            Controls.Add(_nameTextBox);
             Controls.Add(label2);
-            Controls.Add(textBox1);
-            Controls.Add(textBox3);
-            Controls.Add(label3);
+            Controls.Add(_userNameTextBox);
             Controls.Add(label1);
-            Controls.Add(_createUserButton);
             Controls.Add(deleteUserButton);
             Controls.Add(_usersComboBox);
             Controls.Add(saveUserButton);
-            Margin = new Padding(4, 5, 4, 5);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "UsersManagementForm";
             Text = "User Management";
             FormClosed += UsersManagementForm_FormClosed;
@@ -191,14 +133,9 @@
         private Button saveUserButton;
         private ComboBox _usersComboBox;
         private Button deleteUserButton;
-        private Button _createUserButton;
         private Label label1;
-        private TextBox textBox3;
-        private Label label3;
-        private TextBox textBox1;
-        private TextBox textBox2;
+        private TextBox _userNameTextBox;
+        private TextBox _nameTextBox;
         private Label label2;
-        private TextBox textBox4;
-        private Label label4;
     }
 }

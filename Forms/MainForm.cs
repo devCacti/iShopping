@@ -19,6 +19,7 @@ namespace iShopping.Forms
             _session = session;
         }
 
+        // Carregar os dados do utilizador aqui
         private void MainForm_Load(object sender, EventArgs e)
         {
             string username;
@@ -41,6 +42,8 @@ namespace iShopping.Forms
                 Program.NavigateTo<LoginForm>(_provider);
             }
         }
+
+        // Os varios botões de acesso às outras funcionalidades do projeto.
         private void ProductTypesButton_Click(object sender, EventArgs e)
         {
             Program.NavigateTo<ProductTypesForm>(_provider);

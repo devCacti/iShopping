@@ -71,15 +71,9 @@ namespace iShopping.Forms
 
         private async void AddItemButton_Click(object sender, EventArgs e)
         {
-            if (_productsComboBox.SelectedItem is not Product selectedProduct)
+            if (!TryValidateItemInput(out string errorMessage, out ShoppingList list, out Product selectedProduct))
             {
-                MessageBox.Show("Please select a valid product before trying to add an item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            if (_currentShoppingList == null)
-            {
-                MessageBox.Show("Please select a shopping list before trying to add an item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(errorMessage, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -87,7 +81,7 @@ namespace iShopping.Forms
 
             try
             {
-                await _shoppingListController.AddItemAsync(_currentShoppingList, newItem);
+                await _shoppingListController.AddItemAsync(list, newItem);
             }
             catch (Exception)
             {
@@ -122,11 +116,11 @@ namespace iShopping.Forms
             }
             catch (Exception)
             {
-                MessageBox.Show("An error occurred while trying to remove the item from the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Um erro ocorreu ao tentar apagar o item da lista de compras.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private async void ItemAcquiredChanged(ProductItemControl sender, Item item, bool acquired)
+        private void ItemAcquiredChanged(ProductItemControl sender, Item item, bool acquired)
         {
             if (item is not PlannedItem plannedItem)
             {
@@ -144,13 +138,16 @@ namespace iShopping.Forms
                 plannedItem.Acquired = acquired;
 
                 _db.Update(plannedItem);
-                await _db.SaveChangesAsync();
+
+                // SaveChanges should not be async, it will cause race conditions if Async
+                // because this method is called at every "ProductItemControl" constructor.
+                _db.SaveChanges();
 
                 RefreshProgressBar(_currentShoppingList.PlannedItems);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred while trying to update the item's acquired status. {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Ocorreu um erro ao obter o estado de compra do item. {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -193,8 +190,11 @@ namespace iShopping.Forms
             UpdateControls(selectedList.IsClosed);
 
             _shoppingListNameLabel.Text = selectedList.Name;
-            _listStatusLabel.Text = $"Status: {(selectedList.IsClosed ? "Closed" : "Open")}";
-            _listCreatedAtLabel.Text = $"Created At: {selectedList.CreatedAt:g}";
+            _listStatusLabel.Text = $"Estado: {(selectedList.IsClosed ? "Fechada" : "Aberta")}";
+            _listCreatedAtLabel.Text = $"Criada a: {selectedList.CreatedAt:g}";
+            _listNameTextBox.Text = selectedList.Name;
+
+            _updateListButton.Enabled = false;
         }
 
         private void CloseListButton_Click(object sender, EventArgs e)
@@ -217,7 +217,7 @@ namespace iShopping.Forms
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("An error occurred while trying to close the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ocorreu um erro ao fechar a lista.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -225,7 +225,7 @@ namespace iShopping.Forms
         private void ShopModeCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             _mode = _shopModeCheckBox.Checked ? Mode.Shop : Mode.Plan;
-            _shopModeCheckBox.Text = _shopModeCheckBox.Checked ? "Shop Mode" : "Plan Mode";
+            _shopModeCheckBox.Text = _shopModeCheckBox.Checked ? "Modo Compra" : "Modo Planeamento";
 
             // This makes it so that when switching to "Plan Mode" the planned items will show the
             // "Acquired" checkbox and when switching back to "Shop Mode" the checkbox will be hidden.
@@ -235,6 +235,57 @@ namespace iShopping.Forms
                 {
                     itemControl.Mode = _mode;
                 }
+            }
+        }
+
+        private void ListNameTextBox_TextChanged(object sender, EventArgs e)
+        {
+            _updateListButton.Enabled = true;
+        }
+
+        private async void UpdateListButton_Click(object sender, EventArgs e)
+        {
+            if (_currentShoppingList == null)
+            {
+                MessageBox.Show("Nenhuma lista de compras selecionada para atualizar.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            string name = _currentShoppingList.Name.Trim();
+
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("O nome não pode estar vazio.");
+                return;
+            }
+
+            _currentShoppingList.Name = name;
+
+            await _shoppingListController.UpdateAsync(_currentShoppingList);
+        }
+
+        private async void AddListButton_Click(object sender, EventArgs e)
+        {
+            string name = _listNameTextBox.Text.Trim();
+
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("O nome da lista não pode estar vazio.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            ShoppingList newList = await _shoppingListController.CreateNewListAsync(name);
+
+            LoadShoppingLists();
+
+            // Select the newly created list in the ListView.
+
+            int newListIndex = _shoppingListsListView.Items.Cast<ListViewItem>().ToList().FindIndex(item => item.Tag == newList);
+
+            if (newListIndex != -1)
+            {
+                _shoppingListsListView.Items[newListIndex].Selected = true;
+                _shoppingListsListView.Select();
             }
         }
 
@@ -275,8 +326,7 @@ namespace iShopping.Forms
 
         private void LoadProductTypes()
         {
-            List<ProductType> productTypes = _productTypeController.QueryAll()
-                .ToList();
+            List<ProductType> productTypes = _productTypeController.QueryAll().ToList();
 
             _productTypesComboBox.DataSource = productTypes;
             _productTypesComboBox.DisplayMember = nameof(ProductType.Name);
@@ -285,9 +335,7 @@ namespace iShopping.Forms
 
         private void LoadProducts(ProductType type)
         {
-            List<Product> products = _productController.QueryAll()
-                .Where(p => p.ProductType == type)
-                .ToList();
+            List<Product> products = _productController.QueryAll().Where(p => p.ProductType == type).ToList();
 
             _productsComboBox.DataSource = products;
             _productsComboBox.DisplayMember = nameof(Product.Name);
@@ -317,6 +365,39 @@ namespace iShopping.Forms
             }
 
             RefreshProgressBar(plannedItems);
+        }
+
+        private bool TryValidateItemInput(out string errorMessage, out ShoppingList list, out Product selectedProduct)
+        {
+            selectedProduct = (Product)_productsComboBox.SelectedItem!;
+            list = _currentShoppingList!;
+
+            if (_productsComboBox.SelectedItem is not Product)
+            {
+                errorMessage = "Selecione um produto válido antes de adicionar um item.";
+                return false;
+            }
+
+            if (_currentShoppingList == null)
+            {
+                errorMessage = "Selecione uma lista de compras antes de adicionar um item.";
+                return false;
+            }
+
+            if (_quantityUpDown.Value <= 0)
+            {
+                errorMessage = "Selecione uma quantidade maior que 0.";
+                return false;
+            }
+
+            if (_priceUpDown.Value <= 0)
+            {
+                errorMessage = "Selecione um preço unitário maior que 0.";
+                return false;
+            }
+
+            errorMessage = string.Empty;
+            return true;
         }
 
         private Item CreateItem(Product selectedProduct)
@@ -388,16 +469,12 @@ namespace iShopping.Forms
 
         public enum Mode
         {
-            /// <summary>
-            /// This mode is for when the user is creating or editing a shopping list. 
-            /// In this mode the user can add planned items.
-            /// </summary>
+            // This mode is for when the user is creating or editing a shopping list. 
+            // In this mode the user can add planned items.
             Plan,
 
-            /// <summary>
-            /// This mode is for when the user is shopping. 
-            /// In this mode the user can view the items in the list, mark them as acquired and add unplanned items.
-            /// </summary>
+            // This mode is for when the user is shopping. 
+            // In this mode the user can view the items in the list, mark them as acquired and add unplanned items.
             Shop
         }
     }

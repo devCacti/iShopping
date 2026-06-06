@@ -117,4 +117,272 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="_manageProductTypesButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>297, 274</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="_manageProductTypesButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 2, 3, 2</value>
+  </data>
+  <data name="_manageProductTypesButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>210, 34</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="_manageProductTypesButton.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="_manageProductTypesButton.Text" xml:space="preserve">
+    <value>Gerir Tipos de Produtos</value>
+  </data>
+  <data name="&gt;&gt;_manageProductTypesButton.Name" xml:space="preserve">
+    <value>_manageProductTypesButton</value>
+  </data>
+  <data name="&gt;&gt;_manageProductTypesButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;_manageProductTypesButton.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_manageProductTypesButton.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="_logoutButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>659, 33</value>
+  </data>
+  <data name="_logoutButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 4, 3, 4</value>
+  </data>
+  <data name="_logoutButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 34</value>
+  </data>
+  <data name="_logoutButton.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="_logoutButton.Text" xml:space="preserve">
+    <value>LogOut</value>
+  </data>
+  <data name="&gt;&gt;_logoutButton.Name" xml:space="preserve">
+    <value>_logoutButton</value>
+  </data>
+  <data name="&gt;&gt;_logoutButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;_logoutButton.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_logoutButton.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="_usernameLabel.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="_usernameLabel.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt</value>
+  </data>
+  <data name="_usernameLabel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>426, 33</value>
+  </data>
+  <data name="_usernameLabel.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="_usernameLabel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>227, 30</value>
+  </data>
+  <data name="_usernameLabel.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="_usernameLabel.Text" xml:space="preserve">
+    <value>O nome do user fica aqui</value>
+  </data>
+  <data name="_usernameLabel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="&gt;&gt;_usernameLabel.Name" xml:space="preserve">
+    <value>_usernameLabel</value>
+  </data>
+  <data name="&gt;&gt;_usernameLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;_usernameLabel.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_usernameLabel.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="label2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label2.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 14pt</value>
+  </data>
+  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>58, 31</value>
+  </data>
+  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>211, 32</value>
+  </data>
+  <data name="label2.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Painel de Controlo</value>
+  </data>
+  <data name="&gt;&gt;label2.Name" xml:space="preserve">
+    <value>label2</value>
+  </data>
+  <data name="&gt;&gt;label2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="_manageShoppingListsButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 16pt</value>
+  </data>
+  <data name="_manageShoppingListsButton.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="_manageShoppingListsButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>58, 142</value>
+  </data>
+  <data name="_manageShoppingListsButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 4, 3, 4</value>
+  </data>
+  <data name="_manageShoppingListsButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>171, 123</value>
+  </data>
+  <data name="_manageShoppingListsButton.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="_manageShoppingListsButton.Text" xml:space="preserve">
+    <value>Gerir Compras</value>
+  </data>
+  <data name="&gt;&gt;_manageShoppingListsButton.Name" xml:space="preserve">
+    <value>_manageShoppingListsButton</value>
+  </data>
+  <data name="&gt;&gt;_manageShoppingListsButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;_manageShoppingListsButton.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_manageShoppingListsButton.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="_manageProductsButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 16pt</value>
+  </data>
+  <data name="_manageProductsButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>297, 142</value>
+  </data>
+  <data name="_manageProductsButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 4, 3, 4</value>
+  </data>
+  <data name="_manageProductsButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>210, 123</value>
+  </data>
+  <data name="_manageProductsButton.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="_manageProductsButton.Text" xml:space="preserve">
+    <value>Gerir Produtos</value>
+  </data>
+  <data name="&gt;&gt;_manageProductsButton.Name" xml:space="preserve">
+    <value>_manageProductsButton</value>
+  </data>
+  <data name="&gt;&gt;_manageProductsButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;_manageProductsButton.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_manageProductsButton.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="_manageUsersButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 16pt</value>
+  </data>
+  <data name="_manageUsersButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>574, 142</value>
+  </data>
+  <data name="_manageUsersButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 4, 3, 4</value>
+  </data>
+  <data name="_manageUsersButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>171, 166</value>
+  </data>
+  <data name="_manageUsersButton.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="_manageUsersButton.Text" xml:space="preserve">
+    <value>Gerir Utilizadores</value>
+  </data>
+  <data name="&gt;&gt;_manageUsersButton.Name" xml:space="preserve">
+    <value>_manageUsersButton</value>
+  </data>
+  <data name="&gt;&gt;_manageUsersButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;_manageUsersButton.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_manageUsersButton.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="ManageBudgetButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>58, 274</value>
+  </data>
+  <data name="ManageBudgetButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
+  <data name="ManageBudgetButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>171, 34</value>
+  </data>
+  <data name="ManageBudgetButton.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="ManageBudgetButton.Text" xml:space="preserve">
+    <value>Gerir Orçamento</value>
+  </data>
+  <data name="&gt;&gt;ManageBudgetButton.Name" xml:space="preserve">
+    <value>ManageBudgetButton</value>
+  </data>
+  <data name="&gt;&gt;ManageBudgetButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ManageBudgetButton.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;ManageBudgetButton.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>8, 20</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>800, 406</value>
+  </data>
+  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 2, 3, 2</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterScreen</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Painel de Controlo</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>MainForm</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

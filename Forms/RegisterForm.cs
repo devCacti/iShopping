@@ -54,5 +54,15 @@ namespace iShopping.Forms
         {
             Program.NavigateTo<LoginForm>(_provider);
         }
+
+        private void SeePasswordCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            _passwordTextBox.UseSystemPasswordChar = !_seePasswordCheckBox.Checked;
+        }
+
+        private void SeeConfirmPasswordCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            _confirmPasswordTextBox.UseSystemPasswordChar = !_seeConfirmPasswordCheckBox.Checked;
+        }
     }
 }
