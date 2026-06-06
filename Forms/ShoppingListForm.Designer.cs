@@ -162,6 +162,7 @@
             // 
             // _plannedItemsPanel
             // 
+            _plannedItemsPanel.AutoScroll = true;
             _plannedItemsPanel.Location = new Point(251, 139);
             _plannedItemsPanel.Margin = new Padding(3, 4, 3, 4);
             _plannedItemsPanel.Name = "_plannedItemsPanel";
@@ -301,16 +302,16 @@
             // 
             // _listNameTextBox
             // 
-            _listNameTextBox.Location = new Point(14, 734);
+            _listNameTextBox.Location = new Point(10, 741);
             _listNameTextBox.Name = "_listNameTextBox";
-            _listNameTextBox.Size = new Size(125, 27);
+            _listNameTextBox.Size = new Size(216, 27);
             _listNameTextBox.TabIndex = 41;
             _listNameTextBox.TextChanged += ListNameTextBox_TextChanged;
             // 
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new Point(14, 711);
+            label9.Location = new Point(10, 718);
             label9.Name = "label9";
             label9.Size = new Size(50, 20);
             label9.TabIndex = 42;
@@ -318,9 +319,9 @@
             // 
             // _updateListButton
             // 
-            _updateListButton.Location = new Point(145, 736);
+            _updateListButton.Location = new Point(10, 773);
             _updateListButton.Name = "_updateListButton";
-            _updateListButton.Size = new Size(94, 29);
+            _updateListButton.Size = new Size(111, 55);
             _updateListButton.TabIndex = 43;
             _updateListButton.Text = "Guardar";
             _updateListButton.UseVisualStyleBackColor = true;
@@ -328,9 +329,9 @@
             // 
             // _addListButton
             // 
-            _addListButton.Location = new Point(145, 769);
+            _addListButton.Location = new Point(127, 773);
             _addListButton.Name = "_addListButton";
-            _addListButton.Size = new Size(94, 29);
+            _addListButton.Size = new Size(99, 55);
             _addListButton.TabIndex = 44;
             _addListButton.Text = "Adicionar";
             _addListButton.UseVisualStyleBackColor = true;
