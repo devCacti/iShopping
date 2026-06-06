@@ -71,15 +71,9 @@ namespace iShopping.Forms
 
         private async void AddItemButton_Click(object sender, EventArgs e)
         {
-            if (_productsComboBox.SelectedItem is not Product selectedProduct)
+            if (!TryValidateItemInput(out string errorMessage, out ShoppingList list, out Product selectedProduct))
             {
-                MessageBox.Show("Please select a valid product before trying to add an item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            if (_currentShoppingList == null)
-            {
-                MessageBox.Show("Please select a shopping list before trying to add an item.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(errorMessage, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -87,7 +81,7 @@ namespace iShopping.Forms
 
             try
             {
-                await _shoppingListController.AddItemAsync(_currentShoppingList, newItem);
+                await _shoppingListController.AddItemAsync(list, newItem);
             }
             catch (Exception)
             {
@@ -195,6 +189,9 @@ namespace iShopping.Forms
             _shoppingListNameLabel.Text = selectedList.Name;
             _listStatusLabel.Text = $"Estado: {(selectedList.IsClosed ? "Fechada" : "Aberta")}";
             _listCreatedAtLabel.Text = $"Criada a: {selectedList.CreatedAt:g}";
+            _listNameTextBox.Text = selectedList.Name;
+
+            _updateListButton.Enabled = false;
         }
 
         private void CloseListButton_Click(object sender, EventArgs e)
@@ -238,13 +235,65 @@ namespace iShopping.Forms
             }
         }
 
+        private void ListNameTextBox_TextChanged(object sender, EventArgs e)
+        {
+            _updateListButton.Enabled = true;
+        }
+
+        private async void UpdateListButton_Click(object sender, EventArgs e)
+        {
+            if (_currentShoppingList == null)
+            {
+                MessageBox.Show("Nenhuma lista de compras selecionada para atualizar.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            string name = _currentShoppingList.Name.Trim();
+
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("O nome não pode estar vazio.");
+                return;
+            }
+
+            _currentShoppingList.Name = name;
+
+            await _shoppingListController.UpdateAsync(_currentShoppingList);
+        }
+
+        private async void AddListButton_Click(object sender, EventArgs e)
+        {
+            string name = _listNameTextBox.Text.Trim();
+
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("O nome da lista não pode estar vazio.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            ShoppingList newList = await _shoppingListController.CreateNewListAsync(name);
+
+            LoadShoppingLists();
+
+            // Select the newly created list in the ListView.
+
+            int newListIndex = _shoppingListsListView.Items.Cast<ListViewItem>().ToList().FindIndex(item => item.Tag == newList);
+
+            if (newListIndex != -1)
+            {
+                _shoppingListsListView.Items[newListIndex].Selected = true;
+                _shoppingListsListView.Select();
+            }
+        }
+
         #region Helper Methods
 
         private void LoadShoppingLists()
         {
-            List<ShoppingList> allLists = [.. _shoppingListController.QueryAll()
+            List<ShoppingList> allLists = _shoppingListController.QueryAll()
                 .Include(s => s.PlannedItems).ThenInclude(i => i.Product)
-                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)];
+                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)
+                .ToList();
 
             _shoppingListsListView.Clear();
 
@@ -274,7 +323,7 @@ namespace iShopping.Forms
 
         private void LoadProductTypes()
         {
-            List<ProductType> productTypes = [.. _productTypeController.QueryAll()];
+            List<ProductType> productTypes = _productTypeController.QueryAll().ToList();
 
             _productTypesComboBox.DataSource = productTypes;
             _productTypesComboBox.DisplayMember = nameof(ProductType.Name);
@@ -283,7 +332,7 @@ namespace iShopping.Forms
 
         private void LoadProducts(ProductType type)
         {
-            List<Product> products = [.. _productController.QueryAll().Where(p => p.ProductType == type)];
+            List<Product> products = _productController.QueryAll().Where(p => p.ProductType == type).ToList();
 
             _productsComboBox.DataSource = products;
             _productsComboBox.DisplayMember = nameof(Product.Name);
@@ -313,6 +362,39 @@ namespace iShopping.Forms
             }
 
             RefreshProgressBar(plannedItems);
+        }
+
+        private bool TryValidateItemInput(out string errorMessage, out ShoppingList list, out Product selectedProduct)
+        {
+            selectedProduct = (Product)_productsComboBox.SelectedItem!;
+            list = _currentShoppingList!;
+
+            if (_productsComboBox.SelectedItem is not Product)
+            {
+                errorMessage = "Selecione um produto válido antes de adicionar um item.";
+                return false;
+            }
+
+            if (_currentShoppingList == null)
+            {
+                errorMessage = "Selecione uma lista de compras antes de adicionar um item.";
+                return false;
+            }
+
+            if (_quantityUpDown.Value <= 0)
+            {
+                errorMessage = "Selecione uma quantidade maior que 0.";
+                return false;
+            }
+
+            if (_priceUpDown.Value <= 0)
+            {
+                errorMessage = "Selecione um preço unitário maior que 0.";
+                return false;
+            }
+
+            errorMessage = string.Empty;
+            return true;
         }
 
         private Item CreateItem(Product selectedProduct)
