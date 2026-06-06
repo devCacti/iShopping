@@ -150,7 +150,7 @@ namespace iShopping.Forms.Base
 
         public async Task RefreshAsync()
         {
-            IEnumerable<T> all = await _controller.Query().ToListAsync();
+            IEnumerable<T> all = await _controller.QueryAll().ToListAsync();
 
             _form.DataGridView.DataSource = Filter != null
                 ? all.Where(Filter).ToList()

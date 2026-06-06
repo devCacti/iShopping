@@ -28,88 +28,84 @@
         /// </summary>
         private void InitializeComponent()
         {
-            _productNameCheckBox = new CheckBox();
-            _productQuantityAndUnitLabel = new Label();
-            _deleteItemButton = new Button();
-            _itemPriceLabel = new Label();
-            _itemNameLabel = new Label();
+            _checkBox = new CheckBox();
+            _quantityLabel = new Label();
+            _removeButton = new Button();
+            _priceLabel = new Label();
+            _nameLabel = new Label();
             SuspendLayout();
             // 
-            // _productNameCheckBox
+            // _checkBox
             // 
-            _productNameCheckBox.AutoSize = true;
-            _productNameCheckBox.Location = new Point(12, 11);
-            _productNameCheckBox.Margin = new Padding(3, 4, 3, 4);
-            _productNameCheckBox.Name = "_productNameCheckBox";
-            _productNameCheckBox.Size = new Size(18, 17);
-            _productNameCheckBox.TabIndex = 0;
-            _productNameCheckBox.UseVisualStyleBackColor = true;
-            _productNameCheckBox.CheckedChanged += ProductNameCheckBox_CheckedChanged;
+            _checkBox.AutoSize = true;
+            _checkBox.Location = new Point(10, 8);
+            _checkBox.Name = "_checkBox";
+            _checkBox.Size = new Size(15, 14);
+            _checkBox.TabIndex = 0;
+            _checkBox.UseVisualStyleBackColor = true;
+            _checkBox.CheckedChanged += CheckBox_CheckedChanged;
             // 
-            // _productQuantityAndUnitLabel
+            // _quantityLabel
             // 
-            _productQuantityAndUnitLabel.AutoSize = true;
-            _productQuantityAndUnitLabel.Location = new Point(226, 9);
-            _productQuantityAndUnitLabel.Name = "_productQuantityAndUnitLabel";
-            _productQuantityAndUnitLabel.Size = new Size(55, 20);
-            _productQuantityAndUnitLabel.TabIndex = 1;
-            _productQuantityAndUnitLabel.Text = "500 Kg";
+            _quantityLabel.AutoSize = true;
+            _quantityLabel.Location = new Point(198, 7);
+            _quantityLabel.Name = "_quantityLabel";
+            _quantityLabel.Size = new Size(30, 15);
+            _quantityLabel.TabIndex = 1;
+            _quantityLabel.Text = "1 Kg";
             // 
-            // _deleteItemButton
+            // _removeButton
             // 
-            _deleteItemButton.FlatStyle = FlatStyle.Flat;
-            _deleteItemButton.Location = new Point(407, 4);
-            _deleteItemButton.Margin = new Padding(3, 4, 3, 4);
-            _deleteItemButton.Name = "_deleteItemButton";
-            _deleteItemButton.Size = new Size(86, 31);
-            _deleteItemButton.TabIndex = 2;
-            _deleteItemButton.Text = "Delete";
-            _deleteItemButton.UseVisualStyleBackColor = true;
-            _deleteItemButton.Click += DeleteItemButton_Click;
+            _removeButton.FlatStyle = FlatStyle.Flat;
+            _removeButton.Location = new Point(356, 3);
+            _removeButton.Name = "_removeButton";
+            _removeButton.Size = new Size(75, 23);
+            _removeButton.TabIndex = 2;
+            _removeButton.Text = "Remove";
+            _removeButton.UseVisualStyleBackColor = true;
+            _removeButton.Click += RemoveButton_Click;
             // 
-            // _itemPriceLabel
+            // _priceLabel
             // 
-            _itemPriceLabel.AutoSize = true;
-            _itemPriceLabel.Location = new Point(322, 9);
-            _itemPriceLabel.Name = "_itemPriceLabel";
-            _itemPriceLabel.RightToLeft = RightToLeft.Yes;
-            _itemPriceLabel.Size = new Size(71, 20);
-            _itemPriceLabel.TabIndex = 3;
-            _itemPriceLabel.Text = "9.999,99€";
-            _itemPriceLabel.TextAlign = ContentAlignment.MiddleCenter;
+            _priceLabel.AutoSize = true;
+            _priceLabel.Location = new Point(282, 7);
+            _priceLabel.Name = "_priceLabel";
+            _priceLabel.RightToLeft = RightToLeft.Yes;
+            _priceLabel.Size = new Size(34, 15);
+            _priceLabel.TabIndex = 3;
+            _priceLabel.Text = "1,99€";
+            _priceLabel.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // _itemNameLabel
+            // _nameLabel
             // 
-            _itemNameLabel.AutoSize = true;
-            _itemNameLabel.Location = new Point(45, 9);
-            _itemNameLabel.Name = "_itemNameLabel";
-            _itemNameLabel.Size = new Size(50, 20);
-            _itemNameLabel.TabIndex = 4;
-            _itemNameLabel.Text = "label1";
+            _nameLabel.AutoSize = true;
+            _nameLabel.Location = new Point(39, 7);
+            _nameLabel.Name = "_nameLabel";
+            _nameLabel.Size = new Size(66, 15);
+            _nameLabel.TabIndex = 4;
+            _nameLabel.Text = "Item Name";
             // 
-            // ProductItemControl
+            // ProductItemControlV2
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(_itemNameLabel);
-            Controls.Add(_itemPriceLabel);
-            Controls.Add(_deleteItemButton);
-            Controls.Add(_productQuantityAndUnitLabel);
-            Controls.Add(_productNameCheckBox);
-            Margin = new Padding(3, 4, 3, 4);
-            Name = "ProductItemControl";
-            Size = new Size(497, 39);
-            Load += ProductItemControl_Load;
+            Controls.Add(_nameLabel);
+            Controls.Add(_priceLabel);
+            Controls.Add(_removeButton);
+            Controls.Add(_quantityLabel);
+            Controls.Add(_checkBox);
+            Name = "ProductItemControlV2";
+            Size = new Size(435, 29);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private CheckBox _productNameCheckBox;
-        private Label _productQuantityAndUnitLabel;
-        private Button _deleteItemButton;
-        private Label _itemPriceLabel;
-        private Label _itemNameLabel;
+        private CheckBox _checkBox;
+        private Label _quantityLabel;
+        private Button _removeButton;
+        private Label _priceLabel;
+        private Label _nameLabel;
     }
 }

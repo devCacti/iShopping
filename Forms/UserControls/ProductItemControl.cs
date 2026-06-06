@@ -1,5 +1,4 @@
-﻿using iShopping.Data;
-using iShopping.Data.Models;
+﻿using iShopping.Data.Models;
 using iShopping.Data.Models.Base;
 using System.ComponentModel;
 
@@ -7,62 +6,76 @@ namespace iShopping.Forms
 {
     public partial class ProductItemControl : UserControl
     {
-        private readonly IItem _item;
-        private ShoppingListFormMode _mode;
-        private readonly AppDbContext _db;
+        private Item _item;
 
-        public IItem Item => _item;
-        public event EventHandler? ItemChanged;
-        public event EventHandler? DeleteItem;
+        private ShoppingListForm.Mode _mode;
 
-        public ProductItemControl(IItem item, AppDbContext db)
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Item Item
         {
-            _db = db;
-            InitializeComponent();
-
-            _item = item;
-
-            // Apenas é possível marcar o item como adiquirido em modo de compra, caso contrário, apenas pode apagar o item.
-            _productNameCheckBox.Enabled = false;
-            _productNameCheckBox.Visible = item is PlannedItem;
+            get => _item;
+            set => _item = value;
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public ShoppingListFormMode Mode
+        public ShoppingListForm.Mode Mode
         {
             get => _mode;
             set
             {
                 _mode = value;
-                _productNameCheckBox.Enabled = _mode == ShoppingListFormMode.Shop;
+                _checkBox.Enabled = _mode == ShoppingListForm.Mode.Shop;
             }
         }
 
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public bool IsChecked
+        public event AcquiredChangedEventHandler? AcquiredChanged;
+
+        public event RemoveButtonClickedEventHandler? RemoveButtonClicked;
+
+        public ProductItemControl(Item item, ShoppingListForm.Mode mode, bool readOnly)
         {
-            get => _productNameCheckBox.Checked;
-            set => _productNameCheckBox.Checked = value;
+            InitializeComponent();
+
+            Item = item;
+            Mode = mode;
+
+            if (readOnly)
+            {
+                _checkBox.Enabled = false;
+                _removeButton.Enabled = false;
+            }
         }
 
-        public string Title => _itemNameLabel.Text;
-
-        public string Price => _productQuantityAndUnitLabel.Text;
-
-        private void ProductItemControl_Load(object sender, EventArgs e) 
+        protected override void OnLoad(EventArgs e)
         {
-            _item.Product = _db.Products.Find(_item.ProductId) ?? throw new Exception("Produto não encontrado");
+            base.OnLoad(e);
 
-            _productNameCheckBox.Visible = _item is PlannedItem;
-            _productNameCheckBox.Checked = _item is PlannedItem plannedItem && plannedItem.Acquired;
+            if (Item is PlannedItem plannedItem)
+            {
+                _checkBox.Checked = plannedItem.Acquired;
+            }
+            else
+            {
+                _checkBox.Visible = false;
+            }
 
-            _itemNameLabel.Text = _item.Product.Name;
-            _productQuantityAndUnitLabel.Text = $"{_item.Quantity} {_item.Product.MeasurementUnit}";
-            _itemPriceLabel.Text = $"{_item.UnitPrice * _item.Quantity:F2} €";
+            _nameLabel.Text = Item.Product.Name;
+            _quantityLabel.Text = $"{Item.Quantity} {Item.Product.MeasurementUnit}";
+            _priceLabel.Text = $"{Item.UnitPrice * Item.Quantity:F2} €";
         }
 
-        private void DeleteItemButton_Click(object sender, EventArgs e) => DeleteItem?.Invoke(this, EventArgs.Empty);
+        private void CheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            AcquiredChanged?.Invoke(this, Item, _checkBox.Checked);
+        }
 
-        private void ProductNameCheckBox_CheckedChanged(object sender, EventArgs e) => ItemChanged?.Invoke(this, EventArgs.Empty);
+        private void RemoveButton_Click(object sender, EventArgs e)
+        {
+            RemoveButtonClicked?.Invoke(this, Item);
+        }
+
+        public delegate void AcquiredChangedEventHandler(ProductItemControl sender, Item item, bool acquired);
+
+        public delegate void RemoveButtonClickedEventHandler(ProductItemControl sender, Item item);
     }
 }

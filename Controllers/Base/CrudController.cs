@@ -12,14 +12,14 @@ namespace iShopping.Controllers.Base
 
         protected abstract DbSet<T> DbSet { get; }
 
-        public virtual IQueryable<T> Query() => DbSet;
+        public virtual IQueryable<T> QueryAll() => DbSet;
 
         public virtual async Task<T?> GetByIdAsync(Guid id)
         {
-            return await Query().FirstOrDefaultAsync(e => EF.Property<Guid>(e, "Id") == id);
+            return await QueryAll().FirstOrDefaultAsync(e => EF.Property<Guid>(e, "Id") == id);
         }
 
-        public virtual async Task AddAsync(T entity)
+        public virtual async Task<T> AddAsync(T entity)
         {
             if (entity is AuditableEntity auditableEntity)
             {
@@ -32,9 +32,11 @@ namespace iShopping.Controllers.Base
 
             await DbSet.AddAsync(entity);
             await Db.SaveChangesAsync();
+
+            return entity;
         }
 
-        public virtual async Task UpdateAsync(T entity)
+        public virtual async Task<T> UpdateAsync(T entity)
         {
             if (entity is AuditableEntity auditableEntity)
             {
@@ -47,6 +49,8 @@ namespace iShopping.Controllers.Base
 
             DbSet.Update(entity);
             await Db.SaveChangesAsync();
+
+            return entity;
         }
 
         public virtual async Task DeleteAsync(T entity)

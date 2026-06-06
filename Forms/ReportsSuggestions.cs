@@ -85,7 +85,7 @@ namespace iShopping.Forms
 
         private async Task GenerateBudgetSuggestion()
         {
-            List<Budget> budgets = await _budgetController.Query().ToListAsync();
+            List<Budget> budgets = await _budgetController.QueryAll().ToListAsync();
 
             if (budgets.Count == 0)
             {
