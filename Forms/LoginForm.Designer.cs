@@ -40,54 +40,52 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(7, 54);
+            label1.Location = new Point(8, 72);
             label1.Name = "label1";
-            label1.Size = new Size(60, 15);
+            label1.Size = new Size(75, 20);
             label1.TabIndex = 0;
             label1.Text = "Username";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(10, 107);
+            label2.Location = new Point(11, 143);
             label2.Name = "label2";
-            label2.Size = new Size(57, 15);
+            label2.Size = new Size(97, 20);
             label2.TabIndex = 1;
-            label2.Text = "Password";
+            label2.Text = "Palavra-Passe";
             // 
             // _usernameTextBox
             // 
-            _usernameTextBox.Location = new Point(10, 71);
-            _usernameTextBox.Margin = new Padding(3, 2, 3, 2);
+            _usernameTextBox.Location = new Point(11, 95);
             _usernameTextBox.Name = "_usernameTextBox";
-            _usernameTextBox.Size = new Size(248, 23);
+            _usernameTextBox.Size = new Size(283, 27);
             _usernameTextBox.TabIndex = 2;
             // 
             // _passwordTextBox
             // 
-            _passwordTextBox.Location = new Point(10, 124);
-            _passwordTextBox.Margin = new Padding(3, 2, 3, 2);
+            _passwordTextBox.Location = new Point(11, 165);
             _passwordTextBox.Name = "_passwordTextBox";
-            _passwordTextBox.Size = new Size(248, 23);
+            _passwordTextBox.Size = new Size(283, 27);
             _passwordTextBox.TabIndex = 3;
+            _passwordTextBox.UseSystemPasswordChar = true;
             // 
             // _createAccountLink
             // 
             _createAccountLink.AutoSize = true;
-            _createAccountLink.Location = new Point(10, 163);
+            _createAccountLink.Location = new Point(11, 217);
             _createAccountLink.Name = "_createAccountLink";
-            _createAccountLink.Size = new Size(87, 15);
+            _createAccountLink.Size = new Size(129, 20);
             _createAccountLink.TabIndex = 4;
             _createAccountLink.TabStop = true;
-            _createAccountLink.Text = "Create account";
+            _createAccountLink.Text = "Não tenho conta...";
             _createAccountLink.LinkClicked += CreateAccountLink_LinkClicked;
             // 
             // _loginButton
             // 
-            _loginButton.Location = new Point(149, 159);
-            _loginButton.Margin = new Padding(3, 2, 3, 2);
+            _loginButton.Location = new Point(170, 212);
             _loginButton.Name = "_loginButton";
-            _loginButton.Size = new Size(109, 22);
+            _loginButton.Size = new Size(125, 29);
             _loginButton.TabIndex = 5;
             _loginButton.Text = "Login";
             _loginButton.UseVisualStyleBackColor = true;
@@ -97,17 +95,17 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 16F);
-            label3.Location = new Point(94, 9);
+            label3.Location = new Point(107, 12);
             label3.Name = "label3";
-            label3.Size = new Size(76, 30);
+            label3.Size = new Size(95, 37);
             label3.TabIndex = 6;
             label3.Text = "LOGIN";
             // 
             // LoginForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(270, 194);
+            ClientSize = new Size(309, 259);
             Controls.Add(label3);
             Controls.Add(_loginButton);
             Controls.Add(_createAccountLink);
@@ -116,7 +114,6 @@
             Controls.Add(label2);
             Controls.Add(label1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(3, 2, 3, 2);
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "LoginForm";

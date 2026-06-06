@@ -122,7 +122,7 @@ namespace iShopping.Forms
             }
             catch (Exception)
             {
-                MessageBox.Show("An error occurred while trying to remove the item from the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Um erro ocorreu ao tentar apagar o item da lista de compras.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -150,7 +150,7 @@ namespace iShopping.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred while trying to update the item's acquired status. {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Ocorreu um erro ao obter o estado de compra do item. {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -193,8 +193,8 @@ namespace iShopping.Forms
             UpdateControls(selectedList.IsClosed);
 
             _shoppingListNameLabel.Text = selectedList.Name;
-            _listStatusLabel.Text = $"Status: {(selectedList.IsClosed ? "Closed" : "Open")}";
-            _listCreatedAtLabel.Text = $"Created At: {selectedList.CreatedAt:g}";
+            _listStatusLabel.Text = $"Estado: {(selectedList.IsClosed ? "Fechada" : "Aberta")}";
+            _listCreatedAtLabel.Text = $"Criada a: {selectedList.CreatedAt:g}";
         }
 
         private void CloseListButton_Click(object sender, EventArgs e)
@@ -217,7 +217,7 @@ namespace iShopping.Forms
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("An error occurred while trying to close the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ocorreu um erro ao fechar a lista.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -225,7 +225,7 @@ namespace iShopping.Forms
         private void ShopModeCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             _mode = _shopModeCheckBox.Checked ? Mode.Shop : Mode.Plan;
-            _shopModeCheckBox.Text = _shopModeCheckBox.Checked ? "Shop Mode" : "Plan Mode";
+            _shopModeCheckBox.Text = _shopModeCheckBox.Checked ? "Modo Compra" : "Modo Planeamento";
 
             // This makes it so that when switching to "Plan Mode" the planned items will show the
             // "Acquired" checkbox and when switching back to "Shop Mode" the checkbox will be hidden.
@@ -242,10 +242,9 @@ namespace iShopping.Forms
 
         private void LoadShoppingLists()
         {
-            List<ShoppingList> allLists = _shoppingListController.QueryAll()
+            List<ShoppingList> allLists = [.. _shoppingListController.QueryAll()
                 .Include(s => s.PlannedItems).ThenInclude(i => i.Product)
-                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)
-                .ToList();
+                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)];
 
             _shoppingListsListView.Clear();
 
@@ -275,8 +274,7 @@ namespace iShopping.Forms
 
         private void LoadProductTypes()
         {
-            List<ProductType> productTypes = _productTypeController.QueryAll()
-                .ToList();
+            List<ProductType> productTypes = [.. _productTypeController.QueryAll()];
 
             _productTypesComboBox.DataSource = productTypes;
             _productTypesComboBox.DisplayMember = nameof(ProductType.Name);
@@ -285,9 +283,7 @@ namespace iShopping.Forms
 
         private void LoadProducts(ProductType type)
         {
-            List<Product> products = _productController.QueryAll()
-                .Where(p => p.ProductType == type)
-                .ToList();
+            List<Product> products = [.. _productController.QueryAll().Where(p => p.ProductType == type)];
 
             _productsComboBox.DataSource = products;
             _productsComboBox.DisplayMember = nameof(Product.Name);
@@ -388,16 +384,12 @@ namespace iShopping.Forms
 
         public enum Mode
         {
-            /// <summary>
-            /// This mode is for when the user is creating or editing a shopping list. 
-            /// In this mode the user can add planned items.
-            /// </summary>
+            // This mode is for when the user is creating or editing a shopping list. 
+            // In this mode the user can add planned items.
             Plan,
 
-            /// <summary>
-            /// This mode is for when the user is shopping. 
-            /// In this mode the user can view the items in the list, mark them as acquired and add unplanned items.
-            /// </summary>
+            // This mode is for when the user is shopping. 
+            // In this mode the user can view the items in the list, mark them as acquired and add unplanned items.
             Shop
         }
     }

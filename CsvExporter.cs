@@ -117,7 +117,7 @@ namespace iShopping
         /// <returns>Uma lista de objetos <see cref="CsvExportRow"/>, onde cada objeto contém informações sobre a compra, o item, se é planeado ou não, as quantidades previstas e adquiridas, e o preço unitário. Esta estrutura facilita a escrita dos dados no formato CSV posteriormente.</returns>
         private static async Task<List<CsvExportRow>> MapToCsvRows(List<ShoppingList> shoppingLists)
         {
-            List<CsvExportRow> rows = new();
+            List<CsvExportRow> rows = [];
 
             // Para cada lista de compras
             foreach (ShoppingList list in shoppingLists)
