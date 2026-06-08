@@ -38,6 +38,8 @@
             _manageUsersButton = new Button();
             ManageBudgetButton = new Button();
             button1 = new Button();
+            _openListsListView = new ListView();
+            label1 = new Label();
             SuspendLayout();
             // 
             // _manageProductTypesButton
@@ -99,10 +101,23 @@
             button1.UseVisualStyleBackColor = true;
             button1.Click += ViewReports_Click;
             // 
+            // _openListsListView
+            // 
+            resources.ApplyResources(_openListsListView, "_openListsListView");
+            _openListsListView.Name = "_openListsListView";
+            _openListsListView.UseCompatibleStateImageBehavior = false;
+            // 
+            // label1
+            // 
+            resources.ApplyResources(label1, "label1");
+            label1.Name = "label1";
+            // 
             // MainForm
             // 
             resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(label1);
+            Controls.Add(_openListsListView);
             Controls.Add(button1);
             Controls.Add(ManageBudgetButton);
             Controls.Add(_manageUsersButton);
@@ -131,5 +146,7 @@
         private Button _manageUsersButton;
         private Button ManageBudgetButton;
         private Button button1;
+        private ListView _openListsListView;
+        private Label label1;
     }
 }
