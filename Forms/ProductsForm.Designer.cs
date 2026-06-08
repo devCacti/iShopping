@@ -171,11 +171,10 @@
             // 
             // _measuringUnitTextBox
             // 
-            _measuringUnitTextBox.Enabled = false;
             _measuringUnitTextBox.Location = new Point(594, 100);
             _measuringUnitTextBox.Margin = new Padding(3, 2, 3, 2);
             _measuringUnitTextBox.Name = "_measuringUnitTextBox";
-            _measuringUnitTextBox.PlaceholderText = "(To be Implemented)";
+            _measuringUnitTextBox.PlaceholderText = "unid.";
             _measuringUnitTextBox.Size = new Size(194, 27);
             _measuringUnitTextBox.TabIndex = 14;
             // 
