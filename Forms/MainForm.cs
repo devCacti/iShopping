@@ -74,5 +74,10 @@ namespace iShopping.Forms
         {
             Program.NavigateTo<BudgetsForm>(_provider);
         }
+
+        private void ViewReports_Click(object sender, EventArgs e)
+        {
+            Program.NavigateTo<ReportsForm>(_provider);
+        }
     }
 }

@@ -40,6 +40,7 @@
             NullBudgetMessage = new Label();
             _yearComboBox = new ComboBox();
             label3 = new Label();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)_maxValueNumericUpDown).BeginInit();
             SuspendLayout();
             // 
@@ -165,11 +166,23 @@
             label3.TabIndex = 21;
             label3.Text = "label3";
             // 
+            // button1
+            // 
+            button1.Location = new Point(15, 324);
+            button1.Margin = new Padding(4);
+            button1.Name = "button1";
+            button1.Size = new Size(118, 65);
+            button1.TabIndex = 22;
+            button1.Text = "Eliminar Orçamento";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += DeleteBudget_Click;
+            // 
             // BudgetsForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1036, 572);
+            Controls.Add(button1);
             Controls.Add(label3);
             Controls.Add(_yearComboBox);
             Controls.Add(NullBudgetMessage);
@@ -205,5 +218,6 @@
         private Label NullBudgetMessage;
         private ComboBox _yearComboBox;
         private Label label3;
+        private Button button1;
     }
 }
