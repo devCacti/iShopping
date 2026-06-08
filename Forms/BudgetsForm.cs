@@ -67,7 +67,7 @@ namespace iShopping.Forms
 
         private void UpdateBudgetProgress()
         {
-            var orcamentoAtual = _db.Budgets.FirstOrDefault(b => b.Month == CurrentMonth && b.Year == CurrentYear);
+            _currentBudget = _db.Budgets.FirstOrDefault(b => b.Month == CurrentMonth && b.Year == CurrentYear);
 
             // 1. Filtrar as listas do mês atual trazendo os sub-itens agarrados (Include)
             var listasDoMes = _db.ShoppingLists
@@ -93,14 +93,14 @@ namespace iShopping.Forms
             }
 
             // 3. Atualizar a Interface Gráfica baseada no orçamento encontrado
-            if (orcamentoAtual != null)
+            if (_currentBudget != null)
             {
-                decimal percentage = orcamentoAtual.MaxValue > 0
-                    ? (totalGeralMês / orcamentoAtual.MaxValue) * 100
+                decimal percentage = _currentBudget.MaxValue > 0
+                    ? (totalGeralMês / _currentBudget.MaxValue) * 100
                     : 0;
 
                 progressBar1.Value = (int)Math.Clamp(percentage, 0, 100);
-                label2.Text = $"Gasto: {totalGeralMês:F2}€ / {orcamentoAtual.MaxValue:F2}€ ({percentage:F1}%)";
+                label2.Text = $"Gasto: {totalGeralMês:F2}€ / {_currentBudget.MaxValue:F2}€ ({percentage:F1}%)";
             }
             else
             {
@@ -109,7 +109,7 @@ namespace iShopping.Forms
                 label2.Text = $"Gasto: {totalGeralMês:F2}€ / 0.00€ (0.0%)";
             }
 
-            AlterarVisibilidadeInterface(orcamentoAtual != null);
+            AlterarVisibilidadeInterface(_currentBudget != null);
         }
 
         private async void SaveBudget_Click(object sender, EventArgs e)
@@ -172,6 +172,7 @@ namespace iShopping.Forms
             _maxValueNumericUpDown.Visible = hasBudget;
             label2.Visible = hasBudget;
             button.Visible = hasBudget;
+            button1.Visible = hasBudget;
 
             NullBudgetMessage.Visible = !hasBudget;
             CreateBudgetButton.Visible = !hasBudget;
@@ -196,6 +197,20 @@ namespace iShopping.Forms
 
             CurrentYear = 2020 + _yearComboBox.SelectedIndex;
             UpdateBudgetProgress();
+        }
+
+        private async void DeleteBudget_Click(object sender, EventArgs e)
+        {
+            if (_currentBudget == null) return;
+
+            var result = MessageBox.Show("Tem a certeza que deseja eliminar este orçamento?", "Confirmação", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+            {
+                await _budgetController.DeleteAsync(_currentBudget);
+                _currentBudget = null;
+                _isCreatingNewBudget = true;
+                UpdateBudgetProgress();
+            }
         }
     }
 }

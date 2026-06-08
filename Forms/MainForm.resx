@@ -119,14 +119,14 @@
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="_manageProductTypesButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>297, 274</value>
+    <value>371, 342</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="_manageProductTypesButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 2, 3, 2</value>
+    <value>4, 2, 4, 2</value>
   </data>
   <data name="_manageProductTypesButton.Size" type="System.Drawing.Size, System.Drawing">
-    <value>210, 34</value>
+    <value>262, 42</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="_manageProductTypesButton.TabIndex" type="System.Int32, mscorlib">
@@ -145,16 +145,16 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;_manageProductTypesButton.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="_logoutButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>659, 33</value>
+    <value>824, 41</value>
   </data>
   <data name="_logoutButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 4, 3, 4</value>
+    <value>4, 5, 4, 5</value>
   </data>
   <data name="_logoutButton.Size" type="System.Drawing.Size, System.Drawing">
-    <value>86, 34</value>
+    <value>108, 42</value>
   </data>
   <data name="_logoutButton.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -172,7 +172,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;_logoutButton.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="_usernameLabel.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
@@ -182,13 +182,16 @@
     <value>Segoe UI, 12pt</value>
   </data>
   <data name="_usernameLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>426, 33</value>
+    <value>532, 41</value>
+  </data>
+  <data name="_usernameLabel.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 0, 4, 0</value>
   </data>
   <data name="_usernameLabel.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
     <value>Yes</value>
   </data>
   <data name="_usernameLabel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>227, 30</value>
+    <value>284, 38</value>
   </data>
   <data name="_usernameLabel.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -209,7 +212,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;_usernameLabel.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="label2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -218,10 +221,13 @@
     <value>Segoe UI, 14pt</value>
   </data>
   <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>58, 31</value>
+    <value>72, 39</value>
+  </data>
+  <data name="label2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 0, 4, 0</value>
   </data>
   <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>211, 32</value>
+    <value>245, 38</value>
   </data>
   <data name="label2.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -239,7 +245,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="_manageShoppingListsButton.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 16pt</value>
@@ -248,13 +254,13 @@
     <value>TopCenter</value>
   </data>
   <data name="_manageShoppingListsButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>58, 142</value>
+    <value>72, 178</value>
   </data>
   <data name="_manageShoppingListsButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 4, 3, 4</value>
+    <value>4, 5, 4, 5</value>
   </data>
   <data name="_manageShoppingListsButton.Size" type="System.Drawing.Size, System.Drawing">
-    <value>171, 123</value>
+    <value>214, 154</value>
   </data>
   <data name="_manageShoppingListsButton.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -272,19 +278,19 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;_manageShoppingListsButton.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="_manageProductsButton.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 16pt</value>
   </data>
   <data name="_manageProductsButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>297, 142</value>
+    <value>371, 178</value>
   </data>
   <data name="_manageProductsButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 4, 3, 4</value>
+    <value>4, 5, 4, 5</value>
   </data>
   <data name="_manageProductsButton.Size" type="System.Drawing.Size, System.Drawing">
-    <value>210, 123</value>
+    <value>262, 154</value>
   </data>
   <data name="_manageProductsButton.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -302,19 +308,19 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;_manageProductsButton.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="_manageUsersButton.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 16pt</value>
   </data>
   <data name="_manageUsersButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>574, 142</value>
+    <value>718, 178</value>
   </data>
   <data name="_manageUsersButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 4, 3, 4</value>
+    <value>4, 5, 4, 5</value>
   </data>
   <data name="_manageUsersButton.Size" type="System.Drawing.Size, System.Drawing">
-    <value>171, 166</value>
+    <value>214, 154</value>
   </data>
   <data name="_manageUsersButton.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -332,16 +338,16 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;_manageUsersButton.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="ManageBudgetButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>58, 274</value>
+    <value>72, 342</value>
   </data>
   <data name="ManageBudgetButton.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 2, 2, 2</value>
   </data>
   <data name="ManageBudgetButton.Size" type="System.Drawing.Size, System.Drawing">
-    <value>171, 34</value>
+    <value>214, 42</value>
   </data>
   <data name="ManageBudgetButton.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -359,19 +365,52 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;ManageBudgetButton.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="button1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="button1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="button1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>718, 342</value>
+  </data>
+  <data name="button1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 5, 4, 5</value>
+  </data>
+  <data name="button1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>214, 42</value>
+  </data>
+  <data name="button1.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="button1.Text" xml:space="preserve">
+    <value>Estatísticas</value>
+  </data>
+  <data name="&gt;&gt;button1.Name" xml:space="preserve">
+    <value>button1</value>
+  </data>
+  <data name="&gt;&gt;button1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;button1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;button1.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>8, 20</value>
+    <value>10, 25</value>
   </data>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>800, 406</value>
+    <value>1000, 508</value>
   </data>
   <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 2, 3, 2</value>
+    <value>4, 2, 4, 2</value>
   </data>
   <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
     <value>CenterScreen</value>

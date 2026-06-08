@@ -37,6 +37,7 @@
             _manageProductsButton = new Button();
             _manageUsersButton = new Button();
             ManageBudgetButton = new Button();
+            button1 = new Button();
             SuspendLayout();
             // 
             // _manageProductTypesButton
@@ -91,10 +92,18 @@
             ManageBudgetButton.UseVisualStyleBackColor = true;
             ManageBudgetButton.Click += ManageBudgetButton_Click;
             // 
+            // button1
+            // 
+            resources.ApplyResources(button1, "button1");
+            button1.Name = "button1";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += ViewReports_Click;
+            // 
             // MainForm
             // 
             resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(button1);
             Controls.Add(ManageBudgetButton);
             Controls.Add(_manageUsersButton);
             Controls.Add(_manageProductsButton);
@@ -121,5 +130,6 @@
         private Button _manageProductsButton;
         private Button _manageUsersButton;
         private Button ManageBudgetButton;
+        private Button button1;
     }
 }
