@@ -39,11 +39,8 @@ namespace iShopping.Controllers
 
         public async Task AddItemAsync(ShoppingList list, Item item)
         {
-            ShoppingList? existingList = await Db.ShoppingLists.FirstOrDefaultAsync(s => s.Id == list.Id);
-
-            if (existingList == null)
-                throw new InvalidOperationException("Shopping list not found.");
-
+            ShoppingList? existingList = await Db.ShoppingLists.FirstOrDefaultAsync(s => s.Id == list.Id) ?? throw new InvalidOperationException("Shopping list not found.");
+            
             if (item is PlannedItem plannedItem)
             {
                 Db.PlannedItems.Add(plannedItem);
@@ -58,13 +55,17 @@ namespace iShopping.Controllers
             await Db.SaveChangesAsync();
         }
 
+        public List<ShoppingList> GetAllShoppingLists()
+        {
+            return [.. Db.ShoppingLists
+                .Include(s => s.PlannedItems)
+                .Include(s => s.UnplannedItems)];
+        }
+
         public async Task RemoveItemAsync(ShoppingList list, Item item)
         {
-            ShoppingList? existingList = await Db.ShoppingLists.FirstOrDefaultAsync(s => s.Id == list.Id);
-
-            if (existingList == null)
-                throw new InvalidOperationException("Shopping list not found.");
-
+            ShoppingList? existingList = await Db.ShoppingLists.FirstOrDefaultAsync(s => s.Id == list.Id) ?? throw new InvalidOperationException("Shopping list not found.");
+            
             if (item is PlannedItem plannedItem)
             {
                 existingList.PlannedItems.Remove(plannedItem);

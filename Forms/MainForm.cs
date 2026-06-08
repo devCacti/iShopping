@@ -1,4 +1,6 @@
-﻿using iShopping.Data.Models;
+﻿using System.Linq;
+using iShopping.Controllers;
+using iShopping.Data.Models;
 
 namespace iShopping.Forms
 {
@@ -10,13 +12,15 @@ namespace iShopping.Forms
     {
         private readonly IServiceProvider _provider;
         private readonly SessionState _session;
+        private readonly ShoppingListController _shoppingListController;
 
-        public MainForm(IServiceProvider provider, SessionState session)
+        public MainForm(IServiceProvider provider, SessionState session, ShoppingListController shoppingListController)
         {
             InitializeComponent();
 
             _provider = provider;
             _session = session;
+            _shoppingListController = shoppingListController;
         }
 
         // Carregar os dados do utilizador aqui
@@ -41,6 +45,36 @@ namespace iShopping.Forms
                 // Volta ao Login
                 Program.NavigateTo<LoginForm>(_provider);
             }
+
+            _openListsListView.Items.Clear();
+
+            // Ensure the ListView shows columns and details
+            _openListsListView.View = View.Details;
+            _openListsListView.Columns.Clear();
+            _openListsListView.Columns.Add("Nome", 150);
+            _openListsListView.Columns.Add("Planeado", 100, HorizontalAlignment.Right);
+            _openListsListView.Columns.Add("Não Planeado", 120, HorizontalAlignment.Right);
+            _openListsListView.Columns.Add("Total", 75, HorizontalAlignment.Right);
+
+            var openLists = _shoppingListController.GetAllShoppingLists().Where(s => s.ClosedAt == null).ToList();
+
+            _openListsListView.Items.AddRange([.. openLists
+                .Select(s =>
+                {
+                    var plannedCount = s.PlannedItems?.Count ?? 0;
+                    var unplannedCount = s.UnplannedItems?.Count ?? 0;
+                    var plannedTotal = s.PlannedItems?.Sum(pi => pi.Quantity * pi.UnitPrice) ?? 0m;
+                    var unplannedTotal = s.UnplannedItems?.Sum(ui => ui.Quantity * ui.UnitPrice) ?? 0m;
+                    var totalValue = plannedTotal + unplannedTotal;
+
+                    return new ListViewItem(
+                    [
+                        s.Name,
+                        plannedCount.ToString(),
+                        unplannedCount.ToString(),
+                        totalValue.ToString("C")
+                    ]) { Tag = s };
+                })]);
         }
 
         // Os varios botões de acesso às outras funcionalidades do projeto.
