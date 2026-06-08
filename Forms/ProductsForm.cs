@@ -51,9 +51,10 @@ namespace iShopping.Forms
             _products.AutoGenerateColumns = false;
             _products.Columns.Clear();
             _products.Columns.AddRange([
-                new DataGridViewTextBoxColumn { HeaderText = "Name", DataPropertyName = "Name", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill },
-                new DataGridViewTextBoxColumn { HeaderText = "Description", DataPropertyName = "Description", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill },
-                new DataGridViewTextBoxColumn { HeaderText = "Product Type", DataPropertyName = "ProductTypeName", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill }
+                new DataGridViewTextBoxColumn { HeaderText = "Nome", DataPropertyName = "Name", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill },
+                new DataGridViewTextBoxColumn { HeaderText = "Descrição", DataPropertyName = "Description", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill },
+                new DataGridViewTextBoxColumn { HeaderText = "Unidade de Medida", DataPropertyName = "MeasurementUnit", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill },
+                new DataGridViewTextBoxColumn { HeaderText = "Tipo de Produto", DataPropertyName = "ProductTypeName", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill }
             ]);
         }
 
@@ -66,9 +67,7 @@ namespace iShopping.Forms
             _productTypeComboBox.ValueMember = "Id";
             _productTypeComboBox.SelectedIndex = -1;
 
-            List<ProductTypeFilter> filters = new List<ProductTypeFilter> { new("Todos", null) }
-                .Concat(productTypes.Select(t => new ProductTypeFilter(t.Name, t)))
-                .ToList();
+            List<ProductTypeFilter> filters = [new("Todos", null), .. productTypes.Select(t => new ProductTypeFilter(t.Name, t))];
 
             _filterComboBox.DataSource = filters;
             _filterComboBox.DisplayMember = "Label";
@@ -91,6 +90,7 @@ namespace iShopping.Forms
         public Product BuildEntity()
         {
             string name = _nameTextBox.Text.Trim();
+            string measuringUnit = _measuringUnitTextBox.Text.Trim() ?? "unid.";
 
             if (_productTypeComboBox.SelectedItem is not ProductType productType)
                 throw new InvalidOperationException("O tipo de produto é obrigatório.");
@@ -98,25 +98,29 @@ namespace iShopping.Forms
             return new()
             {
                 Name = name,
-                ProductType = productType
+                ProductType = productType,
+                MeasurementUnit = measuringUnit
             };
         }
 
         public void ApplyFields(Product product)
         {
             string name = _nameTextBox.Text.Trim();
+            string measuringUnit = _measuringUnitTextBox.Text.Trim() ?? "unid.";
 
             if (_productTypeComboBox.SelectedItem is not ProductType productType)
                 throw new InvalidOperationException("O tipo de produto é obrigatório.");
 
             product.Name = name;
             product.ProductType = productType;
+            product.MeasurementUnit = measuringUnit;
         }
 
         public void PopulateFields(Product product)
         {
             _nameTextBox.Text = product.Name;
             _productTypeComboBox.SelectedValue = product.ProductType;
+            _measuringUnitTextBox.Text = product.MeasurementUnit;
         }
 
         public bool ValidateInput()
@@ -143,6 +147,7 @@ namespace iShopping.Forms
             _nameTextBox.Clear();
             _productTypeComboBox.SelectedIndex = -1;
             _nameTextBox.Focus();
+            _measuringUnitTextBox.Clear();
 
             _crud.IsEditing.Value = false;
             _crud.SelectedItem.Value = null;
