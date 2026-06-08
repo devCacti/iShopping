@@ -293,10 +293,9 @@ namespace iShopping.Forms
 
         private void LoadShoppingLists()
         {
-            List<ShoppingList> allLists = _shoppingListController.QueryAll()
+            List<ShoppingList> allLists = [.. _shoppingListController.QueryAll()
                 .Include(s => s.PlannedItems).ThenInclude(i => i.Product)
-                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)
-                .ToList();
+                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)];
 
             _shoppingListsListView.Clear();
 
@@ -326,7 +325,7 @@ namespace iShopping.Forms
 
         private void LoadProductTypes()
         {
-            List<ProductType> productTypes = _productTypeController.QueryAll().ToList();
+            List<ProductType> productTypes = [.. _productTypeController.QueryAll()];
 
             _productTypesComboBox.DataSource = productTypes;
             _productTypesComboBox.DisplayMember = nameof(ProductType.Name);
@@ -335,11 +334,11 @@ namespace iShopping.Forms
 
         private void LoadProducts(ProductType type)
         {
-            List<Product> products = _productController.QueryAll().Where(p => p.ProductType == type).ToList();
+            List<Product> products = [.. _productController.QueryAll().Where(p => p.ProductType == type)];
 
             _productsComboBox.DataSource = products;
             _productsComboBox.DisplayMember = nameof(Product.Name);
-            _productsComboBox.SelectedIndex = 0;
+            _productsComboBox.SelectedIndex = -1;
         }
 
         private void LoadItems(IEnumerable<PlannedItem> plannedItems, IEnumerable<UnplannedItem> unplannedItems)
