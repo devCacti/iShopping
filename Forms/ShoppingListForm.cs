@@ -14,9 +14,13 @@ namespace iShopping.Forms
 
         private readonly ShoppingListController _shoppingListController;
 
+        private readonly BudgetController _budgetController;
+
         private readonly ProductTypeController _productTypeController;
 
         private readonly ProductController _productController;
+
+        private readonly CsvExporter _csvExporter;
 
         private readonly AppDbContext _db;
 
@@ -28,8 +32,10 @@ namespace iShopping.Forms
             IServiceProvider provider,
             SessionState session,
             ShoppingListController shoppingListController,
+            BudgetController budgetController,
             ProductTypeController productTypeController,
             ProductController productController,
+            CsvExporter csvExporter,
             AppDbContext db)
         {
             InitializeComponent();
@@ -37,8 +43,10 @@ namespace iShopping.Forms
             _provider = provider;
             _session = session;
             _shoppingListController = shoppingListController;
+            _budgetController = budgetController;
             _productTypeController = productTypeController;
             _productController = productController;
+            _csvExporter = csvExporter;
             _db = db;
         }
 
@@ -173,7 +181,7 @@ namespace iShopping.Forms
             }
         }
 
-        private void ShoppingListsListView_SelectedIndexChanged(object sender, EventArgs e)
+        private async void ShoppingListsListView_SelectedIndexChanged(object sender, EventArgs e)
         {
             ShoppingList? selectedList = _shoppingListsListView.SelectedItems.Count > 0
                 ? _shoppingListsListView.SelectedItems[0].Tag as ShoppingList
@@ -189,12 +197,54 @@ namespace iShopping.Forms
             LoadItems(selectedList.PlannedItems, selectedList.UnplannedItems);
             UpdateControls(selectedList.IsClosed);
 
+            // Atualiza as labels e o textbox com as informações da lista selecionada.
             _shoppingListNameLabel.Text = selectedList.Name;
             _listStatusLabel.Text = $"Estado: {(selectedList.IsClosed ? "Fechada" : "Aberta")}";
             _listCreatedAtLabel.Text = $"Criada a: {selectedList.CreatedAt:g}";
             _listNameTextBox.Text = selectedList.Name;
 
             _updateListButton.Enabled = false;
+
+            // Ativa as labels de "Fechada a" e "Fechada por" apenas se a lista estiver fechada.
+            _closedAtLabel.Visible = selectedList.IsClosed;
+            _closedByLabel.Visible = selectedList.IsClosed;
+
+            if (selectedList.IsClosed)
+            {
+                _closedAtLabel.Text = $"Fechada a: {selectedList.ClosedAt:g}";
+                _closedByLabel.Text = $"Fechada por: {selectedList.ClosedBy?.Name ?? "Desconecido"}";
+            }
+            else
+            {
+                _closedAtLabel.Text = string.Empty;
+                _closedByLabel.Text = string.Empty;
+            }
+
+            // Atualiza o valor gasto e orçamento da lista.
+
+            decimal spentAmount = await _shoppingListController.GetSpentAmountAsync(selectedList);
+            decimal monthlySpentAmount = await _shoppingListController.GetMonthlySpentAmountAsync(selectedList.CreatedAt);
+
+            Budget? budget = await _budgetController.GetBudgetAsync(selectedList.CreatedAt);
+
+            _spentAmountLabel.Text = $"Total: €{spentAmount:F2}";
+
+            if (budget != null)
+            {
+                _monthlySpentLabel.Text = $"Orçamento: {monthlySpentAmount:F2}€/{budget.MaxValue:F2}€";
+                _monthlySpentLabel.ForeColor = monthlySpentAmount > budget.MaxValue ? Color.Red : SystemColors.ControlText;
+
+                _budgetLeftLabel.Text = $"Orçamento restante: €{budget.MaxValue - monthlySpentAmount:F2}";
+                _budgetLeftLabel.ForeColor = monthlySpentAmount > budget.MaxValue ? Color.Red : SystemColors.ControlText;
+            }
+            else
+            {
+                _monthlySpentLabel.Text = "Orçamento: Não definido";
+                _monthlySpentLabel.ForeColor = SystemColors.ControlText;
+
+                _budgetLeftLabel.Text = "Orçamento restante: N/A";
+                _budgetLeftLabel.ForeColor = SystemColors.ControlText;
+            }
         }
 
         private void CloseListButton_Click(object sender, EventArgs e)
@@ -289,13 +339,25 @@ namespace iShopping.Forms
             }
         }
 
+        private async void ExportButton_Click(object sender, EventArgs e)
+        {
+            if (_session.CurrentUser == null)
+            {
+                MessageBox.Show("Nenhum utilizador autenticado. Por favor, faça login para exportar as listas de compras.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            await _csvExporter.ExportButton_Click(_session.CurrentUser);
+        }
+
         #region Helper Methods
 
         private void LoadShoppingLists()
         {
             List<ShoppingList> allLists = [.. _shoppingListController.QueryAll()
                 .Include(s => s.PlannedItems).ThenInclude(i => i.Product)
-                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)];
+                .Include(s => s.UnplannedItems).ThenInclude(i => i.Product)
+                .Include(s => s.ClosedBy)];
 
             _shoppingListsListView.Clear();
 
