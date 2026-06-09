@@ -109,21 +109,18 @@ namespace iShopping.Forms
                 .ToListAsync();
 
             // Filter to same week of month, excluding current month
-            List<ShoppingList> sameWeekLists = [];
+            List<ShoppingList> sameMonthLists = [];
 
             foreach (ShoppingList list in previousLists)
             {
-                bool sameWeek = GetWeekOfMonth(list.CreatedAt) == currentWeek;
-                bool notCurrentMonth = !(list.CreatedAt.Month == DateTime.Now.Month && list.CreatedAt.Year == DateTime.Now.Year);
-
-                if (sameWeek && notCurrentMonth)
-                    sameWeekLists.Add(list);
+                if (list.CreatedAt.Month == DateTime.Now.Month)
+                    sameMonthLists.Add(list);
             }
 
             // Count frequency and average quantity per product
             Dictionary<string, ProductStats> productStats = [];
 
-            foreach (ShoppingList list in sameWeekLists)
+            foreach (ShoppingList list in sameMonthLists)
             {
                 foreach (PlannedItem item in list.PlannedItems ?? [])
                 {
