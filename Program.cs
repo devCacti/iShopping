@@ -2,6 +2,7 @@ using iShopping.Data;
 using iShopping.Extentions;
 using iShopping.Forms;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 
 namespace iShopping
 {
@@ -31,6 +32,12 @@ namespace iShopping
 
             // Configurar o "LoginForm" para ser o primeiro a ser mostrado ao iniciar a aplicação
             context.MainForm = provider.GetRequiredService<LoginForm>();
+
+            // Aplicar Migrações quando o utilizador iniciar a aplicação
+            using (var dbContext = new AppDbContext())
+            {
+                dbContext.Database.Migrate();
+            }
 
             // Iniciar a aplicação
             Application.Run(context);
