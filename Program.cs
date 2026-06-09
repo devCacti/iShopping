@@ -1,8 +1,8 @@
 using iShopping.Data;
 using iShopping.Extentions;
 using iShopping.Forms;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace iShopping
 {
@@ -30,8 +30,8 @@ namespace iShopping
             // Configurar contextos da aplicação
             ApplicationContext context = provider.GetRequiredService<ApplicationContext>();
 
-            // Configurar o "LoginForm" para ser o primeiro a ser mostrado ao iniciar a aplicação
-            context.MainForm = provider.GetRequiredService<LoginForm>();
+            // Configurar o "MainForm" para ser o primeiro a ser mostrado ao iniciar a aplicação
+            context.MainForm = provider.GetRequiredService<MainForm>();
 
             // Aplicar Migrações quando o utilizador iniciar a aplicação
             using (var dbContext = new AppDbContext())
