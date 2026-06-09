@@ -86,12 +86,12 @@ namespace iShopping.Controllers
         /// </summary>
         /// <param name="list">A lista de compras a calcular.</param>
         /// <returns>O valor total gasto na lista de compras.</returns>
-        public async Task<decimal> GetSpentAmountAsync(ShoppingList list)
+        public decimal GetSpentAmount(ShoppingList list)
         {
-            ShoppingList existingList = await Db.ShoppingLists
+            ShoppingList existingList = Db.ShoppingLists
                 .Include(s => s.PlannedItems)
                 .Include(s => s.UnplannedItems)
-                .FirstOrDefaultAsync(s => s.Id == list.Id)
+                .FirstOrDefault(s => s.Id == list.Id)
                 ?? throw new InvalidOperationException("Shopping list not found.");
 
             decimal plannedSpent = existingList.PlannedItems
@@ -110,13 +110,13 @@ namespace iShopping.Controllers
         /// </summary>
         /// <param name="date">A data a filtrar.</param>
         /// <returns>O valor total gasto em todas as listas do mês e ano indicados.</returns>
-        public async Task<decimal> GetMonthlySpentAmountAsync(DateTime date)
+        public decimal GetMonthlySpentAmount(DateTime date)
         {
-            List<ShoppingList> lists = await Db.ShoppingLists
+            List<ShoppingList> lists = Db.ShoppingLists
                 .Include(s => s.PlannedItems)
                 .Include(s => s.UnplannedItems)
                 .Where(s => s.CreatedAt.Month == date.Month && s.CreatedAt.Year == date.Year)
-                .ToListAsync();
+                .ToList();
 
             return lists.Sum(list =>
             {
