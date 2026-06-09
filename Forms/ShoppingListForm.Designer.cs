@@ -57,6 +57,12 @@
             label9 = new Label();
             _updateListButton = new Button();
             _addListButton = new Button();
+            _closedByLabel = new Label();
+            _closedAtLabel = new Label();
+            _monthlySpentLabel = new Label();
+            _spentAmountLabel = new Label();
+            _budgetLeftLabel = new Label();
+            _exportButton = new Button();
             ((System.ComponentModel.ISupportInitialize)_priceUpDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)_quantityUpDown).BeginInit();
             SuspendLayout();
@@ -105,7 +111,7 @@
             // _shoppingListNameLabel
             // 
             _shoppingListNameLabel.AutoSize = true;
-            _shoppingListNameLabel.Location = new Point(251, 43);
+            _shoppingListNameLabel.Location = new Point(251, 7);
             _shoppingListNameLabel.Name = "_shoppingListNameLabel";
             _shoppingListNameLabel.Size = new Size(191, 20);
             _shoppingListNameLabel.TabIndex = 20;
@@ -113,7 +119,7 @@
             // 
             // _closeListButton
             // 
-            _closeListButton.Location = new Point(526, 43);
+            _closeListButton.Location = new Point(448, 7);
             _closeListButton.Margin = new Padding(3, 4, 3, 4);
             _closeListButton.Name = "_closeListButton";
             _closeListButton.Size = new Size(104, 31);
@@ -125,7 +131,7 @@
             // _listCreatedAtLabel
             // 
             _listCreatedAtLabel.AutoSize = true;
-            _listCreatedAtLabel.Location = new Point(251, 76);
+            _listCreatedAtLabel.Location = new Point(251, 40);
             _listCreatedAtLabel.Name = "_listCreatedAtLabel";
             _listCreatedAtLabel.Size = new Size(135, 20);
             _listCreatedAtLabel.TabIndex = 22;
@@ -134,7 +140,7 @@
             // _listStatusLabel
             // 
             _listStatusLabel.AutoSize = true;
-            _listStatusLabel.Location = new Point(526, 78);
+            _listStatusLabel.Location = new Point(448, 42);
             _listStatusLabel.Name = "_listStatusLabel";
             _listStatusLabel.Size = new Size(101, 20);
             _listStatusLabel.TabIndex = 23;
@@ -291,7 +297,7 @@
             // _shopModeCheckBox
             // 
             _shopModeCheckBox.AutoSize = true;
-            _shopModeCheckBox.Location = new Point(788, 47);
+            _shopModeCheckBox.Location = new Point(788, 11);
             _shopModeCheckBox.Margin = new Padding(3, 4, 3, 4);
             _shopModeCheckBox.Name = "_shopModeCheckBox";
             _shopModeCheckBox.Size = new Size(183, 24);
@@ -337,11 +343,72 @@
             _addListButton.UseVisualStyleBackColor = true;
             _addListButton.Click += AddListButton_Click;
             // 
+            // _closedByLabel
+            // 
+            _closedByLabel.AutoSize = true;
+            _closedByLabel.Location = new Point(561, 12);
+            _closedByLabel.Name = "_closedByLabel";
+            _closedByLabel.Size = new Size(129, 20);
+            _closedByLabel.TabIndex = 45;
+            _closedByLabel.Text = "Fechada por: João";
+            // 
+            // _closedAtLabel
+            // 
+            _closedAtLabel.AutoSize = true;
+            _closedAtLabel.Location = new Point(561, 42);
+            _closedAtLabel.Name = "_closedAtLabel";
+            _closedAtLabel.Size = new Size(172, 20);
+            _closedAtLabel.TabIndex = 46;
+            _closedAtLabel.Text = "Fechada em: 01-01-2001";
+            // 
+            // _monthlySpentLabel
+            // 
+            _monthlySpentLabel.AutoSize = true;
+            _monthlySpentLabel.Location = new Point(253, 73);
+            _monthlySpentLabel.Name = "_monthlySpentLabel";
+            _monthlySpentLabel.Size = new Size(168, 20);
+            _monthlySpentLabel.TabIndex = 47;
+            _monthlySpentLabel.Text = "Orçamento: 100$/1000$";
+            // 
+            // _spentAmountLabel
+            // 
+            _spentAmountLabel.AutoSize = true;
+            _spentAmountLabel.Location = new Point(674, 73);
+            _spentAmountLabel.Name = "_spentAmountLabel";
+            _spentAmountLabel.Size = new Size(115, 20);
+            _spentAmountLabel.TabIndex = 48;
+            _spentAmountLabel.Text = "Total Gasto: 14$";
+            // 
+            // _budgetLeftLabel
+            // 
+            _budgetLeftLabel.AutoSize = true;
+            _budgetLeftLabel.Location = new Point(455, 73);
+            _budgetLeftLabel.Name = "_budgetLeftLabel";
+            _budgetLeftLabel.Size = new Size(171, 20);
+            _budgetLeftLabel.TabIndex = 49;
+            _budgetLeftLabel.Text = "Orçamento restante: 10$";
+            // 
+            // _exportButton
+            // 
+            _exportButton.Location = new Point(833, 43);
+            _exportButton.Name = "_exportButton";
+            _exportButton.Size = new Size(138, 54);
+            _exportButton.TabIndex = 50;
+            _exportButton.Text = "Exportar Compras";
+            _exportButton.UseVisualStyleBackColor = true;
+            _exportButton.Click += ExportButton_Click;
+            // 
             // ShoppingListForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(985, 838);
+            Controls.Add(_exportButton);
+            Controls.Add(_budgetLeftLabel);
+            Controls.Add(_spentAmountLabel);
+            Controls.Add(_monthlySpentLabel);
+            Controls.Add(_closedAtLabel);
+            Controls.Add(_closedByLabel);
             Controls.Add(_addListButton);
             Controls.Add(_updateListButton);
             Controls.Add(label9);
@@ -410,5 +477,11 @@
         private Label label9;
         private Button _updateListButton;
         private Button _addListButton;
+        private Label _closedByLabel;
+        private Label _closedAtLabel;
+        private Label _monthlySpentLabel;
+        private Label _spentAmountLabel;
+        private Label _budgetLeftLabel;
+        private Button _exportButton;
     }
 }
