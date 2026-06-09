@@ -47,6 +47,10 @@ Ou caso prefira iniciar o projeto através do Visual Studio, pode iniciar o proj
 
 Abaixo estão indicados os vários componentes e softwares obrigatórios para a utilização/desenvolvimento do projeto que é iShopping.
 
+## .NET Desktop Runtime 10
+
+O utilizador deve instalar o runtime do .NET 10 através [deste link](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) para poder aceder à aplicação. Sem este componente, a aplicação irá recusar a iniciar devido à natureza do seu desenvolvimento.
+
 ## SQL Server Express 2022
 
 A base de dados utilizada por este projeto consiste no SQL Server Express 2022 sem restrições, para a instalação desta base de dados, o utilizador deve instalar este software através [deste link](https://www.microsoft.com/en-us/download/details.aspx?id=104781&lc=1033&msockid=2312f76447ce629411ede00546e463e4).
@@ -57,7 +61,7 @@ Durante a instalação o utilizador deve aceitar todos os valores "default", ou 
 
 Esta ferramenta não é obrigatória mas ajuda bastante para perceber a estrutura da base de dados.
 
-## Visual Studio 2026
+## Visual Studio 2026 (Opcional)
 
 Para o desenvolvimento, sendo que o projeto consiste em Windows Forms, a única ferramenta que permite desenvolver este tipo de projeto é o Visual Studio, não tem de ser a versão de 2026 mas é o mais recomendado.
 
