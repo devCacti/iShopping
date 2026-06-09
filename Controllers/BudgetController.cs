@@ -14,9 +14,9 @@ namespace iShopping.Controllers
         /// </summary>
         /// <param name="date">A data a filtrar.</param>
         /// <returns>O orçamento para o mês e ano especificados, ou null se não houver orçamento.</returns>
-        public Task<Budget?> GetBudgetAsync(DateTime date)
+        public Budget? GetBudget(DateTime date)
         {
-            return DbSet.FirstOrDefaultAsync(b => b.Month == date.Month && b.Year == date.Year);
+            return DbSet.FirstOrDefault(b => b.Month == date.Month && b.Year == date.Year);
         }
     }
 }

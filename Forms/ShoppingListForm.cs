@@ -64,9 +64,9 @@ namespace iShopping.Forms
                     LoadProducts(selectedProductType);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show($"Um erro ocorreu ao carregar as listas de compras.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Um erro ocorreu ao carregar as listas de compras. {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -93,7 +93,7 @@ namespace iShopping.Forms
             }
             catch (Exception)
             {
-                MessageBox.Show("An error occurred while adding the item to the shopping list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Ocorreu um erro ao adicionar o item à lista de compras.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -222,10 +222,10 @@ namespace iShopping.Forms
 
             // Atualiza o valor gasto e orçamento da lista.
 
-            decimal spentAmount = await _shoppingListController.GetSpentAmountAsync(selectedList);
-            decimal monthlySpentAmount = await _shoppingListController.GetMonthlySpentAmountAsync(selectedList.CreatedAt);
+            decimal spentAmount = _shoppingListController.GetSpentAmount(selectedList);
+            decimal monthlySpentAmount = _shoppingListController.GetMonthlySpentAmount(selectedList.CreatedAt);
 
-            Budget? budget = await _budgetController.GetBudgetAsync(selectedList.CreatedAt);
+            Budget? budget = _budgetController.GetBudget(selectedList.CreatedAt);
 
             _spentAmountLabel.Text = $"Total: €{spentAmount:F2}";
 

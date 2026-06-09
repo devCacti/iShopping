@@ -11,6 +11,11 @@ namespace iShopping
         [STAThread]
         static void Main()
         {
+            // Garantir que todas as exceções não tratadas sejam capturadas e exibidas de forma amigável
+            Application.ThreadException += OnThreadException;
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            AppDomain.CurrentDomain.UnhandledException += OnUnhandledException;
+
             ServiceCollection services = new();
 
             services.AddSingleton<ApplicationContext>();    // Serviço da AppContext
@@ -65,6 +70,26 @@ namespace iShopping
 
             // Fechar o form anterior, se existir
             previous?.Close();
+        }
+
+        private static void OnThreadException(object sender, ThreadExceptionEventArgs e)
+        {
+            MessageBox.Show(
+                $"Ocorreu um erro inesperado:\n\n{e.Exception.Message}",
+                "Erro",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            );
+        }
+
+        private static void OnUnhandledException(object sender, UnhandledExceptionEventArgs e)
+        {
+            MessageBox.Show(
+                $"Ocorreu um erro fatal:\n\n{(e.ExceptionObject as Exception)?.Message}",
+                "Erro Fatal",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            );
         }
     }
 }
